@@ -2,8 +2,10 @@
 // and fish swimming at different depths. "start" dives into the aquarium app.
 // It's skipped when the address already points into the app (e.g. …/#collection).
 
+import { FRESH_START } from "./exhibition.js";   // exhibition mode: always open on this entrance
+
 // ── Values to tweak ──
-const PARTICLES = 46;            // tiny floating specks ("marine snow")
+const PARTICLES = 46;           // tiny floating specks ("marine snow")
 const FISH = [                   // [picture, how many]; pictures from your Figma file (assets/landing/)
   ["assets/landing/fish-halftone.png", 2],
   ["assets/landing/fish-lowpoly.png", 2],
@@ -94,6 +96,8 @@ export function setupLanding() {
     history.replaceState(null, "", location.pathname);
     showLanding();
   });
+  // Exhibition mode: every refresh starts at the entrance, so drop the "#aquarium" part of the address
+  if (FRESH_START && location.hash) history.replaceState(null, "", location.pathname);
   // Opening a link straight into the app (e.g. #collection) skips the entrance
   if (location.hash && location.hash !== "#home") {
     landing.hidden = true;
