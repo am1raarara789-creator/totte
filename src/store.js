@@ -3,9 +3,12 @@
 //   • Small settings (like "starter items already added") live in localStorage.
 // If the browser blocks storage (e.g. a private window), the collection works in memory for this visit.
 
+import { FRESH_START } from "./exhibition.js";   // exhibition mode: start with an empty collection on every refresh
+
 // ── Values to tweak ──
 const DB_NAME = "fetch";
 const STORE = "resources";
+const OPEN_TIMEOUT_MS = 3000;             // if the database hasn't opened by then, work in memory for this visit (never load empty)
 const SEEDED_KEY = "fetch-seeded-v1";     // set once the starter resources have been added
 const OLD_SAVED_KEY = "fetch-saved";      // the "Saved" list from the earlier version of fetch
 export const CATEGORIES = ["typography", "graphics", "illustrations", "photography", "textures", "patterns", "shapes", "colors"];
@@ -20,9 +23,19 @@ let useMemory = false;
 function openDb() {
   dbPromise ??= new Promise((resolve, reject) => {
     if (!("indexedDB" in window)) { reject(new Error("no IndexedDB")); return; }
+    setTimeout(() => reject(new Error("database took too long to open")), OPEN_TIMEOUT_MS);   // ignored if it already opened
     const request = indexedDB.open(DB_NAME, 1);
     request.onupgradeneeded = () => request.result.createObjectStore(STORE, { keyPath: "id" }); // first visit: make the table
-    request.onsuccess = () => resolve(request.result);
+    request.onsuccess = () => {
+      const db = request.result;
+      db.onversionchange = () => db.close();   // let another tab upgrade or delete the database instead of getting stuck
+      if (!FRESH_START) { resolve(db); return; }
+      // Exhibition mode: empty the collection before anything else can read it
+      const wipe = db.transaction(STORE, "readwrite");
+      wipe.objectStore(STORE).clear();
+      wipe.oncomplete = () => resolve(db);
+      wipe.onerror = () => reject(wipe.error);
+    };
     request.onerror = () => reject(request.error);
   }).catch((error) => { console.warn("totte: storage unavailable, keeping the collection in memory", error); useMemory = true; return null; });
   return dbPromise;
@@ -31,7 +44,7 @@ function openDb() {
 // Run one database operation and wait for it to finish
 async function run(mode, action) {
   const db = await openDb();
-  if (useMemory || !db) return action(null);
+  if (useMemory || !db) return action(null)?.result;   // memory mode: the actions hand back { result } like a real request ("?." = skip if nothing came back)
   return new Promise((resolve, reject) => {
     const transaction = db.transaction(STORE, mode);
     const request = action(transaction.objectStore(STORE));

@@ -164,7 +164,8 @@ export function lookOf(creature, itemsById, extra = null) {
   for (const item of applied) {
     const e = effectOf(item);
     look.categories.push(item.category);
-    if (e.colors.length && (item.category === "colors" || !fromPalette)) {
+    // Starter resources may change pattern and fins, but never colours: those only come from the visitor's own additions
+    if (item.origin !== "starter" && e.colors.length && (item.category === "colors" || !fromPalette)) {
       look.colors = inks(e.colors);
       if (item.category === "colors") fromPalette = true;
     }
