@@ -1,0 +1,2212 @@
+{
+ "vibe": "swiss editorial grid",
+ "slug": "swiss-editorial-grid",
+ "made": "2026-11-30",
+ "snapshot": true,
+ "note": "Saved live search for offline use. Links point to the original sources.",
+ "pools": {
+  "stickers": [
+   {
+    "id": "openverse:db555035-ed7a-4b74-998f-e5edfb02b1a2",
+    "title": "Globe grid png sticker, black",
+    "category": "stickers",
+    "source_name": "rawpixel via Openverse",
+    "source_url": "https://www.rawpixel.com/image/6759973/png-sticker-grid",
+    "preview_url": "boards/img/swiss-editorial-grid/stickers-01.jpg",
+    "download_url": "https://images.rawpixel.com/image_png_1300/cHJpdmF0ZS9sci9pbWFnZXMvd2Vic2l0ZS8yMDIyLTA1L2pvYjcyNy0wMTctcF8xLnBuZw.png",
+    "download_type": "png",
+    "creator": null,
+    "creator_url": null,
+    "license_name": "CC0 (public domain)",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "attribution_required": false,
+    "commercial_ok": true,
+    "derivatives_ok": true,
+    "attribution_text": "\"Globe grid png sticker, black\" is marked with CC0 1.0. To view the terms, visit https://creativecommons.org/publicdomain/zero/1.0/.",
+    "mood_tags": [
+     "grid"
+    ],
+    "style_tags": [
+     "3d graphic",
+     "abstract",
+     "abstract line",
+     "earth",
+     "globe",
+     "globe 3d outline",
+     "globe line",
+     "globe line drawing",
+     "grid",
+     "internet"
+    ],
+    "color_tags": [],
+    "origin": "live",
+    "fetched_on": null,
+    "extra": {
+     "width": 4000,
+     "height": 4000,
+     "provider": "rawpixel",
+     "cutout": true
+    },
+    "why": "matches “grid”, “black”, “line”",
+    "preview_source": "https://images.rawpixel.com/image_png_400/cHJpdmF0ZS9sci9pbWFnZXMvd2Vic2l0ZS8yMDIyLTA1L2pvYjcyNy0wMTctcF8xLnBuZw.png"
+   },
+   {
+    "id": "openverse:bf6c63f8-9a15-4a78-a3a5-00177054b752",
+    "title": "Floral ornament png sticker illustration",
+    "category": "stickers",
+    "source_name": "rawpixel via Openverse",
+    "source_url": "https://www.rawpixel.com/image/6659823/png-flower-sticker",
+    "preview_url": "boards/img/swiss-editorial-grid/stickers-02.jpg",
+    "download_url": "https://images.rawpixel.com/image_png_1300/cHJpdmF0ZS9sci9pbWFnZXMvd2Vic2l0ZS8yMDIyLTA0L2pvYjcxNC0xMjUtcC5wbmc.png",
+    "download_type": "png",
+    "creator": null,
+    "creator_url": null,
+    "license_name": "CC0 (public domain)",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "attribution_required": false,
+    "commercial_ok": true,
+    "derivatives_ok": true,
+    "attribution_text": "\"Floral ornament png sticker illustration\" is marked with CC0 1.0. To view the terms, visit https://creativecommons.org/publicdomain/zero/1.0/.",
+    "mood_tags": [
+     "geometric"
+    ],
+    "style_tags": [
+     "drawing",
+     "flowal ornament",
+     "flowers png",
+     "geometric pattern",
+     "pattern",
+     "pattern black and white",
+     "png",
+     "triangle",
+     "vintage illustration"
+    ],
+    "color_tags": [],
+    "origin": "live",
+    "fetched_on": null,
+    "extra": {
+     "width": 4000,
+     "height": 4000,
+     "provider": "rawpixel",
+     "cutout": true
+    },
+    "why": "matches “geometric”, “black”, “white”",
+    "preview_source": "https://images.rawpixel.com/image_png_400/cHJpdmF0ZS9sci9pbWFnZXMvd2Vic2l0ZS8yMDIyLTA0L2pvYjcxNC0xMjUtcC5wbmc.png"
+   },
+   {
+    "id": "openverse:f6c64cc8-abb7-4602-920b-061e4180c2ac",
+    "title": "Wireframe globe png sticker, geography",
+    "category": "stickers",
+    "source_name": "rawpixel via Openverse",
+    "source_url": "https://www.rawpixel.com/image/6338380/png-sticker-planet",
+    "preview_url": "boards/img/swiss-editorial-grid/stickers-03.jpg",
+    "download_url": "https://images.rawpixel.com/image_png_1300/czNmcy1wcml2YXRlL3Jhd3BpeGVsX2ltYWdlcy93ZWJzaXRlX2NvbnRlbnQvam9iNjgxLTAwNzEtcC1sMWxnZXN3bi5wbmc.png",
+    "download_type": "png",
+    "creator": null,
+    "creator_url": null,
+    "license_name": "CC0 (public domain)",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "attribution_required": false,
+    "commercial_ok": true,
+    "derivatives_ok": true,
+    "attribution_text": "\"Wireframe globe png sticker, geography\" is marked with CC0 1.0. To view the terms, visit https://creativecommons.org/publicdomain/zero/1.0/.",
+    "mood_tags": [
+     "grid"
+    ],
+    "style_tags": [
+     "3d",
+     "3d wireframe",
+     "3d wireframe sphere",
+     "black png",
+     "circle",
+     "globe",
+     "globe grid",
+     "globe png",
+     "grid",
+     "sphere"
+    ],
+    "color_tags": [],
+    "origin": "live",
+    "fetched_on": null,
+    "extra": {
+     "width": 4000,
+     "height": 4000,
+     "provider": "rawpixel",
+     "cutout": true
+    },
+    "why": "matches “grid”, “black”, “circle”",
+    "preview_source": "https://images.rawpixel.com/image_png_400/czNmcy1wcml2YXRlL3Jhd3BpeGVsX2ltYWdlcy93ZWJzaXRlX2NvbnRlbnQvam9iNjgxLTAwNzEtcC1sMWxnZXN3bi5wbmc.png"
+   },
+   {
+    "id": "openverse:b8f9a103-6608-4593-9a99-9141258c95d7",
+    "title": "City frame png sticker illustration",
+    "category": "stickers",
+    "source_name": "rawpixel via Openverse",
+    "source_url": "https://www.rawpixel.com/image/6742768/png-frame-sticker",
+    "preview_url": "boards/img/swiss-editorial-grid/stickers-04.jpg",
+    "download_url": "https://images.rawpixel.com/image_png_1300/cHJpdmF0ZS9sci9pbWFnZXMvd2Vic2l0ZS8yMDIyLTA1L2pvYjcyNS0wMTgtcC5wbmc.png",
+    "download_type": "png",
+    "creator": null,
+    "creator_url": null,
+    "license_name": "CC0 (public domain)",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "attribution_required": false,
+    "commercial_ok": true,
+    "derivatives_ok": true,
+    "attribution_text": "\"City frame png sticker illustration\" is marked with CC0 1.0. To view the terms, visit https://creativecommons.org/publicdomain/zero/1.0/.",
+    "mood_tags": [
+     "geometric"
+    ],
+    "style_tags": [
+     "abstract",
+     "architecture",
+     "background png",
+     "border frame",
+     "building border",
+     "buildings",
+     "city",
+     "cityscape",
+     "cityscape night",
+     "geometric background"
+    ],
+    "color_tags": [],
+    "origin": "live",
+    "fetched_on": null,
+    "extra": {
+     "width": 4000,
+     "height": 4000,
+     "provider": "rawpixel",
+     "cutout": true
+    },
+    "why": "matches “geometric”, “architecture”, “building”",
+    "preview_source": "https://images.rawpixel.com/image_png_400/cHJpdmF0ZS9sci9pbWFnZXMvd2Vic2l0ZS8yMDIyLTA1L2pvYjcyNS0wMTgtcC5wbmc.png"
+   },
+   {
+    "id": "openverse:83c32c18-ca76-46d0-bda8-10724c2d9a56",
+    "title": "Boule metal ball png sticker",
+    "category": "stickers",
+    "source_name": "rawpixel via Openverse",
+    "source_url": "https://www.rawpixel.com/image/6538183/png-sticker-public-domain",
+    "preview_url": "boards/img/swiss-editorial-grid/stickers-05.jpg",
+    "download_url": "https://images.rawpixel.com/image_png_1300/cHJpdmF0ZS9sci9pbWFnZXMvd2Vic2l0ZS8yMDIyLTA0L2pvYjcyMS0wMjUtcC5wbmc.png",
+    "download_type": "png",
+    "creator": null,
+    "creator_url": null,
+    "license_name": "CC0 (public domain)",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "attribution_required": false,
+    "commercial_ok": true,
+    "derivatives_ok": true,
+    "attribution_text": "\"Boule metal ball png sticker\" is marked with CC0 1.0. To view the terms, visit https://creativecommons.org/publicdomain/zero/1.0/.",
+    "mood_tags": [
+     "geometric"
+    ],
+    "style_tags": [
+     "ball",
+     "boule ball",
+     "circle",
+     "colored circle png",
+     "free balls",
+     "geometric",
+     "png",
+     "shape graphics",
+     "silveer ball",
+     "silver ball png"
+    ],
+    "color_tags": [],
+    "origin": "live",
+    "fetched_on": null,
+    "extra": {
+     "width": 4000,
+     "height": 4000,
+     "provider": "rawpixel",
+     "cutout": true
+    },
+    "why": "matches “geometric”, “red”, “circle”",
+    "preview_source": "https://images.rawpixel.com/image_png_400/cHJpdmF0ZS9sci9pbWFnZXMvd2Vic2l0ZS8yMDIyLTA0L2pvYjcyMS0wMjUtcC5wbmc.png"
+   },
+   {
+    "id": "openverse:59d05b54-47a3-43ef-8094-1aaf7b06a6b4",
+    "title": "Geometric compass tool png sticker",
+    "category": "stickers",
+    "source_name": "rawpixel via Openverse",
+    "source_url": "https://www.rawpixel.com/image/6290332/png-sticker-art",
+    "preview_url": "boards/img/swiss-editorial-grid/stickers-06.jpg",
+    "download_url": "https://images.rawpixel.com/image_png_1300/czNmcy1wcml2YXRlL3Jhd3BpeGVsX2ltYWdlcy93ZWJzaXRlX2NvbnRlbnQvam9iNjc5LTE2Ny1wLWwxNjd5NGwwLnBuZw.png",
+    "download_type": "png",
+    "creator": null,
+    "creator_url": null,
+    "license_name": "CC0 (public domain)",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "attribution_required": false,
+    "commercial_ok": true,
+    "derivatives_ok": true,
+    "attribution_text": "\"Geometric compass tool png sticker\" is marked with CC0 1.0. To view the terms, visit https://creativecommons.org/publicdomain/zero/1.0/.",
+    "mood_tags": [
+     "geometric"
+    ],
+    "style_tags": [
+     "circle png",
+     "compass",
+     "compass geometry",
+     "compass math",
+     "compass png",
+     "free math",
+     "geometric compass",
+     "geometry",
+     "geometry tool",
+     "math png sticker"
+    ],
+    "color_tags": [],
+    "origin": "live",
+    "fetched_on": null,
+    "extra": {
+     "width": 2666,
+     "height": 3999,
+     "provider": "rawpixel",
+     "cutout": true
+    },
+    "why": "matches “geometric”, “circle”",
+    "preview_source": "https://images.rawpixel.com/image_png_400/czNmcy1wcml2YXRlL3Jhd3BpeGVsX2ltYWdlcy93ZWJzaXRlX2NvbnRlbnQvam9iNjc5LTE2Ny1wLWwxNjd5NGwwLnBuZw.png"
+   },
+   {
+    "id": "openverse:6c597f0d-7a60-4809-a4bf-d5f2071764e4",
+    "title": "Kazhdan-lusztig graph png sticker, mathematics",
+    "category": "stickers",
+    "source_name": "rawpixel via Openverse",
+    "source_url": "https://www.rawpixel.com/image/6482203/png-sticker-public-domain",
+    "preview_url": "boards/img/swiss-editorial-grid/stickers-07.jpg",
+    "download_url": "https://images.rawpixel.com/image_png_1300/cHJpdmF0ZS9sci9pbWFnZXMvd2Vic2l0ZS8yMDIyLTA0L2pvYjY4NC0wNTYtcF8xLnBuZw.png",
+    "download_type": "png",
+    "creator": null,
+    "creator_url": null,
+    "license_name": "CC0 (public domain)",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "attribution_required": false,
+    "commercial_ok": true,
+    "derivatives_ok": true,
+    "attribution_text": "\"Kazhdan-lusztig graph png sticker, mathematics\" is marked with CC0 1.0. To view the terms, visit https://creativecommons.org/publicdomain/zero/1.0/.",
+    "mood_tags": [
+     "geometric"
+    ],
+    "style_tags": [
+     "geometric",
+     "geometric lines",
+     "geometric shape",
+     "graph",
+     "graphs png",
+     "hexagon",
+     "line art",
+     "math png",
+     "mathemastic line art",
+     "network"
+    ],
+    "color_tags": [],
+    "origin": "live",
+    "fetched_on": null,
+    "extra": {
+     "width": 4000,
+     "height": 4000,
+     "provider": "rawpixel",
+     "cutout": true
+    },
+    "why": "matches “geometric”, “line”",
+    "preview_source": "https://images.rawpixel.com/image_png_400/cHJpdmF0ZS9sci9pbWFnZXMvd2Vic2l0ZS8yMDIyLTA0L2pvYjY4NC0wNTYtcF8xLnBuZw.png"
+   },
+   {
+    "id": "openverse:b8ddf850-481a-426a-bffc-7ab5c1bc8ccb",
+    "title": "Wireframe sphere png sticker, geometric",
+    "category": "stickers",
+    "source_name": "rawpixel via Openverse",
+    "source_url": "https://www.rawpixel.com/image/6526253/png-sticker-planet",
+    "preview_url": "boards/img/swiss-editorial-grid/stickers-08.jpg",
+    "download_url": "https://images.rawpixel.com/image_png_1300/cHJpdmF0ZS9sci9pbWFnZXMvd2Vic2l0ZS8yMDIyLTA0L2pvYjY4NS0wOS1wLnBuZw.png",
+    "download_type": "png",
+    "creator": null,
+    "creator_url": null,
+    "license_name": "CC0 (public domain)",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "attribution_required": false,
+    "commercial_ok": true,
+    "derivatives_ok": true,
+    "attribution_text": "\"Wireframe sphere png sticker, geometric\" is marked with CC0 1.0. To view the terms, visit https://creativecommons.org/publicdomain/zero/1.0/.",
+    "mood_tags": [
+     "geometric"
+    ],
+    "style_tags": [
+     "circle",
+     "circle png",
+     "earth",
+     "element global",
+     "geometric",
+     "geometric shapes",
+     "globe",
+     "planet",
+     "png",
+     "sphere"
+    ],
+    "color_tags": [],
+    "origin": "live",
+    "fetched_on": null,
+    "extra": {
+     "width": 4000,
+     "height": 4000,
+     "provider": "rawpixel",
+     "cutout": true
+    },
+    "why": "matches “geometric”, “circle”",
+    "preview_source": "https://images.rawpixel.com/image_png_400/cHJpdmF0ZS9sci9pbWFnZXMvd2Vic2l0ZS8yMDIyLTA0L2pvYjY4NS0wOS1wLnBuZw.png"
+   },
+   {
+    "id": "openverse:5939c25e-8bc3-4fa7-b661-a63657c40cf6",
+    "title": "3D sphere png sticker, transparent",
+    "category": "stickers",
+    "source_name": "rawpixel via Openverse",
+    "source_url": "https://www.rawpixel.com/image/6772468/png-sticker-public-domain",
+    "preview_url": "boards/img/swiss-editorial-grid/stickers-09.jpg",
+    "download_url": "https://images.rawpixel.com/image_png_1300/cHJpdmF0ZS9sci9pbWFnZXMvd2Vic2l0ZS8yMDIyLTA1L2pvYjcyOC0yNjEtcC5wbmc.png",
+    "download_type": "png",
+    "creator": null,
+    "creator_url": null,
+    "license_name": "CC0 (public domain)",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "attribution_required": false,
+    "commercial_ok": true,
+    "derivatives_ok": true,
+    "attribution_text": "\"3D sphere png sticker, transparent\" is marked with CC0 1.0. To view the terms, visit https://creativecommons.org/publicdomain/zero/1.0/.",
+    "mood_tags": [
+     "geometric"
+    ],
+    "style_tags": [
+     "3d",
+     "abstract",
+     "geometric",
+     "geometric drawing",
+     "geometric printable",
+     "orb",
+     "png",
+     "png circle",
+     "sphere"
+    ],
+    "color_tags": [],
+    "origin": "live",
+    "fetched_on": null,
+    "extra": {
+     "width": 4000,
+     "height": 4000,
+     "provider": "rawpixel",
+     "cutout": true
+    },
+    "why": "matches “geometric”, “circle”",
+    "preview_source": "https://images.rawpixel.com/image_png_400/cHJpdmF0ZS9sci9pbWFnZXMvd2Vic2l0ZS8yMDIyLTA1L2pvYjcyOC0yNjEtcC5wbmc.png"
+   },
+   {
+    "id": "openverse:4ab79b15-dc5c-4059-bf70-316e7f5d8ede",
+    "title": "Floral frame png sticker, transparent",
+    "category": "stickers",
+    "source_name": "rawpixel via Openverse",
+    "source_url": "https://www.rawpixel.com/image/9069944/png-white-background-heart-flower",
+    "preview_url": "boards/img/swiss-editorial-grid/stickers-10.jpg",
+    "download_url": "https://images.rawpixel.com/image_png_1300/cHJpdmF0ZS9sci9pbWFnZXMvd2Vic2l0ZS8yMDIzLTAxL2pvYjk2Mi0xOTlfMS5wbmc.png",
+    "download_type": "png",
+    "creator": null,
+    "creator_url": null,
+    "license_name": "CC0 (public domain)",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "attribution_required": false,
+    "commercial_ok": true,
+    "derivatives_ok": true,
+    "attribution_text": "\"Floral frame png sticker, transparent\" is marked with CC0 1.0. To view the terms, visit https://creativecommons.org/publicdomain/zero/1.0/.",
+    "mood_tags": [
+     "geometric"
+    ],
+    "style_tags": [
+     "floral frame",
+     "floral heart",
+     "flower circle",
+     "geometric background",
+     "geometric shape png",
+     "heart",
+     "plant png",
+     "png flower",
+     "wreath flower",
+     "wreath png"
+    ],
+    "color_tags": [],
+    "origin": "live",
+    "fetched_on": null,
+    "extra": {
+     "width": 4000,
+     "height": 4000,
+     "provider": "rawpixel",
+     "cutout": true
+    },
+    "why": "matches “geometric”, “circle”",
+    "preview_source": "https://images.rawpixel.com/image_png_400/cHJpdmF0ZS9sci9pbWFnZXMvd2Vic2l0ZS8yMDIzLTAxL2pvYjk2Mi0xOTlfMS5wbmc.png"
+   }
+  ],
+  "illustrations": [
+   {
+    "id": "openverse:4c498435-e68a-452b-aaa2-af19a234cccd",
+    "title": "Abstract city skyline border, white",
+    "category": "illustrations",
+    "source_name": "rawpixel via Openverse",
+    "source_url": "https://www.rawpixel.com/image/6284527/image-background-public-domain-abstract",
+    "preview_url": "boards/img/swiss-editorial-grid/illustrations-01.jpg",
+    "download_url": "https://images.rawpixel.com/editor_1024/czNmcy1wcml2YXRlL3Jhd3BpeGVsX2ltYWdlcy93ZWJzaXRlX2NvbnRlbnQvam9iNjc5LTA3My14LmpwZw.jpg",
+    "download_type": "jpg",
+    "creator": null,
+    "creator_url": null,
+    "license_name": "CC0 (public domain)",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "attribution_required": false,
+    "commercial_ok": true,
+    "derivatives_ok": true,
+    "attribution_text": "\"Abstract city skyline border, white\" is marked with CC0 1.0. To view the terms, visit https://creativecommons.org/publicdomain/zero/1.0/.",
+    "mood_tags": [
+     "geometric"
+    ],
+    "style_tags": [
+     "abstract",
+     "abstract city",
+     "abstract geometric",
+     "abstract patterns",
+     "building abstract",
+     "city illustration",
+     "cityscape",
+     "cityscape illustration",
+     "geometric background",
+     "geometric patterns"
+    ],
+    "color_tags": [],
+    "origin": "live",
+    "fetched_on": null,
+    "extra": {
+     "width": 4000,
+     "height": 2666,
+     "provider": "rawpixel",
+     "cutout": true
+    },
+    "why": "matches “geometric”, “white”, “line”",
+    "preview_source": "https://api.openverse.org/v1/images/4c498435-e68a-452b-aaa2-af19a234cccd/thumb/"
+   },
+   {
+    "id": "openverse:0030f13a-e5ab-4f97-acc4-fb309e5a7638",
+    "title": "Circle frame, drawing illustration",
+    "category": "illustrations",
+    "source_name": "rawpixel via Openverse",
+    "source_url": "https://www.rawpixel.com/image/6716456/image-frame-leaf-vintage",
+    "preview_url": "boards/img/swiss-editorial-grid/illustrations-02.jpg",
+    "download_url": "https://images.rawpixel.com/editor_1024/cHJpdmF0ZS9sci9pbWFnZXMvd2Vic2l0ZS8yMDIyLTA1L2pvYjcxNy0wNjcteC5qcGc.jpg",
+    "download_type": "jpg",
+    "creator": null,
+    "creator_url": null,
+    "license_name": "CC0 (public domain)",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "attribution_required": false,
+    "commercial_ok": true,
+    "derivatives_ok": true,
+    "attribution_text": "\"Circle frame, drawing illustration\" is marked with CC0 1.0. To view the terms, visit https://creativecommons.org/publicdomain/zero/1.0/.",
+    "mood_tags": [
+     "circle"
+    ],
+    "style_tags": [
+     "black",
+     "black and white",
+     "blank space",
+     "border",
+     "border frame",
+     "botanical",
+     "circle border",
+     "circle frame",
+     "circular frame",
+     "illustration circle"
+    ],
+    "color_tags": [],
+    "origin": "live",
+    "fetched_on": null,
+    "extra": {
+     "width": 4000,
+     "height": 4000,
+     "provider": "rawpixel",
+     "cutout": true
+    },
+    "why": "matches “black”, “white”, “circle”",
+    "preview_source": "https://api.openverse.org/v1/images/0030f13a-e5ab-4f97-acc4-fb309e5a7638/thumb/"
+   },
+   {
+    "id": "openverse:881281ff-f10a-46ff-b8e8-5c0083d963ba",
+    "title": "Wireframe sphere, geometric illustration",
+    "category": "illustrations",
+    "source_name": "rawpixel via Openverse",
+    "source_url": "https://www.rawpixel.com/image/6526247/image-planet-public-domain-shape",
+    "preview_url": "boards/img/swiss-editorial-grid/illustrations-03.jpg",
+    "download_url": "https://images.rawpixel.com/editor_1024/cHJpdmF0ZS9sci9pbWFnZXMvd2Vic2l0ZS8yMDIyLTA0L2pvYjY4NS0wOS14LmpwZw.jpg",
+    "download_type": "jpg",
+    "creator": null,
+    "creator_url": null,
+    "license_name": "CC0 (public domain)",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "attribution_required": false,
+    "commercial_ok": true,
+    "derivatives_ok": true,
+    "attribution_text": "\"Wireframe sphere, geometric illustration\" is marked with CC0 1.0. To view the terms, visit https://creativecommons.org/publicdomain/zero/1.0/.",
+    "mood_tags": [
+     "geometric"
+    ],
+    "style_tags": [
+     "circle wireframe",
+     "geometric",
+     "global wireframe",
+     "globe",
+     "planet earth",
+     "planets free image",
+     "wireframe",
+     "wireframe art",
+     "wireframe shape",
+     "wireframe sphere"
+    ],
+    "color_tags": [],
+    "origin": "live",
+    "fetched_on": null,
+    "extra": {
+     "width": 4000,
+     "height": 4000,
+     "provider": "rawpixel",
+     "cutout": true
+    },
+    "why": "matches “geometric”, “circle”",
+    "preview_source": "https://api.openverse.org/v1/images/881281ff-f10a-46ff-b8e8-5c0083d963ba/thumb/"
+   },
+   {
+    "id": "openverse:ab433c6a-81ad-4b10-812b-29f84cdede37",
+    "title": "Mitsu-Tomoye, abstract circle illustration",
+    "category": "illustrations",
+    "source_name": "rawpixel via Openverse",
+    "source_url": "https://www.rawpixel.com/image/10194956/image-paper-art-vintage",
+    "preview_url": "boards/img/swiss-editorial-grid/illustrations-04.jpg",
+    "download_url": "https://images.rawpixel.com/editor_1024/cHJpdmF0ZS9sci9pbWFnZXMvd2Vic2l0ZS8yMDIzLTA2L3Bkb3JuYW1lbnRhbGFydDEtdGhlb3JuYW1lbnRhbGFydHNvZmphcGFuMDAxNjQtaW1hZ2UuanBn.jpg",
+    "download_type": "tiff",
+    "creator": null,
+    "creator_url": null,
+    "license_name": "CC0 (public domain)",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "attribution_required": false,
+    "commercial_ok": true,
+    "derivatives_ok": true,
+    "attribution_text": "\"Mitsu-Tomoye, abstract circle illustration\" is marked with CC0 1.0. To view the terms, visit https://creativecommons.org/publicdomain/zero/1.0/.",
+    "mood_tags": [
+     "circle"
+    ],
+    "style_tags": [
+     "abstract",
+     "abstract shapes",
+     "alphabet",
+     "circle design",
+     "line art",
+     "logo",
+     "number",
+     "symbol"
+    ],
+    "color_tags": [],
+    "origin": "live",
+    "fetched_on": null,
+    "extra": {
+     "width": 3697,
+     "height": 3697,
+     "provider": "rawpixel",
+     "cutout": true
+    },
+    "why": "matches “circle”, “line”",
+    "preview_source": "https://api.openverse.org/v1/images/ab433c6a-81ad-4b10-812b-29f84cdede37/thumb/"
+   },
+   {
+    "id": "openverse:5178c294-a162-464e-aabe-2ac2b5e3f835",
+    "title": "Geometric Wallpaper",
+    "category": "illustrations",
+    "source_name": "rawpixel via Openverse",
+    "source_url": "https://www.rawpixel.com/image/5967900/geometric-wallpaper",
+    "preview_url": "boards/img/swiss-editorial-grid/illustrations-05.jpg",
+    "download_url": "https://images.rawpixel.com/editor_1024/czNmcy1wcml2YXRlL3Jhd3BpeGVsX2ltYWdlcy93ZWJzaXRlX2NvbnRlbnQvbHIvbnMxMTQwOC1pbWFnZS1rd3lzMnBhbC5qcGc.jpg",
+    "download_type": "jpg",
+    "creator": null,
+    "creator_url": null,
+    "license_name": "CC0 (public domain)",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "attribution_required": false,
+    "commercial_ok": true,
+    "derivatives_ok": true,
+    "attribution_text": "\"Geometric Wallpaper\" is marked with CC0 1.0. To view the terms, visit https://creativecommons.org/publicdomain/zero/1.0/.",
+    "mood_tags": [
+     "geometric"
+    ],
+    "style_tags": [
+     "art",
+     "colorful",
+     "geometric",
+     "illustration",
+     "purple",
+     "shapes"
+    ],
+    "color_tags": [],
+    "origin": "live",
+    "fetched_on": null,
+    "extra": {
+     "width": 3500,
+     "height": 2500,
+     "provider": "rawpixel",
+     "cutout": true
+    },
+    "why": "matches “geometric”, “paper”",
+    "preview_source": "https://api.openverse.org/v1/images/5178c294-a162-464e-aabe-2ac2b5e3f835/thumb/"
+   },
+   {
+    "id": "openverse:8eed0753-e252-4acc-900c-947292ca8602",
+    "title": "Fruit circle illustration",
+    "category": "illustrations",
+    "source_name": "rawpixel via Openverse",
+    "source_url": "https://www.rawpixel.com/image/10164724/image-white-background-art",
+    "preview_url": "boards/img/swiss-editorial-grid/illustrations-06.jpg",
+    "download_url": "https://images.rawpixel.com/editor_1024/cHJpdmF0ZS9sci9pbWFnZXMvd2Vic2l0ZS8yMDIzLTA1L2pvYjk2My1iLTA3Ny14XzIuanBn.jpg",
+    "download_type": "jpg",
+    "creator": null,
+    "creator_url": null,
+    "license_name": "CC0 (public domain)",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "attribution_required": false,
+    "commercial_ok": true,
+    "derivatives_ok": true,
+    "attribution_text": "\"Fruit circle illustration\" is marked with CC0 1.0. To view the terms, visit https://creativecommons.org/publicdomain/zero/1.0/.",
+    "mood_tags": [
+     "circle"
+    ],
+    "style_tags": [
+     "abundance",
+     "art",
+     "circle",
+     "clip art",
+     "clipart",
+     "color",
+     "copy space",
+     "floral line art",
+     "fruit line drawing"
+    ],
+    "color_tags": [],
+    "origin": "live",
+    "fetched_on": null,
+    "extra": {
+     "width": 4000,
+     "height": 4000,
+     "provider": "rawpixel",
+     "cutout": true
+    },
+    "why": "matches “circle”, “line”",
+    "preview_source": "https://api.openverse.org/v1/images/8eed0753-e252-4acc-900c-947292ca8602/thumb/"
+   },
+   {
+    "id": "openverse:7f8a5cdd-dc38-4571-b3ad-afe6bada38d2",
+    "title": "Bebra (1913) by Adriaan Korteweg",
+    "category": "illustrations",
+    "source_name": "rawpixel via Openverse",
+    "source_url": "https://www.rawpixel.com/image/27486941/bebra-1913-adriaan-korteweg",
+    "preview_url": "boards/img/swiss-editorial-grid/illustrations-07.jpg",
+    "download_url": "https://images.rawpixel.com/editor_1024/cHJpdmF0ZS9sci9pbWFnZXMvd2Vic2l0ZS8yMDI2LTA3L2xlbmJhY2hoYXVzLTE0NjEuanBn.jpg",
+    "download_type": "jpg",
+    "creator": null,
+    "creator_url": null,
+    "license_name": "CC0 (public domain)",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "attribution_required": false,
+    "commercial_ok": true,
+    "derivatives_ok": true,
+    "attribution_text": "\"Bebra (1913) by Adriaan Korteweg\" is marked with CC0 1.0. To view the terms, visit https://creativecommons.org/publicdomain/zero/1.0/.",
+    "mood_tags": [
+     "geometric"
+    ],
+    "style_tags": [
+     "abstract",
+     "buildings",
+     "geometric",
+     "geometric patterns",
+     "illustration",
+     "patterns",
+     "trains"
+    ],
+    "color_tags": [],
+    "origin": "live",
+    "fetched_on": null,
+    "extra": {
+     "width": 2000,
+     "height": 961,
+     "provider": "rawpixel",
+     "cutout": true
+    },
+    "why": "matches “geometric”, “building”",
+    "preview_source": "https://api.openverse.org/v1/images/7f8a5cdd-dc38-4571-b3ad-afe6bada38d2/thumb/"
+   },
+   {
+    "id": "openverse:5df73183-a96b-4518-92b6-95bbd1ac2cf7",
+    "title": "Tomoye, abstract circle illustration",
+    "category": "illustrations",
+    "source_name": "rawpixel via Openverse",
+    "source_url": "https://www.rawpixel.com/image/10194952/image-paper-moon-art",
+    "preview_url": "boards/img/swiss-editorial-grid/illustrations-08.jpg",
+    "download_url": "https://images.rawpixel.com/editor_1024/cHJpdmF0ZS9sci9pbWFnZXMvd2Vic2l0ZS8yMDIzLTA2L3Bkb3JuYW1lbnRhbGFydDEtdGhlb3JuYW1lbnRhbGFydHNvZmphcGFuMDAxNjMtaW1hZ2VfMS5qcGc.jpg",
+    "download_type": "tiff",
+    "creator": null,
+    "creator_url": null,
+    "license_name": "CC0 (public domain)",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "attribution_required": false,
+    "commercial_ok": true,
+    "derivatives_ok": true,
+    "attribution_text": "\"Tomoye, abstract circle illustration\" is marked with CC0 1.0. To view the terms, visit https://creativecommons.org/publicdomain/zero/1.0/.",
+    "mood_tags": [
+     "circle"
+    ],
+    "style_tags": [
+     "abstract",
+     "astronomy",
+     "japan",
+     "line art",
+     "logo",
+     "moon",
+     "night",
+     "symbol"
+    ],
+    "color_tags": [],
+    "origin": "live",
+    "fetched_on": null,
+    "extra": {
+     "width": 3696,
+     "height": 3696,
+     "provider": "rawpixel",
+     "cutout": true
+    },
+    "why": "matches “circle”, “line”",
+    "preview_source": "https://api.openverse.org/v1/images/5df73183-a96b-4518-92b6-95bbd1ac2cf7/thumb/"
+   }
+  ],
+  "shapes": [
+   {
+    "id": "fetch-shape:circle:2793602657",
+    "title": "Circle",
+    "category": "shapes",
+    "source_name": "fetch shape maker",
+    "source_url": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20200%20200%22%3E%3Ccircle%20cx%3D%22100%22%20cy%3D%22100%22%20r%3D%2288%22%20fill%3D%22%23a39d90%22%2F%3E%3C%2Fsvg%3E",
+    "preview_url": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20200%20200%22%3E%3Ccircle%20cx%3D%22100%22%20cy%3D%22100%22%20r%3D%2288%22%20fill%3D%22%23a39d90%22%2F%3E%3C%2Fsvg%3E",
+    "download_url": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20200%20200%22%3E%3Ccircle%20cx%3D%22100%22%20cy%3D%22100%22%20r%3D%2288%22%20fill%3D%22%23a39d90%22%2F%3E%3C%2Fsvg%3E",
+    "download_type": "svg",
+    "creator": null,
+    "creator_url": null,
+    "license_name": "Free to use (made by fetch)",
+    "license_url": null,
+    "attribution_required": false,
+    "commercial_ok": true,
+    "derivatives_ok": true,
+    "attribution_text": null,
+    "mood_tags": [
+     "geometric",
+     "minimal",
+     "flat"
+    ],
+    "style_tags": [
+     "rounded",
+     "calm",
+     "minimal",
+     "geometric",
+     "flat"
+    ],
+    "color_tags": [],
+    "origin": "generated",
+    "fetched_on": null,
+    "extra": {
+     "kind": "circle",
+     "colours": [
+      "#a39d90",
+      "#111111"
+     ],
+     "generated": true
+    },
+    "why": "matches “geometric”, “minimal”, “flat”"
+   },
+   {
+    "id": "fetch-shape:arch:2793602674",
+    "title": "Arch",
+    "category": "shapes",
+    "source_name": "fetch shape maker",
+    "source_url": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20200%20200%22%3E%3Cpath%20d%3D%22M30%20190%20V100%20A70%2070%200%200%201%20170%20100%20V190Z%22%20fill%3D%22%23111111%22%2F%3E%3C%2Fsvg%3E",
+    "preview_url": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20200%20200%22%3E%3Cpath%20d%3D%22M30%20190%20V100%20A70%2070%200%200%201%20170%20100%20V190Z%22%20fill%3D%22%23111111%22%2F%3E%3C%2Fsvg%3E",
+    "download_url": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20200%20200%22%3E%3Cpath%20d%3D%22M30%20190%20V100%20A70%2070%200%200%201%20170%20100%20V190Z%22%20fill%3D%22%23111111%22%2F%3E%3C%2Fsvg%3E",
+    "download_type": "svg",
+    "creator": null,
+    "creator_url": null,
+    "license_name": "Free to use (made by fetch)",
+    "license_url": null,
+    "attribution_required": false,
+    "commercial_ok": true,
+    "derivatives_ok": true,
+    "attribution_text": null,
+    "mood_tags": [
+     "geometric",
+     "minimal",
+     "flat"
+    ],
+    "style_tags": [
+     "calm",
+     "minimal",
+     "geometric",
+     "flat"
+    ],
+    "color_tags": [],
+    "origin": "generated",
+    "fetched_on": null,
+    "extra": {
+     "kind": "arch",
+     "colours": [
+      "#111111",
+      "#d7261e"
+     ],
+     "generated": true
+    },
+    "why": "matches “geometric”, “minimal”, “flat”"
+   },
+   {
+    "id": "fetch-shape:half:2793602691",
+    "title": "Half circle",
+    "category": "shapes",
+    "source_name": "fetch shape maker",
+    "source_url": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20200%20200%22%3E%3Cpath%20d%3D%22M10%20140%20A90%2090%200%200%201%20190%20140Z%22%20fill%3D%22%23d7261e%22%2F%3E%3C%2Fsvg%3E",
+    "preview_url": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20200%20200%22%3E%3Cpath%20d%3D%22M10%20140%20A90%2090%200%200%201%20190%20140Z%22%20fill%3D%22%23d7261e%22%2F%3E%3C%2Fsvg%3E",
+    "download_url": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20200%20200%22%3E%3Cpath%20d%3D%22M10%20140%20A90%2090%200%200%201%20190%20140Z%22%20fill%3D%22%23d7261e%22%2F%3E%3C%2Fsvg%3E",
+    "download_type": "svg",
+    "creator": null,
+    "creator_url": null,
+    "license_name": "Free to use (made by fetch)",
+    "license_url": null,
+    "attribution_required": false,
+    "commercial_ok": true,
+    "derivatives_ok": true,
+    "attribution_text": null,
+    "mood_tags": [
+     "geometric",
+     "flat"
+    ],
+    "style_tags": [
+     "geometric",
+     "flat",
+     "filled",
+     "duotone"
+    ],
+    "color_tags": [],
+    "origin": "generated",
+    "fetched_on": null,
+    "extra": {
+     "kind": "half",
+     "colours": [
+      "#d7261e",
+      "#a39d90"
+     ],
+     "generated": true
+    },
+    "why": "matches “geometric”, “flat”, “circle”"
+   },
+   {
+    "id": "fetch-shape:star:2793602708",
+    "title": "Star",
+    "category": "shapes",
+    "source_name": "fetch shape maker",
+    "source_url": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20200%20200%22%3E%3Cpolygon%20points%3D%22100.0%2C8.0%20126.7%2C63.2%20187.5%2C71.6%20143.2%2C114.0%20154.1%2C174.4%20100.0%2C145.5%2045.9%2C174.4%2056.8%2C114.0%2012.5%2C71.6%2073.3%2C63.2%22%20fill%3D%22%23a39d90%22%2F%3E%3C%2Fsvg%3E",
+    "preview_url": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20200%20200%22%3E%3Cpolygon%20points%3D%22100.0%2C8.0%20126.7%2C63.2%20187.5%2C71.6%20143.2%2C114.0%20154.1%2C174.4%20100.0%2C145.5%2045.9%2C174.4%2056.8%2C114.0%2012.5%2C71.6%2073.3%2C63.2%22%20fill%3D%22%23a39d90%22%2F%3E%3C%2Fsvg%3E",
+    "download_url": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20200%20200%22%3E%3Cpolygon%20points%3D%22100.0%2C8.0%20126.7%2C63.2%20187.5%2C71.6%20143.2%2C114.0%20154.1%2C174.4%20100.0%2C145.5%2045.9%2C174.4%2056.8%2C114.0%2012.5%2C71.6%2073.3%2C63.2%22%20fill%3D%22%23a39d90%22%2F%3E%3C%2Fsvg%3E",
+    "download_type": "svg",
+    "creator": null,
+    "creator_url": null,
+    "license_name": "Free to use (made by fetch)",
+    "license_url": null,
+    "attribution_required": false,
+    "commercial_ok": true,
+    "derivatives_ok": true,
+    "attribution_text": null,
+    "mood_tags": [
+     "geometric",
+     "flat"
+    ],
+    "style_tags": [
+     "playful",
+     "geometric",
+     "flat",
+     "bold",
+     "filled"
+    ],
+    "color_tags": [],
+    "origin": "generated",
+    "fetched_on": null,
+    "extra": {
+     "kind": "star",
+     "colours": [
+      "#a39d90",
+      "#111111"
+     ],
+     "generated": true
+    },
+    "why": "matches “geometric”, “flat”"
+   },
+   {
+    "id": "fetch-shape:frame:2793602725",
+    "title": "Rounded frame",
+    "category": "shapes",
+    "source_name": "fetch shape maker",
+    "source_url": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20200%20200%22%3E%3Crect%20x%3D%2214%22%20y%3D%2224%22%20width%3D%22172%22%20height%3D%22152%22%20rx%3D%2237%22%20fill%3D%22none%22%20stroke%3D%22%23111111%22%20stroke-width%3D%229%22%2F%3E%3C%2Fsvg%3E",
+    "preview_url": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20200%20200%22%3E%3Crect%20x%3D%2214%22%20y%3D%2224%22%20width%3D%22172%22%20height%3D%22152%22%20rx%3D%2237%22%20fill%3D%22none%22%20stroke%3D%22%23111111%22%20stroke-width%3D%229%22%2F%3E%3C%2Fsvg%3E",
+    "download_url": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20200%20200%22%3E%3Crect%20x%3D%2214%22%20y%3D%2224%22%20width%3D%22172%22%20height%3D%22152%22%20rx%3D%2237%22%20fill%3D%22none%22%20stroke%3D%22%23111111%22%20stroke-width%3D%229%22%2F%3E%3C%2Fsvg%3E",
+    "download_type": "svg",
+    "creator": null,
+    "creator_url": null,
+    "license_name": "Free to use (made by fetch)",
+    "license_url": null,
+    "attribution_required": false,
+    "commercial_ok": true,
+    "derivatives_ok": true,
+    "attribution_text": null,
+    "mood_tags": [
+     "geometric",
+     "minimal"
+    ],
+    "style_tags": [
+     "minimal",
+     "geometric",
+     "vintage",
+     "ornate",
+     "technical"
+    ],
+    "color_tags": [],
+    "origin": "generated",
+    "fetched_on": null,
+    "extra": {
+     "kind": "frame",
+     "colours": [
+      "#111111",
+      "#d7261e"
+     ],
+     "generated": true
+    },
+    "why": "matches “geometric”, “minimal”"
+   },
+   {
+    "id": "fetch-shape:dots:2793602742",
+    "title": "Dotted line",
+    "category": "shapes",
+    "source_name": "fetch shape maker",
+    "source_url": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20200%20200%22%3E%3Ccircle%20cx%3D%2216.0%22%20cy%3D%22100%22%20r%3D%2210.6%22%20fill%3D%22%23d7261e%22%2F%3E%3Ccircle%20cx%3D%2249.8%22%20cy%3D%22100%22%20r%3D%2210.6%22%20fill%3D%22%23d7261e%22%2F%3E%3Ccircle%20cx%3D%2283.6%22%20cy%3D%22100%22%20r%3D%2210.6%22%20fill%3D%22%23d7261e%22%2F%3E%3Ccircle%20cx%3D%22117.3%22%20cy%3D%22100%22%20r%3D%2210.6%22%20fill%3D%22%23d7261e%22%2F%3E%3Ccircle%20cx%3D%22151.1%22%20cy%3D%22100%22%20r%3D%2210.6%22%20fill%3D%22%23d7261e%22%2F%3E%3C%2Fsvg%3E",
+    "preview_url": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20200%20200%22%3E%3Ccircle%20cx%3D%2216.0%22%20cy%3D%22100%22%20r%3D%2210.6%22%20fill%3D%22%23d7261e%22%2F%3E%3Ccircle%20cx%3D%2249.8%22%20cy%3D%22100%22%20r%3D%2210.6%22%20fill%3D%22%23d7261e%22%2F%3E%3Ccircle%20cx%3D%2283.6%22%20cy%3D%22100%22%20r%3D%2210.6%22%20fill%3D%22%23d7261e%22%2F%3E%3Ccircle%20cx%3D%22117.3%22%20cy%3D%22100%22%20r%3D%2210.6%22%20fill%3D%22%23d7261e%22%2F%3E%3Ccircle%20cx%3D%22151.1%22%20cy%3D%22100%22%20r%3D%2210.6%22%20fill%3D%22%23d7261e%22%2F%3E%3C%2Fsvg%3E",
+    "download_url": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20200%20200%22%3E%3Ccircle%20cx%3D%2216.0%22%20cy%3D%22100%22%20r%3D%2210.6%22%20fill%3D%22%23d7261e%22%2F%3E%3Ccircle%20cx%3D%2249.8%22%20cy%3D%22100%22%20r%3D%2210.6%22%20fill%3D%22%23d7261e%22%2F%3E%3Ccircle%20cx%3D%2283.6%22%20cy%3D%22100%22%20r%3D%2210.6%22%20fill%3D%22%23d7261e%22%2F%3E%3Ccircle%20cx%3D%22117.3%22%20cy%3D%22100%22%20r%3D%2210.6%22%20fill%3D%22%23d7261e%22%2F%3E%3Ccircle%20cx%3D%22151.1%22%20cy%3D%22100%22%20r%3D%2210.6%22%20fill%3D%22%23d7261e%22%2F%3E%3C%2Fsvg%3E",
+    "download_type": "svg",
+    "creator": null,
+    "creator_url": null,
+    "license_name": "Free to use (made by fetch)",
+    "license_url": null,
+    "attribution_required": false,
+    "commercial_ok": true,
+    "derivatives_ok": true,
+    "attribution_text": null,
+    "mood_tags": [
+     "minimal"
+    ],
+    "style_tags": [
+     "minimal",
+     "technical",
+     "outline"
+    ],
+    "color_tags": [],
+    "origin": "generated",
+    "fetched_on": null,
+    "extra": {
+     "kind": "dots",
+     "colours": [
+      "#d7261e",
+      "#a39d90"
+     ],
+     "generated": true
+    },
+    "why": "matches “minimal”, “line”"
+   },
+   {
+    "id": "fetch-shape:squiggle:2793602827",
+    "title": "Squiggle line",
+    "category": "shapes",
+    "source_name": "fetch shape maker",
+    "source_url": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20200%20200%22%3E%3Cpath%20d%3D%22M10%20100%20Q25.752620075829327%2046.96255295537412%2041.505240151658654%2087.9465502128005%20Q53.220240340102464%2062.10154538974166%2064.93524052854627%20105.79200411913916%20Q77.48293038923293%20117.63534598983824%2090.0306202499196%2095.65297306049615%20Q104.44373255828395%20123.62976051867008%20118.85684486664832%2088.86387401493266%20Q130.252193861641%2074.04596033506095%20141.64754285663366%2090.1137185189873%20Q156.52751416014507%2053.00770336762071%20171.40748546365649%20103.94403639947996%20Q184.2614621752873%2040.04670259542763%20197.11543888691813%2086.49145273026079%22%20fill%3D%22none%22%20stroke%3D%22%23111111%22%20stroke-width%3D%229%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E",
+    "preview_url": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20200%20200%22%3E%3Cpath%20d%3D%22M10%20100%20Q25.752620075829327%2046.96255295537412%2041.505240151658654%2087.9465502128005%20Q53.220240340102464%2062.10154538974166%2064.93524052854627%20105.79200411913916%20Q77.48293038923293%20117.63534598983824%2090.0306202499196%2095.65297306049615%20Q104.44373255828395%20123.62976051867008%20118.85684486664832%2088.86387401493266%20Q130.252193861641%2074.04596033506095%20141.64754285663366%2090.1137185189873%20Q156.52751416014507%2053.00770336762071%20171.40748546365649%20103.94403639947996%20Q184.2614621752873%2040.04670259542763%20197.11543888691813%2086.49145273026079%22%20fill%3D%22none%22%20stroke%3D%22%23111111%22%20stroke-width%3D%229%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E",
+    "download_url": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20200%20200%22%3E%3Cpath%20d%3D%22M10%20100%20Q25.752620075829327%2046.96255295537412%2041.505240151658654%2087.9465502128005%20Q53.220240340102464%2062.10154538974166%2064.93524052854627%20105.79200411913916%20Q77.48293038923293%20117.63534598983824%2090.0306202499196%2095.65297306049615%20Q104.44373255828395%20123.62976051867008%20118.85684486664832%2088.86387401493266%20Q130.252193861641%2074.04596033506095%20141.64754285663366%2090.1137185189873%20Q156.52751416014507%2053.00770336762071%20171.40748546365649%20103.94403639947996%20Q184.2614621752873%2040.04670259542763%20197.11543888691813%2086.49145273026079%22%20fill%3D%22none%22%20stroke%3D%22%23111111%22%20stroke-width%3D%229%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E",
+    "download_type": "svg",
+    "creator": null,
+    "creator_url": null,
+    "license_name": "Free to use (made by fetch)",
+    "license_url": null,
+    "attribution_required": false,
+    "commercial_ok": true,
+    "derivatives_ok": true,
+    "attribution_text": null,
+    "mood_tags": [],
+    "style_tags": [
+     "organic",
+     "playful",
+     "hand-drawn"
+    ],
+    "color_tags": [],
+    "origin": "generated",
+    "fetched_on": null,
+    "extra": {
+     "kind": "squiggle",
+     "colours": [
+      "#111111",
+      "#d7261e"
+     ],
+     "generated": true
+    },
+    "why": "matches “line”"
+   },
+   {
+    "id": "fetch-shape:wave:2793602844",
+    "title": "Wavy line",
+    "category": "shapes",
+    "source_name": "fetch shape maker",
+    "source_url": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20200%20200%22%3E%3Cpath%20d%3D%22M8%20100%20q11.5%20-32.376451270189136%2023%200%20t23%200%20q11.5%20-32.376451270189136%2023%200%20t23%200%20q11.5%20-32.376451270189136%2023%200%20t23%200%20q11.5%20-32.376451270189136%2023%200%20t23%200%22%20fill%3D%22none%22%20stroke%3D%22%23d7261e%22%20stroke-width%3D%229%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E",
+    "preview_url": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20200%20200%22%3E%3Cpath%20d%3D%22M8%20100%20q11.5%20-32.376451270189136%2023%200%20t23%200%20q11.5%20-32.376451270189136%2023%200%20t23%200%20q11.5%20-32.376451270189136%2023%200%20t23%200%20q11.5%20-32.376451270189136%2023%200%20t23%200%22%20fill%3D%22none%22%20stroke%3D%22%23d7261e%22%20stroke-width%3D%229%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E",
+    "download_url": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20200%20200%22%3E%3Cpath%20d%3D%22M8%20100%20q11.5%20-32.376451270189136%2023%200%20t23%200%20q11.5%20-32.376451270189136%2023%200%20t23%200%20q11.5%20-32.376451270189136%2023%200%20t23%200%20q11.5%20-32.376451270189136%2023%200%20t23%200%22%20fill%3D%22none%22%20stroke%3D%22%23d7261e%22%20stroke-width%3D%229%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E",
+    "download_type": "svg",
+    "creator": null,
+    "creator_url": null,
+    "license_name": "Free to use (made by fetch)",
+    "license_url": null,
+    "attribution_required": false,
+    "commercial_ok": true,
+    "derivatives_ok": true,
+    "attribution_text": null,
+    "mood_tags": [],
+    "style_tags": [
+     "rounded",
+     "soft",
+     "hand-drawn",
+     "calm",
+     "outline"
+    ],
+    "color_tags": [],
+    "origin": "generated",
+    "fetched_on": null,
+    "extra": {
+     "kind": "wave",
+     "colours": [
+      "#d7261e",
+      "#a39d90"
+     ],
+     "generated": true
+    },
+    "why": "matches “line”"
+   }
+  ],
+  "icons": [
+   {
+    "id": "iconify:mingcute:grid-line",
+    "title": "grid line",
+    "category": "icons",
+    "source_name": "Iconify · MingCute Icon",
+    "source_url": "https://icon-sets.iconify.design/mingcute/grid-line/",
+    "preview_url": "boards/img/swiss-editorial-grid/icons-01.svg",
+    "download_url": "https://api.iconify.design/mingcute/grid-line.svg?download=1",
+    "download_type": "svg",
+    "creator": "MingCute Design",
+    "creator_url": "https://github.com/Richard9394/MingCute",
+    "license_name": "Apache 2.0",
+    "license_url": "https://github.com/Richard9394/MingCute/blob/main/LICENSE",
+    "attribution_required": false,
+    "commercial_ok": true,
+    "derivatives_ok": true,
+    "attribution_text": null,
+    "mood_tags": [
+     "grid"
+    ],
+    "style_tags": [
+     "outline",
+     "monochrome",
+     "precise shapes",
+     "has padding"
+    ],
+    "color_tags": [],
+    "origin": "live",
+    "fetched_on": null,
+    "extra": {
+     "prefix": "mingcute",
+     "name": "grid-line",
+     "set": "MingCute Icon",
+     "colourful": false
+    },
+    "why": "matches “grid”, “line”",
+    "preview_source": "https://api.iconify.design/mingcute/grid-line.svg"
+   },
+   {
+    "id": "iconify:mdi:grid",
+    "title": "grid",
+    "category": "icons",
+    "source_name": "Iconify · Material Design Icons",
+    "source_url": "https://icon-sets.iconify.design/mdi/grid/",
+    "preview_url": "boards/img/swiss-editorial-grid/icons-02.svg",
+    "download_url": "https://api.iconify.design/mdi/grid.svg?download=1",
+    "download_type": "svg",
+    "creator": "Pictogrammers",
+    "creator_url": "https://github.com/Templarian/MaterialDesign",
+    "license_name": "Apache 2.0",
+    "license_url": "https://github.com/Templarian/MaterialDesign/blob/master/LICENSE",
+    "attribution_required": false,
+    "commercial_ok": true,
+    "derivatives_ok": true,
+    "attribution_text": null,
+    "mood_tags": [
+     "grid"
+    ],
+    "style_tags": [
+     "monochrome",
+     "precise shapes",
+     "has padding"
+    ],
+    "color_tags": [],
+    "origin": "live",
+    "fetched_on": null,
+    "extra": {
+     "prefix": "mdi",
+     "name": "grid",
+     "set": "Material Design Icons",
+     "colourful": false
+    },
+    "why": "matches “grid”",
+    "preview_source": "https://api.iconify.design/mdi/grid.svg"
+   },
+   {
+    "id": "iconify:academicons:cv-square",
+    "title": "cv square",
+    "category": "icons",
+    "source_name": "Iconify · Academicons",
+    "source_url": "https://icon-sets.iconify.design/academicons/cv-square/",
+    "preview_url": "boards/img/swiss-editorial-grid/icons-03.svg",
+    "download_url": "https://api.iconify.design/academicons/cv-square.svg?download=1",
+    "download_type": "svg",
+    "creator": "James Walsh",
+    "creator_url": "https://github.com/jpswalsh/academicons",
+    "license_name": "SIL Open Font License 1.1",
+    "license_url": "https://scripts.sil.org/cms/scripts/page.php?site_id=nrsi&id=OFL",
+    "attribution_required": false,
+    "commercial_ok": true,
+    "derivatives_ok": true,
+    "attribution_text": null,
+    "mood_tags": [
+     "square"
+    ],
+    "style_tags": [
+     "monochrome"
+    ],
+    "color_tags": [],
+    "origin": "live",
+    "fetched_on": null,
+    "extra": {
+     "prefix": "academicons",
+     "name": "cv-square",
+     "set": "Academicons",
+     "colourful": false
+    },
+    "why": "matches “square”",
+    "preview_source": "https://api.iconify.design/academicons/cv-square.svg"
+   },
+   {
+    "id": "iconify:mdi-light:grid",
+    "title": "grid",
+    "category": "icons",
+    "source_name": "Iconify · Material Design Light",
+    "source_url": "https://icon-sets.iconify.design/mdi-light/grid/",
+    "preview_url": "boards/img/swiss-editorial-grid/icons-04.svg",
+    "download_url": "https://api.iconify.design/mdi-light/grid.svg?download=1",
+    "download_type": "svg",
+    "creator": "Pictogrammers",
+    "creator_url": "https://github.com/Templarian/MaterialDesignLight",
+    "license_name": "SIL Open Font License 1.1",
+    "license_url": "https://github.com/Templarian/MaterialDesignLight/blob/master/LICENSE.md",
+    "attribution_required": false,
+    "commercial_ok": true,
+    "derivatives_ok": true,
+    "attribution_text": null,
+    "mood_tags": [
+     "grid"
+    ],
+    "style_tags": [
+     "monochrome",
+     "precise shapes",
+     "has padding"
+    ],
+    "color_tags": [],
+    "origin": "live",
+    "fetched_on": null,
+    "extra": {
+     "prefix": "mdi-light",
+     "name": "grid",
+     "set": "Material Design Light",
+     "colourful": false
+    },
+    "why": "matches “grid”",
+    "preview_source": "https://api.iconify.design/mdi-light/grid.svg"
+   },
+   {
+    "id": "iconify:academicons:acm-square",
+    "title": "acm square",
+    "category": "icons",
+    "source_name": "Iconify · Academicons",
+    "source_url": "https://icon-sets.iconify.design/academicons/acm-square/",
+    "preview_url": "boards/img/swiss-editorial-grid/icons-05.svg",
+    "download_url": "https://api.iconify.design/academicons/acm-square.svg?download=1",
+    "download_type": "svg",
+    "creator": "James Walsh",
+    "creator_url": "https://github.com/jpswalsh/academicons",
+    "license_name": "SIL Open Font License 1.1",
+    "license_url": "https://scripts.sil.org/cms/scripts/page.php?site_id=nrsi&id=OFL",
+    "attribution_required": false,
+    "commercial_ok": true,
+    "derivatives_ok": true,
+    "attribution_text": null,
+    "mood_tags": [
+     "square"
+    ],
+    "style_tags": [
+     "monochrome"
+    ],
+    "color_tags": [],
+    "origin": "live",
+    "fetched_on": null,
+    "extra": {
+     "prefix": "academicons",
+     "name": "acm-square",
+     "set": "Academicons",
+     "colourful": false
+    },
+    "why": "matches “square”",
+    "preview_source": "https://api.iconify.design/academicons/acm-square.svg"
+   },
+   {
+    "id": "iconify:iconoven:grid",
+    "title": "grid",
+    "category": "icons",
+    "source_name": "Iconify · IconOven",
+    "source_url": "https://icon-sets.iconify.design/iconoven/grid/",
+    "preview_url": "boards/img/swiss-editorial-grid/icons-06.svg",
+    "download_url": "https://api.iconify.design/iconoven/grid.svg?download=1",
+    "download_type": "svg",
+    "creator": "Appic Marketing",
+    "creator_url": "https://iconoven.com/icons",
+    "license_name": "MIT",
+    "license_url": "https://opensource.org/license/mit",
+    "attribution_required": false,
+    "commercial_ok": true,
+    "derivatives_ok": true,
+    "attribution_text": null,
+    "mood_tags": [
+     "grid"
+    ],
+    "style_tags": [
+     "monochrome",
+     "precise shapes",
+     "has padding",
+     "uses stroke"
+    ],
+    "color_tags": [],
+    "origin": "live",
+    "fetched_on": null,
+    "extra": {
+     "prefix": "iconoven",
+     "name": "grid",
+     "set": "IconOven",
+     "colourful": false
+    },
+    "why": "matches “grid”",
+    "preview_source": "https://api.iconify.design/iconoven/grid.svg"
+   },
+   {
+    "id": "iconify:academicons:ads-square",
+    "title": "ads square",
+    "category": "icons",
+    "source_name": "Iconify · Academicons",
+    "source_url": "https://icon-sets.iconify.design/academicons/ads-square/",
+    "preview_url": "boards/img/swiss-editorial-grid/icons-07.svg",
+    "download_url": "https://api.iconify.design/academicons/ads-square.svg?download=1",
+    "download_type": "svg",
+    "creator": "James Walsh",
+    "creator_url": "https://github.com/jpswalsh/academicons",
+    "license_name": "SIL Open Font License 1.1",
+    "license_url": "https://scripts.sil.org/cms/scripts/page.php?site_id=nrsi&id=OFL",
+    "attribution_required": false,
+    "commercial_ok": true,
+    "derivatives_ok": true,
+    "attribution_text": null,
+    "mood_tags": [
+     "square"
+    ],
+    "style_tags": [
+     "monochrome"
+    ],
+    "color_tags": [],
+    "origin": "live",
+    "fetched_on": null,
+    "extra": {
+     "prefix": "academicons",
+     "name": "ads-square",
+     "set": "Academicons",
+     "colourful": false
+    },
+    "why": "matches “square”",
+    "preview_source": "https://api.iconify.design/academicons/ads-square.svg"
+   },
+   {
+    "id": "iconify:iconoven:grid-sharp",
+    "title": "grid sharp",
+    "category": "icons",
+    "source_name": "Iconify · IconOven",
+    "source_url": "https://icon-sets.iconify.design/iconoven/grid-sharp/",
+    "preview_url": "boards/img/swiss-editorial-grid/icons-08.svg",
+    "download_url": "https://api.iconify.design/iconoven/grid-sharp.svg?download=1",
+    "download_type": "svg",
+    "creator": "Appic Marketing",
+    "creator_url": "https://iconoven.com/icons",
+    "license_name": "MIT",
+    "license_url": "https://opensource.org/license/mit",
+    "attribution_required": false,
+    "commercial_ok": true,
+    "derivatives_ok": true,
+    "attribution_text": null,
+    "mood_tags": [
+     "grid"
+    ],
+    "style_tags": [
+     "sharp",
+     "monochrome",
+     "precise shapes",
+     "has padding",
+     "uses stroke"
+    ],
+    "color_tags": [],
+    "origin": "live",
+    "fetched_on": null,
+    "extra": {
+     "prefix": "iconoven",
+     "name": "grid-sharp",
+     "set": "IconOven",
+     "colourful": false
+    },
+    "why": "matches “grid”",
+    "preview_source": "https://api.iconify.design/iconoven/grid-sharp.svg"
+   }
+  ],
+  "typography": [
+   {
+    "id": "fontsource:inter",
+    "title": "Inter",
+    "category": "typography",
+    "source_name": "Google Fonts",
+    "source_url": "https://fonts.google.com/specimen/Inter",
+    "preview_url": null,
+    "download_url": "https://fonts.google.com/specimen/Inter",
+    "download_type": "page",
+    "creator": null,
+    "creator_url": null,
+    "license_name": "SIL Open Font License 1.1",
+    "license_url": "https://openfontlicense.org",
+    "attribution_required": false,
+    "commercial_ok": true,
+    "derivatives_ok": true,
+    "attribution_text": null,
+    "mood_tags": [
+     "suggested for “swiss”"
+    ],
+    "style_tags": [
+     "sans-serif",
+     "variable",
+     "italic"
+    ],
+    "color_tags": [],
+    "origin": "live",
+    "fetched_on": null,
+    "extra": {
+     "family": "Inter",
+     "weights": [
+      100,
+      200,
+      300,
+      400,
+      500,
+      600,
+      700,
+      800,
+      900
+     ],
+     "styles": [
+      "italic",
+      "normal"
+     ],
+     "fontCategory": "sans-serif",
+     "google": true
+    },
+    "why": "suggested for “swiss” · sans-serif"
+   },
+   {
+    "id": "fontsource:inter-tight",
+    "title": "Inter Tight",
+    "category": "typography",
+    "source_name": "Google Fonts",
+    "source_url": "https://fonts.google.com/specimen/Inter+Tight",
+    "preview_url": null,
+    "download_url": "https://fonts.google.com/specimen/Inter+Tight",
+    "download_type": "page",
+    "creator": null,
+    "creator_url": null,
+    "license_name": "SIL Open Font License 1.1",
+    "license_url": "https://openfontlicense.org",
+    "attribution_required": false,
+    "commercial_ok": true,
+    "derivatives_ok": true,
+    "attribution_text": null,
+    "mood_tags": [
+     "suggested for “swiss”"
+    ],
+    "style_tags": [
+     "sans-serif",
+     "variable",
+     "italic"
+    ],
+    "color_tags": [],
+    "origin": "live",
+    "fetched_on": null,
+    "extra": {
+     "family": "Inter Tight",
+     "weights": [
+      100,
+      200,
+      300,
+      400,
+      500,
+      600,
+      700,
+      800,
+      900
+     ],
+     "styles": [
+      "italic",
+      "normal"
+     ],
+     "fontCategory": "sans-serif",
+     "google": true
+    },
+    "why": "suggested for “swiss” · sans-serif"
+   },
+   {
+    "id": "fontsource:archivo",
+    "title": "Archivo",
+    "category": "typography",
+    "source_name": "Google Fonts",
+    "source_url": "https://fonts.google.com/specimen/Archivo",
+    "preview_url": null,
+    "download_url": "https://fonts.google.com/specimen/Archivo",
+    "download_type": "page",
+    "creator": null,
+    "creator_url": null,
+    "license_name": "SIL Open Font License 1.1",
+    "license_url": "https://openfontlicense.org",
+    "attribution_required": false,
+    "commercial_ok": true,
+    "derivatives_ok": true,
+    "attribution_text": null,
+    "mood_tags": [
+     "suggested for “swiss”"
+    ],
+    "style_tags": [
+     "sans-serif",
+     "variable",
+     "italic"
+    ],
+    "color_tags": [],
+    "origin": "live",
+    "fetched_on": null,
+    "extra": {
+     "family": "Archivo",
+     "weights": [
+      100,
+      200,
+      300,
+      400,
+      500,
+      600,
+      700,
+      800,
+      900
+     ],
+     "styles": [
+      "italic",
+      "normal"
+     ],
+     "fontCategory": "sans-serif",
+     "google": true
+    },
+    "why": "suggested for “swiss” · sans-serif"
+   },
+   {
+    "id": "fontsource:work-sans",
+    "title": "Work Sans",
+    "category": "typography",
+    "source_name": "Google Fonts",
+    "source_url": "https://fonts.google.com/specimen/Work+Sans",
+    "preview_url": null,
+    "download_url": "https://fonts.google.com/specimen/Work+Sans",
+    "download_type": "page",
+    "creator": null,
+    "creator_url": null,
+    "license_name": "SIL Open Font License 1.1",
+    "license_url": "https://openfontlicense.org",
+    "attribution_required": false,
+    "commercial_ok": true,
+    "derivatives_ok": true,
+    "attribution_text": null,
+    "mood_tags": [
+     "suggested for “swiss”"
+    ],
+    "style_tags": [
+     "sans-serif",
+     "variable",
+     "italic"
+    ],
+    "color_tags": [],
+    "origin": "live",
+    "fetched_on": null,
+    "extra": {
+     "family": "Work Sans",
+     "weights": [
+      100,
+      200,
+      300,
+      400,
+      500,
+      600,
+      700,
+      800,
+      900
+     ],
+     "styles": [
+      "italic",
+      "normal"
+     ],
+     "fontCategory": "sans-serif",
+     "google": true
+    },
+    "why": "suggested for “swiss” · sans-serif"
+   },
+   {
+    "id": "fontsource:ibm-plex-sans",
+    "title": "IBM Plex Sans",
+    "category": "typography",
+    "source_name": "Google Fonts",
+    "source_url": "https://fonts.google.com/specimen/IBM+Plex+Sans",
+    "preview_url": null,
+    "download_url": "https://fonts.google.com/specimen/IBM+Plex+Sans",
+    "download_type": "page",
+    "creator": null,
+    "creator_url": null,
+    "license_name": "SIL Open Font License 1.1",
+    "license_url": "https://openfontlicense.org",
+    "attribution_required": false,
+    "commercial_ok": true,
+    "derivatives_ok": true,
+    "attribution_text": null,
+    "mood_tags": [
+     "suggested for “swiss”"
+    ],
+    "style_tags": [
+     "sans-serif",
+     "variable",
+     "italic"
+    ],
+    "color_tags": [],
+    "origin": "live",
+    "fetched_on": null,
+    "extra": {
+     "family": "IBM Plex Sans",
+     "weights": [
+      100,
+      200,
+      300,
+      400,
+      500,
+      600,
+      700
+     ],
+     "styles": [
+      "italic",
+      "normal"
+     ],
+     "fontCategory": "sans-serif",
+     "google": true
+    },
+    "why": "suggested for “swiss” · sans-serif"
+   },
+   {
+    "id": "fontsource:cormorant-garamond",
+    "title": "Cormorant Garamond",
+    "category": "typography",
+    "source_name": "Google Fonts",
+    "source_url": "https://fonts.google.com/specimen/Cormorant+Garamond",
+    "preview_url": null,
+    "download_url": "https://fonts.google.com/specimen/Cormorant+Garamond",
+    "download_type": "page",
+    "creator": null,
+    "creator_url": null,
+    "license_name": "SIL Open Font License 1.1",
+    "license_url": "https://openfontlicense.org",
+    "attribution_required": false,
+    "commercial_ok": true,
+    "derivatives_ok": true,
+    "attribution_text": null,
+    "mood_tags": [
+     "from your font list"
+    ],
+    "style_tags": [
+     "serif",
+     "variable",
+     "italic"
+    ],
+    "color_tags": [],
+    "origin": "live",
+    "fetched_on": null,
+    "extra": {
+     "family": "Cormorant Garamond",
+     "weights": [
+      300,
+      400,
+      500,
+      600,
+      700
+     ],
+     "styles": [
+      "italic",
+      "normal"
+     ],
+     "fontCategory": "serif",
+     "google": true
+    },
+    "why": "from your font list · serif"
+   },
+   {
+    "id": "fontsource:advent-pro",
+    "title": "Advent Pro",
+    "category": "typography",
+    "source_name": "Google Fonts",
+    "source_url": "https://fonts.google.com/specimen/Advent+Pro",
+    "preview_url": null,
+    "download_url": "https://fonts.google.com/specimen/Advent+Pro",
+    "download_type": "page",
+    "creator": null,
+    "creator_url": null,
+    "license_name": "SIL Open Font License 1.1",
+    "license_url": "https://openfontlicense.org",
+    "attribution_required": false,
+    "commercial_ok": true,
+    "derivatives_ok": true,
+    "attribution_text": null,
+    "mood_tags": [
+     "sans-serif font"
+    ],
+    "style_tags": [
+     "sans-serif",
+     "variable",
+     "italic"
+    ],
+    "color_tags": [],
+    "origin": "live",
+    "fetched_on": null,
+    "extra": {
+     "family": "Advent Pro",
+     "weights": [
+      100,
+      200,
+      300,
+      400,
+      500,
+      600,
+      700,
+      800,
+      900
+     ],
+     "styles": [
+      "italic",
+      "normal"
+     ],
+     "fontCategory": "sans-serif",
+     "google": true
+    },
+    "why": "sans-serif font · sans-serif"
+   },
+   {
+    "id": "fontsource:adwaita-sans",
+    "title": "Adwaita Sans",
+    "category": "typography",
+    "source_name": "Fontsource",
+    "source_url": "https://fontsource.org/fonts/adwaita-sans",
+    "preview_url": null,
+    "download_url": "https://fontsource.org/fonts/adwaita-sans",
+    "download_type": "page",
+    "creator": null,
+    "creator_url": null,
+    "license_name": "SIL Open Font License 1.1",
+    "license_url": "https://openfontlicense.org",
+    "attribution_required": false,
+    "commercial_ok": true,
+    "derivatives_ok": true,
+    "attribution_text": null,
+    "mood_tags": [
+     "sans-serif font"
+    ],
+    "style_tags": [
+     "sans-serif",
+     "italic"
+    ],
+    "color_tags": [],
+    "origin": "live",
+    "fetched_on": null,
+    "extra": {
+     "family": "Adwaita Sans",
+     "weights": [
+      100,
+      200,
+      300,
+      400,
+      500,
+      600,
+      700,
+      800,
+      900
+     ],
+     "styles": [
+      "normal",
+      "italic"
+     ],
+     "fontCategory": "sans-serif",
+     "google": false
+    },
+    "why": "sans-serif font · sans-serif"
+   }
+  ],
+  "palettes": [
+   {
+    "id": "palette:signal-red-grid",
+    "title": "Signal red grid",
+    "category": "palettes",
+    "source_name": "fetch (hand-curated palette)",
+    "source_url": "data/palettes.json",
+    "preview_url": null,
+    "download_url": null,
+    "download_type": null,
+    "creator": null,
+    "creator_url": null,
+    "license_name": "Free to use (colours can't be owned)",
+    "license_url": null,
+    "attribution_required": false,
+    "commercial_ok": true,
+    "derivatives_ok": true,
+    "attribution_text": null,
+    "mood_tags": [
+     "swiss"
+    ],
+    "style_tags": [],
+    "color_tags": [
+     "#fbfaf7",
+     "#e9e3d4",
+     "#a39d90",
+     "#111111",
+     "#d7261e"
+    ],
+    "origin": "curated",
+    "fetched_on": null,
+    "extra": {
+     "colors": [
+      "#fbfaf7",
+      "#e9e3d4",
+      "#a39d90",
+      "#111111",
+      "#d7261e"
+     ]
+    },
+    "why": "matches “swiss”, “grid”, “red”"
+   },
+   {
+    "id": "palette:neon-grid",
+    "title": "Neon grid",
+    "category": "palettes",
+    "source_name": "fetch (hand-curated palette)",
+    "source_url": "data/palettes.json",
+    "preview_url": null,
+    "download_url": null,
+    "download_type": null,
+    "creator": null,
+    "creator_url": null,
+    "license_name": "Free to use (colours can't be owned)",
+    "license_url": null,
+    "attribution_required": false,
+    "commercial_ok": true,
+    "derivatives_ok": true,
+    "attribution_text": null,
+    "mood_tags": [],
+    "style_tags": [],
+    "color_tags": [
+     "#0b0f24",
+     "#2b1aa8",
+     "#00e0ff",
+     "#ff2fd6",
+     "#f2f2f2"
+    ],
+    "origin": "curated",
+    "fetched_on": null,
+    "extra": {
+     "colors": [
+      "#0b0f24",
+      "#2b1aa8",
+      "#00e0ff",
+      "#ff2fd6",
+      "#f2f2f2"
+     ]
+    },
+    "why": "matches “grid”"
+   },
+   {
+    "id": "palette:quiet-linen",
+    "title": "Quiet linen",
+    "category": "palettes",
+    "source_name": "fetch (hand-curated palette)",
+    "source_url": "data/palettes.json",
+    "preview_url": null,
+    "download_url": null,
+    "download_type": null,
+    "creator": null,
+    "creator_url": null,
+    "license_name": "Free to use (colours can't be owned)",
+    "license_url": null,
+    "attribution_required": false,
+    "commercial_ok": true,
+    "derivatives_ok": true,
+    "attribution_text": null,
+    "mood_tags": [],
+    "style_tags": [],
+    "color_tags": [
+     "#fbfaf8",
+     "#eeeae3",
+     "#d6d0c6",
+     "#9b958c",
+     "#4a4743"
+    ],
+    "origin": "curated",
+    "fetched_on": null,
+    "extra": {
+     "colors": [
+      "#fbfaf8",
+      "#eeeae3",
+      "#d6d0c6",
+      "#9b958c",
+      "#4a4743"
+     ]
+    },
+    "why": "matches “line”"
+   },
+   {
+    "id": "palette:lily-afternoon",
+    "title": "Lily afternoon",
+    "category": "palettes",
+    "source_name": "fetch (hand-curated palette)",
+    "source_url": "data/palettes.json",
+    "preview_url": null,
+    "download_url": null,
+    "download_type": null,
+    "creator": null,
+    "creator_url": null,
+    "license_name": "Free to use (colours can't be owned)",
+    "license_url": null,
+    "attribution_required": false,
+    "commercial_ok": true,
+    "derivatives_ok": true,
+    "attribution_text": null,
+    "mood_tags": [],
+    "style_tags": [],
+    "color_tags": [
+     "#fbd3df",
+     "#f4a6c4",
+     "#d9c8f5",
+     "#a8e3cf",
+     "#fffaf0"
+    ],
+    "origin": "curated",
+    "fetched_on": null,
+    "extra": {
+     "colors": [
+      "#fbd3df",
+      "#f4a6c4",
+      "#d9c8f5",
+      "#a8e3cf",
+      "#fffaf0"
+     ]
+    },
+    "why": "related result"
+   },
+   {
+    "id": "palette:sea-glass",
+    "title": "Sea glass",
+    "category": "palettes",
+    "source_name": "fetch (hand-curated palette)",
+    "source_url": "data/palettes.json",
+    "preview_url": null,
+    "download_url": null,
+    "download_type": null,
+    "creator": null,
+    "creator_url": null,
+    "license_name": "Free to use (colours can't be owned)",
+    "license_url": null,
+    "attribution_required": false,
+    "commercial_ok": true,
+    "derivatives_ok": true,
+    "attribution_text": null,
+    "mood_tags": [],
+    "style_tags": [],
+    "color_tags": [
+     "#e0f5ec",
+     "#a8e3cf",
+     "#6fb7c9",
+     "#3d6b7a",
+     "#f6e2c8"
+    ],
+    "origin": "curated",
+    "fetched_on": null,
+    "extra": {
+     "colors": [
+      "#e0f5ec",
+      "#a8e3cf",
+      "#6fb7c9",
+      "#3d6b7a",
+      "#f6e2c8"
+     ]
+    },
+    "why": "related result"
+   },
+   {
+    "id": "palette:matsuri-night",
+    "title": "Matsuri night",
+    "category": "palettes",
+    "source_name": "fetch (hand-curated palette)",
+    "source_url": "data/palettes.json",
+    "preview_url": null,
+    "download_url": null,
+    "download_type": null,
+    "creator": null,
+    "creator_url": null,
+    "license_name": "Free to use (colours can't be owned)",
+    "license_url": null,
+    "attribution_required": false,
+    "commercial_ok": true,
+    "derivatives_ok": true,
+    "attribution_text": null,
+    "mood_tags": [],
+    "style_tags": [],
+    "color_tags": [
+     "#1f2a44",
+     "#d7261e",
+     "#f2a33a",
+     "#fbe7b5",
+     "#f4a6c4"
+    ],
+    "origin": "curated",
+    "fetched_on": null,
+    "extra": {
+     "colors": [
+      "#1f2a44",
+      "#d7261e",
+      "#f2a33a",
+      "#fbe7b5",
+      "#f4a6c4"
+     ]
+    },
+    "why": "related result"
+   }
+  ],
+  "textures": [
+   {
+    "id": "openverse:1aafede9-5fec-4258-a53b-da049f429cef",
+    "title": "Cameron St Substation No 1",
+    "category": "textures",
+    "source_name": "Flickr via Openverse",
+    "source_url": "https://www.flickr.com/photos/57756296@N06/53475094102",
+    "preview_url": "boards/img/swiss-editorial-grid/textures-01.jpg",
+    "download_url": "https://live.staticflickr.com/65535/53475094102_cb802cab06_b.jpg",
+    "download_type": "jpg",
+    "creator": "thelearningcurvedotca",
+    "creator_url": "https://www.flickr.com/photos/57756296@N06",
+    "license_name": "CC BY-NC-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-nc-sa/2.0/",
+    "attribution_required": true,
+    "commercial_ok": false,
+    "derivatives_ok": true,
+    "attribution_text": "\"Cameron St Substation No 1\" by thelearningcurvedotca is licensed under CC BY-NC-SA 2.0. To view a copy of this license, visit https://creativecommons.org/licenses/by-nc-sa/2.0/.",
+    "mood_tags": [
+     "grid"
+    ],
+    "style_tags": [
+     "absolutearchitecture",
+     "architecture",
+     "awardflickrbest",
+     "background",
+     "bej",
+     "blackandwhite",
+     "blackandwhiteonly",
+     "blackwhite",
+     "blackwhitephotos",
+     "bnw"
+    ],
+    "color_tags": [],
+    "origin": "live",
+    "fetched_on": null,
+    "extra": {
+     "width": 731,
+     "height": 1024,
+     "provider": "Flickr",
+     "cutout": false
+    },
+    "why": "matches “grid”, “black”, “white”",
+    "preview_source": "https://api.openverse.org/v1/images/1aafede9-5fec-4258-a53b-da049f429cef/thumb/"
+   },
+   {
+    "id": "polyhaven:brown_floor_tiles",
+    "title": "Brown Floor Tilles",
+    "category": "textures",
+    "source_name": "Poly Haven",
+    "source_url": "https://polyhaven.com/a/brown_floor_tiles",
+    "preview_url": "boards/img/swiss-editorial-grid/textures-02.jpg",
+    "download_url": "https://polyhaven.com/a/brown_floor_tiles",
+    "download_type": "page",
+    "creator": "Rob Tuytel",
+    "creator_url": null,
+    "license_name": "CC0 (public domain)",
+    "license_url": "https://polyhaven.com/license",
+    "attribution_required": false,
+    "commercial_ok": true,
+    "derivatives_ok": true,
+    "attribution_text": null,
+    "mood_tags": [
+     "grid"
+    ],
+    "style_tags": [
+     "tiles",
+     "floor",
+     "tiles",
+     "ceramic",
+     "square",
+     "outdoor flooring",
+     "flat",
+     "continuous",
+     "consistent",
+     "brown"
+    ],
+    "color_tags": [],
+    "origin": "live",
+    "fetched_on": null,
+    "extra": {},
+    "why": "matches “grid”, “flat”, “square”",
+    "preview_source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/brown_floor_tiles/brown_floor_tiles_diff_1k.jpg"
+   },
+   {
+    "id": "openverse:4cdbc200-803e-4d47-9d90-79f9df467a36",
+    "title": "Business Attire",
+    "category": "textures",
+    "source_name": "Flickr via Openverse",
+    "source_url": "https://www.flickr.com/photos/56266875@N04/34968001560",
+    "preview_url": "boards/img/swiss-editorial-grid/textures-03.jpg",
+    "download_url": "https://live.staticflickr.com/4263/34968001560_fe6daa8802.jpg",
+    "download_type": "jpg",
+    "creator": "Demmer S",
+    "creator_url": "https://www.flickr.com/photos/56266875@N04",
+    "license_name": "CC BY-NC-ND 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-nc-nd/2.0/",
+    "attribution_required": true,
+    "commercial_ok": false,
+    "derivatives_ok": false,
+    "attribution_text": "\"Business Attire\" by Demmer S is licensed under CC BY-NC-ND 2.0. To view a copy of this license, visit https://creativecommons.org/licenses/by-nc-nd/2.0/.",
+    "mood_tags": [
+     "grid"
+    ],
+    "style_tags": [
+     "advertising",
+     "attire",
+     "blackandwhite",
+     "blackwhite",
+     "business",
+     "businessman",
+     "bw",
+     "casual",
+     "ceo",
+     "chicagoland"
+    ],
+    "color_tags": [],
+    "origin": "live",
+    "fetched_on": null,
+    "extra": {
+     "width": 422,
+     "height": 500,
+     "provider": "Flickr",
+     "cutout": false
+    },
+    "why": "matches “grid”, “black”, “white”",
+    "preview_source": "https://api.openverse.org/v1/images/4cdbc200-803e-4d47-9d90-79f9df467a36/thumb/"
+   },
+   {
+    "id": "openverse:19629261-7649-4ef8-81c9-87fb78451a36",
+    "title": "rings",
+    "category": "textures",
+    "source_name": "Flickr via Openverse",
+    "source_url": "https://www.flickr.com/photos/68987711@N06/51624454305",
+    "preview_url": "boards/img/swiss-editorial-grid/textures-04.jpg",
+    "download_url": "https://live.staticflickr.com/65535/51624454305_92ac4948ff_b.jpg",
+    "download_type": "jpg",
+    "creator": "wwnorm",
+    "creator_url": "https://www.flickr.com/photos/68987711@N06",
+    "license_name": "CC BY-NC-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-nc-sa/2.0/",
+    "attribution_required": true,
+    "commercial_ok": false,
+    "derivatives_ok": true,
+    "attribution_text": "\"rings\" by wwnorm is licensed under CC BY-NC-SA 2.0. To view a copy of this license, visit https://creativecommons.org/licenses/by-nc-sa/2.0/.",
+    "mood_tags": [
+     "grid"
+    ],
+    "style_tags": [
+     "abstract",
+     "circle",
+     "circles",
+     "geometrical",
+     "grid",
+     "o",
+     "patterns",
+     "rings",
+     "round",
+     "texture"
+    ],
+    "color_tags": [],
+    "origin": "live",
+    "fetched_on": null,
+    "extra": {
+     "width": 1024,
+     "height": 768,
+     "provider": "Flickr",
+     "cutout": false
+    },
+    "why": "matches “grid”, “geometric”, “circle”",
+    "preview_source": "https://api.openverse.org/v1/images/19629261-7649-4ef8-81c9-87fb78451a36/thumb/"
+   }
+  ]
+ }
+}

@@ -1,0 +1,7 @@
+[
+  { "name": "Inter", "tags": ["swiss", "grotesk", "clean", "apple"], "placeholder": true },
+  { "name": "Archivo Black", "tags": ["riso", "poster", "bold"], "placeholder": true },
+  { "name": "IBM Plex Mono", "tags": ["monospace", "typewriter", "technical"], "placeholder": true },
+  { "name": "Anton", "tags": ["brutalist", "condensed", "loud"], "placeholder": true },
+  { "name": "Cormorant Garamond", "tags": ["soft", "serif", "editorial", "summer"], "placeholder": true }
+]

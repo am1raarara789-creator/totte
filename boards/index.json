@@ -1,0 +1,27 @@
+[
+  {
+    "vibe": "swiss editorial grid",
+    "slug": "swiss-editorial-grid",
+    "file": "boards/swiss-editorial-grid.json"
+  },
+  {
+    "vibe": "two-colour riso",
+    "slug": "two-colour-riso",
+    "file": "boards/two-colour-riso.json"
+  },
+  {
+    "vibe": "monospace typewriter",
+    "slug": "monospace-typewriter",
+    "file": "boards/monospace-typewriter.json"
+  },
+  {
+    "vibe": "experimental brutalist type",
+    "slug": "experimental-brutalist-type",
+    "file": "boards/experimental-brutalist-type.json"
+  },
+  {
+    "vibe": "quiet seaside zine, 90s Japan",
+    "slug": "quiet-seaside-zine-90s-japan",
+    "file": "boards/quiet-seaside-zine-90s-japan.json"
+  }
+]

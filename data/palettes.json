@@ -1,0 +1,25 @@
+{
+  "_about": "Hand-curated palettes for fetch (origin: curated, source: fetch). Each has 5 HEX colours and mood tags matched against the mood engine's 'palettes' words. Add your own.",
+  "palettes": [
+    { "name": "Lily afternoon", "tags": ["pastel", "soft", "candy"], "colors": ["#fbd3df", "#f4a6c4", "#d9c8f5", "#a8e3cf", "#fffaf0"] },
+    { "name": "Sea glass", "tags": ["seaside", "summer", "soft"], "colors": ["#e0f5ec", "#a8e3cf", "#6fb7c9", "#3d6b7a", "#f6e2c8"] },
+    { "name": "Matsuri night", "tags": ["japanese", "festival"], "colors": ["#1f2a44", "#d7261e", "#f2a33a", "#fbe7b5", "#f4a6c4"] },
+    { "name": "Washi and indigo", "tags": ["japanese", "minimal"], "colors": ["#f4efe4", "#e6dcc3", "#2f4a7a", "#1b2436", "#c94a3a"] },
+    { "name": "Ramune", "tags": ["summer", "candy", "festival"], "colors": ["#cfe9f6", "#7fc8e8", "#ffffff", "#ff8fb2", "#ffe27a"] },
+    { "name": "Faded film", "tags": ["vintage", "film", "nostalgic"], "colors": ["#efe3cf", "#d6b98c", "#a6806a", "#6f7f7a", "#3c3a36"] },
+    { "name": "Riso pink and grey", "tags": ["riso", "zine"], "colors": ["#fdfbf6", "#ff3d8b", "#8e97a2", "#c98aa0", "#2b2f36"] },
+    { "name": "Photocopy", "tags": ["zine", "brutalist"], "colors": ["#ffffff", "#d9d9d9", "#8c8c8c", "#111111", "#ff3d8b"] },
+    { "name": "Signal red grid", "tags": ["swiss", "minimal"], "colors": ["#fbfaf7", "#e9e3d4", "#a39d90", "#111111", "#d7261e"] },
+    { "name": "Ribbon and carbon", "tags": ["typewriter"], "colors": ["#f7f1e3", "#e0cfa9", "#2f4a7a", "#161514", "#a8321f"] },
+    { "name": "Concrete and acid", "tags": ["brutalist", "urban"], "colors": ["#e6e6e6", "#7a7a7a", "#2b2b2b", "#000000", "#c6ff00"] },
+    { "name": "Sunset cassette", "tags": ["retro", "vintage"], "colors": ["#f6e3b4", "#f2a33a", "#e0603a", "#1f8a8a", "#3b2a2a"] },
+    { "name": "Greenhouse", "tags": ["botanical", "soft"], "colors": ["#f1f5e9", "#b9d7a8", "#5f8f5a", "#f4b6c2", "#2f3b2a"] },
+    { "name": "Velvet night", "tags": ["dark"], "colors": ["#0f0d14", "#2c1f3a", "#5e2a4f", "#a3324a", "#e8d9c4"] },
+    { "name": "Neon grid", "tags": ["neon"], "colors": ["#0b0f24", "#2b1aa8", "#00e0ff", "#ff2fd6", "#f2f2f2"] },
+    { "name": "Ivory and gold", "tags": ["elegant", "minimal"], "colors": ["#fbf8f1", "#ece2cf", "#c9a45c", "#6b5a3e", "#1d1b18"] },
+    { "name": "Hearth", "tags": ["cozy"], "colors": ["#f6ead8", "#e2b77c", "#b8642e", "#6b3a26", "#2e2420"] },
+    { "name": "Quiet linen", "tags": ["minimal", "soft"], "colors": ["#fbfaf8", "#eeeae3", "#d6d0c6", "#9b958c", "#4a4743"] },
+    { "name": "Candy shop", "tags": ["candy", "pastel"], "colors": ["#ffe3ef", "#ffb3d1", "#b8e6ff", "#fff3a8", "#c9b6ff"] },
+    { "name": "Rust and teal", "tags": ["retro", "urban"], "colors": ["#e9ddc9", "#c8673a", "#2f6f6a", "#1d3b3a", "#f2c14e"] }
+  ]
+}

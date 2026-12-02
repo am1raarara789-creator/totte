@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>totte. — your visual resource aquarium</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="src/styles.css">
+</head>
+<body class="is-landing">
+  <!-- ── Landing: the entrance to the aquarium (full-screen ocean, logo, start) ── -->
+  <div class="landing" id="landing">
+    <div class="landing-bg" aria-hidden="true"></div>
+    <div class="landing-rays" aria-hidden="true"></div>
+    <!-- rippling light on the sea floor: a small animated "noise" texture, scaled up (cheap to draw) -->
+    <svg class="landing-caustics" viewBox="0 0 360 90" preserveAspectRatio="none" aria-hidden="true">
+      <filter id="caustic-filter" x="0" y="0" width="100%" height="100%">
+        <feTurbulence type="turbulence" baseFrequency="0.022 0.11" numOctaves="1" seed="7" result="noise">
+          <animate attributeName="baseFrequency" dur="12s" values="0.022 0.11;0.027 0.09;0.022 0.11" repeatCount="indefinite"/>
+        </feTurbulence>
+        <!-- keep only the thin bright edges of the noise: they look like light lines on the sand -->
+        <feColorMatrix type="matrix" values="0 0 0 0 0.9  0 0 0 0 1  0 0 0 0 1  0 0 0 -22 4"/>
+      </filter>
+      <rect width="360" height="90" filter="url(#caustic-filter)"/>
+    </svg>
+    <div class="landing-particles" id="landing-particles" aria-hidden="true"></div>
+    <div class="landing-fish" id="landing-fish" aria-hidden="true"></div>
+    <div class="landing-center">
+      <div class="logo-wrap">
+        <h1 class="landing-logo">Totte</h1>
+        <div class="logo-bubbles" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+      </div>
+      <button class="landing-start" id="landing-start" type="button">start</button>
+    </div>
+  </div>
+
+  <!-- ── Top bar: logo, the four sections, and the main action ── -->
+  <header class="topbar glass">
+    <a class="wordmark" href="#aquarium">totte<span class="dot">.</span></a>
+    <nav class="nav" aria-label="Sections">
+      <a href="#aquarium" data-page="aquarium"><span class="long">My </span>Aquarium</a>
+      <a href="#fetch" data-page="fetch">Fetch</a>
+      <a href="#collection" data-page="collection">Collection</a>
+      <a href="#species" data-page="species">Species</a>
+    </nav>
+    <a class="button primary cta" href="#fetch">Fetch something</a>
+  </header>
+
+  <main>
+    <!-- ── 1. My Aquarium ── -->
+    <section class="page" id="page-aquarium" aria-label="My Aquarium">
+      <div class="page-head">
+        <div>
+          <h1>My Aquarium</h1>
+          <p class="sub">Patterns, colours and textures hatch into sea creatures; objects drop in as themselves. Click anything to open it, or drop it on a big creature to feed it.</p>
+        </div>
+        <div class="head-actions">
+          <button class="button" type="button" id="add-to-tank">Add from collection</button>
+        </div>
+      </div>
+      <div class="tank" id="tank">
+        <div class="tank-water"></div>
+        <div class="tank-rays" aria-hidden="true"></div>
+        <!-- halftone plants, drawn in dots like the fish: one group in each bottom corner (kept un-stretched on any screen size) -->
+        <svg class="tank-plants left" viewBox="0 0 220 300" preserveAspectRatio="xMinYMax meet" aria-hidden="true">
+          <defs>
+            <!-- dot patterns: the plant shapes are filled with dots instead of flat colour -->
+            <pattern id="dots-kelp" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="2.5" fill="#8ff0d0"/></pattern>
+            <pattern id="dots-kelp-fine" width="4" height="4" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.5" fill="#c9fff0"/></pattern>
+            <pattern id="dots-coral" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="2.6" fill="#ff9fc4"/></pattern>
+            <pattern id="dots-coral-fine" width="4" height="4" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.6" fill="#ffd6e6"/></pattern>
+            <pattern id="dots-rock" width="5" height="5" patternUnits="userSpaceOnUse"><circle cx="2.5" cy="2.5" r="1.7" fill="#9fc6e6"/></pattern>
+            <!-- plants fade out towards their tips, like halftone shading -->
+            <linearGradient id="fade-up" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0.6"/></linearGradient>
+            <mask id="plant-fade" maskContentUnits="objectBoundingBox"><rect width="1" height="1" fill="url(#fade-up)"/></mask>
+          </defs>
+          <g mask="url(#plant-fade)">
+            <path class="sway" d="M40 300 C30 230 70 190 50 120 C40 80 60 50 55 20" stroke="url(#dots-kelp)" stroke-width="24" fill="none" stroke-linecap="round"/>
+            <path class="sway slow" d="M85 300 C95 240 60 200 85 150 C100 120 85 100 95 70" stroke="url(#dots-kelp-fine)" stroke-width="18" fill="none" stroke-linecap="round"/>
+            <g class="sway"><path d="M150 300 C150 250 140 230 120 210 C140 215 150 225 158 240 C160 210 170 195 185 185 C178 210 172 230 172 300Z" fill="url(#dots-coral)"/></g>
+            <path d="M0 300 C10 270 40 262 70 270 C90 276 104 288 110 300Z" fill="url(#dots-rock)"/>
+          </g>
+        </svg>
+        <svg class="tank-plants right" viewBox="980 0 220 300" preserveAspectRatio="xMaxYMax meet" aria-hidden="true">
+          <g mask="url(#plant-fade)">
+            <path class="sway slow" d="M1150 300 C1160 230 1120 190 1145 130 C1160 90 1140 60 1150 30" stroke="url(#dots-kelp)" stroke-width="24" fill="none" stroke-linecap="round"/>
+            <path class="sway" d="M1185 300 C1190 260 1170 230 1180 190" stroke="url(#dots-kelp-fine)" stroke-width="15" fill="none" stroke-linecap="round"/>
+            <g class="sway"><path d="M1050 300 C1050 255 1065 230 1090 215 C1078 240 1076 255 1080 270 C1090 250 1105 240 1120 238 C1105 258 1098 280 1100 300Z" fill="url(#dots-coral-fine)"/></g>
+            <path d="M1100 300 C1110 276 1140 268 1170 272 C1190 276 1200 290 1200 300Z" fill="url(#dots-rock)"/>
+          </g>
+        </svg>
+        <!-- depth: far-away creatures drifting in the haze, and tiny particles floating in the water -->
+        <div class="tank-distance" id="tank-distance" aria-hidden="true"></div>
+        <div class="tank-snow" id="tank-snow" aria-hidden="true"></div>
+        <div class="tank-bubbles" aria-hidden="true"></div>
+        <div class="tank-floaters" id="tank-floaters"></div>
+        <div class="tank-creatures" id="tank-creatures"></div>
+        <div class="tank-glass" aria-hidden="true"></div>
+        <!-- what you can do in the tank; each part ticks off once you've tried it -->
+        <p class="tank-hint" id="tank-hint" hidden>
+          <span data-step="drag">drag something</span> · <span data-step="tap">tap the water</span> · <span data-step="feed">drop it on a big creature to feed it</span>
+        </p>
+        <p class="tank-attract" id="tank-attract" aria-hidden="true">touch the water</p>
+        <button class="tank-full" id="tank-full" type="button" aria-label="Full-screen tank" title="Full-screen tank">⤢</button>
+        <p class="tank-empty" id="tank-empty" hidden>Your aquarium is waiting.<br>Add a pattern or a colour to unlock a creature, or drop in any image. <a href="#fetch">Fetch something</a></p>
+      </div>
+      <div class="tank-stats" id="tank-stats"></div>
+    </section>
+
+    <!-- ── 2. Fetch: add a resource ── -->
+    <section class="page" id="page-fetch" aria-label="Fetch" hidden>
+      <div class="page-head">
+        <div>
+          <h1>Fetch</h1>
+          <p class="sub">Add something you love. Upload or paste an image, or discover free resources from real libraries.</p>
+        </div>
+      </div>
+      <div class="fetch-layout">
+        <form class="card fetch-form" id="fetch-form" autocomplete="off">
+          <h2>Add a resource</h2>
+          <label class="drop" id="drop" tabindex="0">
+            <input type="file" id="file-input" accept="image/*" hidden>
+            <img id="drop-preview" alt="" hidden>
+            <span class="drop-text" id="drop-text"><strong>Drop an image</strong>, click to upload, or paste (⌘V)<br><span class="muted">tip: you can drop an image on any page</span></span>
+          </label>
+          <div class="field"><label for="res-title">Name</label><input id="res-title" required placeholder="Sakura sticker"></div>
+          <div class="field-row">
+            <div class="field"><label for="res-category">Category <span class="muted" id="category-guess"></span></label><select id="res-category"></select></div>
+            <div class="field"><label for="res-font">Font family <span class="muted">(typography)</span></label><input id="res-font" placeholder="e.g. Fraunces"></div>
+          </div>
+          <!-- everything else is optional, so it's tucked away -->
+          <details class="more-details" id="more-details">
+            <summary>More details <span class="muted">(link, colours, tags, source, notes)</span></summary>
+            <div class="field"><label for="image-url">Image URL <span class="muted">(instead of uploading)</span></label><input id="image-url" type="url" placeholder="https://…/image.png"></div>
+            <div class="field"><label for="res-colors">Colours <span class="muted">(read from the image, or type hex codes)</span></label><input id="res-colors" placeholder="#ffb3c7 #9fdcff"></div>
+            <div class="field"><label for="res-tags">Tags <span class="muted">(comma separated)</span></label><input id="res-tags" placeholder="floral, pastel, spring"></div>
+            <div class="field"><label for="res-source">Original source URL</label><input id="res-source" type="url" placeholder="https://where-i-found-it.com"></div>
+            <div class="field"><label for="res-notes">Notes</label><textarea id="res-notes" rows="2" placeholder="Why you saved it, where you'd use it…"></textarea></div>
+          </details>
+          <label class="check"><input type="checkbox" id="res-tank" checked> Put it in my aquarium</label>
+          <p class="form-error" id="form-error" role="alert"></p>
+          <div class="form-actions">
+            <button class="button" type="button" id="form-cancel" hidden>Cancel</button>
+            <button class="button primary" type="submit" id="form-submit">Save to collection</button>
+          </div>
+        </form>
+
+        <div class="card discover">
+          <h2>Discover free resources</h2>
+          <p class="sub small">Searches real libraries live — rawpixel, Iconify, Google Fonts, Poly Haven and more — with each original link and licence.</p>
+          <form class="discover-search" id="discover-form">
+            <input id="discover-input" placeholder="nostalgic japanese summer festival" aria-label="Describe a mood">
+            <button class="button primary" type="submit">Search</button>
+          </form>
+          <div class="chips" id="discover-chips"></div>
+          <p class="discover-status muted" id="discover-status"></p>
+          <div class="discover-grid" id="discover-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── 3. Collection ── -->
+    <section class="page" id="page-collection" aria-label="Collection" hidden>
+      <div class="page-head">
+        <div>
+          <h1>Collection</h1>
+          <p class="sub" id="collection-count"></p>
+        </div>
+        <!-- how the collection is laid out -->
+        <div class="view-switch" id="collection-views" role="tablist" aria-label="View">
+          <button type="button" data-view="float" role="tab">Float</button>
+          <button type="button" data-view="ring" role="tab">Ring</button>
+          <button type="button" data-view="tilt" role="tab">Tilt</button>
+          <button type="button" data-view="gallery" role="tab">Gallery</button>
+        </div>
+      </div>
+      <div class="collection-tools">
+        <input type="search" id="collection-search" placeholder="Search names, tags and notes" aria-label="Search the collection">
+        <select id="collection-sort" aria-label="Sort">
+          <option value="new">Recently added</option>
+          <option value="old">Oldest first</option>
+          <option value="az">Name A–Z</option>
+        </select>
+        <button class="button" type="button" id="collection-select" aria-pressed="false">Select</button>
+        <button class="button" type="button" id="collection-clear">Clear all</button>
+      </div>
+      <div class="chips" id="collection-categories"></div>
+      <div class="chips tags" id="collection-tags"></div>
+      <!-- Float / Ring / Tilt: the floating archive. Drag to explore, scroll or pinch to zoom. -->
+      <div class="archive" id="archive" data-mode="float">
+        <div class="archive-world" id="archive-world"></div>
+        <div class="archive-empty" id="archive-empty"></div>
+        <div class="archive-zoom">
+          <button type="button" id="archive-zoom-out" aria-label="Zoom out">−</button>
+          <button type="button" id="archive-reset" aria-label="Back to the default view">Reset</button>
+          <button type="button" id="archive-zoom-in" aria-label="Zoom in">+</button>
+        </div>
+        <p class="archive-hint">drag to explore · scroll to zoom · click to open</p>
+      </div>
+      <div class="collection-grid" id="collection-grid"></div>
+      <!-- appears in select mode: what to do with the ticked resources -->
+      <div class="select-bar glass" id="select-bar" hidden>
+        <span id="select-count">0 selected</span>
+        <button class="button small" type="button" id="select-all">Select all</button>
+        <button class="button small" type="button" id="select-tank-in">Put in aquarium</button>
+        <button class="button small" type="button" id="select-tank-out">Take out of aquarium</button>
+        <button class="button small danger" type="button" id="select-delete">Delete</button>
+        <button class="button small" type="button" id="select-done">Done</button>
+      </div>
+    </section>
+
+    <!-- ── 4. Species ── -->
+    <section class="page" id="page-species" aria-label="Species" hidden>
+      <div class="page-head">
+        <div>
+          <h1>Species</h1>
+          <p class="sub">Every creature is shaped by the resources you feed it. Collect more to hatch and evolve new species.</p>
+        </div>
+      </div>
+      <div class="species-grid" id="species-grid"></div>
+    </section>
+  </main>
+
+  <!-- ── Pop-up windows ── -->
+  <dialog class="sheet" id="resource-dialog" aria-label="Resource details"></dialog>
+  <dialog class="sheet wide" id="creature-dialog" aria-label="Creature profile"></dialog>
+  <dialog class="sheet wide" id="picker-dialog" aria-label="Choose a resource"></dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>
