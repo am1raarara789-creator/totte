@@ -1049,3 +1049,24 @@ h2 { font-family: var(--font); font-weight: 700; }
 @keyframes seahorse-bob { from { transform: rotate(-3deg) translateY(-4px); } to { transform: rotate(3deg) translateY(4px); } }
 /* depth: far creatures are hazier */
 .swimmer { filter: blur(var(--blur, 0px)) brightness(var(--dim, 1)); }
+
+/* ── Upload guide (exhibition): the card in the empty tank, and the short steps on the Fetch page ── */
+:root {
+  --guide-width: 520px;               /* widest the empty-tank card gets */
+  --guide-text: 16px;                 /* step text size in the tank */
+  --guide-number: 26px;               /* size of the round step numbers */
+  --guide-glass: rgba(255, 255, 255, 0.16);   /* the card's glass tint */
+}
+.tank-empty { width: min(var(--guide-width), 88%); padding: 22px 26px 24px; text-align: left; font-size: var(--guide-text); background: var(--guide-glass); }
+.tank-empty .guide-title { margin: 0 0 12px; font-size: 1.25em; font-weight: 700; text-align: center; }
+.tank-empty .guide-button { display: flex; justify-content: center; width: max-content; margin: 16px auto 0; padding: 12px 28px; font-size: 1.05em; text-shadow: none; }
+.upload-guide { list-style: none; counter-reset: step; margin: 0; padding: 0; display: grid; gap: 10px; line-height: 1.45; }
+.upload-guide li { counter-increment: step; position: relative; padding-left: calc(var(--guide-number) + 12px); min-height: var(--guide-number); }
+.upload-guide li::before {   /* the round number in front of each step */
+  content: counter(step); position: absolute; left: 0; top: 0; width: var(--guide-number); height: var(--guide-number);
+  border-radius: 50%; display: grid; place-items: center; font-size: 0.85em; font-weight: 700; color: #fff;
+  background: var(--accent-gradient); box-shadow: 0 2px 8px rgba(2, 24, 60, 0.25); text-shadow: none;
+}
+.upload-guide strong { color: #fff; }
+.upload-guide.compact { font-size: 14px; gap: 8px; margin: 4px 0 14px; color: var(--ink); }
+.upload-guide.compact li { --guide-number: 22px; }

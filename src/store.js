@@ -137,6 +137,7 @@ const STARTERS = [   // [snapshot file, category in the snapshot, position]
 ];
 
 export async function seedIfFirstVisit() {
+  if (FRESH_START) return;   // exhibition mode: every visitor starts with an empty collection
   let seeded = false;
   try { seeded = localStorage.getItem(SEEDED_KEY) === "yes"; } catch { /* storage blocked */ }
   if (seeded || (await allResources()).length) return;
