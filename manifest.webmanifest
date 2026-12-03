@@ -1,0 +1,11 @@
+{
+  "name": "totte.",
+  "short_name": "totte",
+  "description": "A living design aquarium",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "landscape",
+  "background_color": "#0b3d66",
+  "theme_color": "#0b3d66"
+}
