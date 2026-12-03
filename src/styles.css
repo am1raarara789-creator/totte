@@ -1070,3 +1070,7 @@ h2 { font-family: var(--font); font-weight: 700; }
 .upload-guide strong { color: #fff; }
 .upload-guide.compact { font-size: 14px; gap: 8px; margin: 4px 0 14px; color: var(--ink); }
 .upload-guide.compact li { --guide-number: 22px; }
+
+/* The upload box's file input: invisible, but still a real input (iPad Safari handles fully hidden inputs badly) */
+.visually-hidden { position: absolute; width: 1px; height: 1px; opacity: 0; overflow: hidden; pointer-events: none; }
+.drop { position: relative; }

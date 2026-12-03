@@ -76,7 +76,9 @@ function nameFromFile(fileName) {
 
 // ── The image: upload, drop, paste or URL ──
 async function useFile(f) {
-  if (!f || !f.type.startsWith("image/")) { $("form-error").textContent = "That isn't an image file."; return; }
+  // Some iPad files arrive without a type, so also trust a picture-like file name ("i" = ignore upper/lower case)
+  const looksLikeImage = f && (f.type.startsWith("image/") || /\.(jpe?g|png|gif|webp|heic|heif|avif|bmp)$/i.test(f.name || ""));
+  if (!looksLikeImage) { $("form-error").textContent = "That isn't an image file."; return; }
   file = f;
   $("image-url").value = "";
   const url = URL.createObjectURL(f);
@@ -102,9 +104,13 @@ function clearImage() {
 }
 
 function setupImageInput() {
-  drop.addEventListener("click", () => fileInput.click());
+  // The upload box is a <label> around the file input, so a tap already opens the picker by itself.
+  // (It used to ALSO call fileInput.click(): on iPad Safari that opened the picker twice and the chosen photo got lost.)
   drop.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); fileInput.click(); } });
-  fileInput.addEventListener("change", () => useFile(fileInput.files[0]));
+  fileInput.addEventListener("change", () => {
+    useFile(fileInput.files[0]);
+    fileInput.value = "";   // so choosing the same photo again still counts as a change
+  });
   drop.addEventListener("dragover", (e) => { e.preventDefault(); drop.classList.add("is-over"); });
   drop.addEventListener("dragleave", () => drop.classList.remove("is-over"));
   drop.addEventListener("drop", (e) => { e.preventDefault(); drop.classList.remove("is-over"); useFile(e.dataTransfer.files[0]); });
