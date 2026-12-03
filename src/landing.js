@@ -94,6 +94,9 @@ export function setupLanding() {
   document.querySelector(".wordmark").addEventListener("click", (e) => {
     e.preventDefault();
     history.replaceState(null, "", location.pathname);
+    // Exhibition mode: the logo is the "next visitor" button. Reloading wipes the aquarium and opens the entrance
+    // (a Home Screen app has no refresh button of its own)
+    if (FRESH_START) { location.reload(); return; }
     showLanding();
   });
   // Exhibition mode: every refresh starts at the entrance, so drop the "#aquarium" part of the address
