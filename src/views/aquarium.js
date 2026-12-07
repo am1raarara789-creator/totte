@@ -201,7 +201,7 @@ function drawFloaters() {
       // every object gets its own size (from 45% to 120% of the base size), always the same for that object
       button.style.setProperty("--s", (MIN_OBJECT + ((hash(item.id + "size") % 1000) / 1000) * (MAX_OBJECT - MIN_OBJECT)).toFixed(2));
       body = el("span", "thing");                // tumbles slowly as it drifts
-      body.append(preview({ ...item, cutout: true }, { sample: "Aa" }));   // erase a plain background, if it has one
+      body.append(preview({ ...item, cutout: true }, { sample: "Aa", motion: true }));   // videos loop silently in the water   // erase a plain background, if it has one
       button.append(body);
     }
     button.append(el("span", "label", item.title));

@@ -191,6 +191,26 @@ input, select, textarea { font: inherit; color: var(--ink); }
 .preview-photography img, .preview-textures img, .preview-patterns img, .preview-references img { object-fit: cover; }
 .preview.is-broken::after { content: "Image unavailable"; font-size: var(--t-xs); color: var(--muted); }
 .preview.is-broken img { display: none; }
+/* uploaded video: fills its box like a picture */
+.preview video { width: 100%; height: 100%; object-fit: contain; display: block; }
+.preview-video { background: #111; }
+.tile .preview-video, .floater .preview-video { background: transparent; }
+/* uploaded sound: a little card with a waveform */
+.sound-card { width: 100%; height: 100%; min-height: 64px; display: grid; grid-template-rows: auto 1fr auto; gap: 6px; padding: 10px 12px; box-sizing: border-box;
+  background: var(--beige); color: var(--ink); text-align: left; }
+.sound-card .note { font: 400 14px/1 var(--mono); }
+.sound-card .wave { display: flex; align-items: center; gap: 2px; min-height: 24px; }
+.sound-card .wave span { flex: 1; min-width: 1px; background: var(--ink); border-radius: 1px; }
+.sound-card .ttl { font-size: 11px; line-height: 1.2; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.preview-sound { aspect-ratio: 4 / 3; }
+/* an uploaded font that the browser couldn't read */
+.preview.is-broken-font::after { content: "Font couldn't be read"; position: absolute; bottom: 6px; font-size: 10px; color: var(--muted); }
+/* the sample shown in the upload box after choosing a font or sound file */
+.drop .drop-media { width: min(320px, 100%); min-height: 120px; margin: 0 auto; background: transparent; }
+.drop .drop-media .font-sample { font-size: 44px; }
+/* the detail view's players */
+.detail-player { width: 100%; max-height: 70vh; display: block; background: #000; }
+audio.detail-player { background: transparent; margin-top: 12px; }
 .font-sample { font-size: 34px; line-height: 1.1; padding: 0 var(--s3); text-align: center; color: var(--ink); }
 .swatches { display: flex; width: 100%; height: 100%; }
 .swatches span { flex: 1; }

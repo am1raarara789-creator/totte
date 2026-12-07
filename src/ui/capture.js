@@ -4,18 +4,20 @@
 //   · it also takes a web address (an image link becomes the image; any other page a reference)
 // "Save" keeps it with a guessed name and category; "More options" continues in the full Fetch form.
 import { app, el, toast } from "../app.js";
-import { saveResource, CATEGORIES, CATEGORY_LABELS } from "../store.js";
+import { saveResource, CATEGORIES, CATEGORY_LABELS, fileKind, fileProblem, CATEGORY_FOR_KIND, ACCEPT_FILES } from "../store.js";
 import { extractColors } from "../colors.js";
 import { cutout } from "../cutout.js";
 import { hatches } from "../creatures.js";
+import { preview, firstFrame } from "./preview.js";
 import { likelyCategory, nameFromFile, useFile } from "../views/fetch.js";
 
 const dialog = document.getElementById("capture-dialog");
 const IMAGE_LINK = /\.(jpe?g|png|gif|webp|avif|svg)(\?|#|$)/i;
 let file = null;
 let pictureUrl = null;
+let kind = null;      // the chosen file is an "image", "font", "audio" or "video"
+let poster = null;    // a video's first frame, used as its picture
 
-const looksLikeImage = (f) => f && (f.type.startsWith("image/") || /\.(jpe?g|png|gif|webp|heic|heif|avif|bmp)$/i.test(f.name || ""));
 
 function build() {
   dialog.innerHTML = "";
@@ -30,9 +32,9 @@ function build() {
     <h2 style="margin-bottom:16px">Add to your collection</h2>
     <div class="capture-grid">
       <label class="drop" id="cap-drop" tabindex="0">
-        <input type="file" accept="image/*" class="visually-hidden" id="cap-file">
+        <input type="file" accept="${ACCEPT_FILES}" class="visually-hidden" id="cap-file">
         <img id="cap-preview" alt="" hidden>
-        <span class="drop-text" id="cap-text"><strong>Choose or drop</strong>or paste an image</span>
+        <span class="drop-text" id="cap-text"><strong>Choose or drop</strong>an image, font, sound or video</span>
       </label>
       <div>
         <div class="field"><label for="cap-url">…or a web address</label><input id="cap-url" type="url" placeholder="https://…"></div>
@@ -80,11 +82,28 @@ function show(url) {
   dialog.querySelector("#cap-error").textContent = "";
 }
 
-function take(f) {
-  if (!looksLikeImage(f)) { dialog.querySelector("#cap-error").textContent = "That isn't an image file."; return; }
+async function take(f) {
+  const problem = fileProblem(f);
+  if (problem) { dialog.querySelector("#cap-error").textContent = problem; return; }
   file = f;
+  kind = fileKind(f);
+  poster = null;
   dialog.querySelector("#cap-url").value = "";
-  show(URL.createObjectURL(f));
+  dialog.querySelector(".drop-media")?.remove();
+  if (kind === "image") show(URL.createObjectURL(f));
+  else if (kind === "video") {
+    poster = await firstFrame(URL.createObjectURL(f));   // its first frame stands in as its picture
+    if (poster && file === f) show(URL.createObjectURL(poster));
+  } else {
+    // a font sample or a sound card in the drop box
+    const sample = preview({ id: "capture", title: f.name || "", category: CATEGORY_FOR_KIND[kind], media: f, media_kind: kind }, { sample: "Aa Bb" });
+    sample.classList.add("drop-media");
+    dialog.querySelector("#cap-drop").append(sample);
+    dialog.querySelector("#cap-preview").hidden = true;
+    dialog.querySelector("#cap-text").hidden = true;
+    dialog.querySelector("#cap-error").textContent = "";
+    pictureUrl = null;
+  }
   const title = dialog.querySelector("#cap-title");
   if (!title.value) title.value = nameFromFile(f.name || "Pasted image");
 }
@@ -93,16 +112,18 @@ async function save(event) {
   event.preventDefault();
   const $ = (id) => dialog.querySelector(`#${id}`);
   const url = $("cap-url").value.trim();
-  if (!file && !url) return void ($("cap-error").textContent = "Choose an image, or paste a web address.");
+  if (!file && !url) return void ($("cap-error").textContent = "Choose a file, or paste a web address.");
   if (url && !/^https?:\/\//.test(url)) return void ($("cap-error").textContent = "Web addresses start with https://");
-  const isPicture = !!file || IMAGE_LINK.test(url);
+  const media = file && kind !== "image";               // a font, sound or video file
+  const isPicture = (!!file && !media) || (!file && IMAGE_LINK.test(url));
   const name = $("cap-title").value.trim() || (file ? nameFromFile(file.name || "Pasted image") : new URL(url).hostname.replace(/^www\./, ""));
-  const category = $("cap-category").value || (isPicture ? await likelyCategory(file?.name || url, pictureUrl) : "references");
+  const category = $("cap-category").value || (media ? CATEGORY_FOR_KIND[kind] : isPicture ? await likelyCategory(file?.name || url, pictureUrl) : "references");
   const item = { title: name, category, origin: file ? "capture" : "link", in_aquarium: isPicture && $("cap-tank").checked,
     source_url: url || null, image_url: !file && isPicture ? url : null, image: file || null, tags: [] };
-  if (isPicture) item.colors = await extractColors(pictureUrl);
+  if (media) Object.assign(item, { media: file, media_kind: kind, file_name: file.name || null, image: poster, in_aquarium: $("cap-tank").checked });
+  if (isPicture || poster) item.colors = await extractColors(pictureUrl);
   // objects are kept without their plain background, as in the Fetch form
-  if (file && !hatches(item)) {
+  if (file && !media && !hatches(item)) {
     const cut = await cutout(pictureUrl);
     if (cut !== pictureUrl) item.image = await (await fetch(cut)).blob();
   } else if (!file && isPicture && !hatches(item)) item.cutout = true;
@@ -113,6 +134,8 @@ async function save(event) {
 
 export function openCapture(withFile = null) {
   file = null;
+  kind = null;
+  poster = null;
   pictureUrl = null;
   build();
   dialog.showModal();

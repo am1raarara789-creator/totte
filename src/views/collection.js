@@ -116,7 +116,7 @@ function makeTile(item) {
   const tile = el("button", "tile");
   tile.type = "button";
   const frame = el("div", "frame");
-  const pic = preview(item, { sample: item.title.length < 10 ? item.title : "Aa" });
+  const pic = preview(item, { sample: item.title.length < 10 ? item.title : "Aa", motion: "ready" });   // videos play in Float view (see layout)
   const img = pic.querySelector("img");
   if (img) img.addEventListener("load", () => {
     const r = img.naturalWidth / img.naturalHeight;
@@ -288,6 +288,8 @@ function layout() {
   const list = visible();
   const W = stage.clientWidth;
   if (!W) return;   // the page is hidden: lay out when it's shown
+  // videos play silently in Float view, and stay still (their first frame) in the others
+  stage.querySelectorAll(".tile video").forEach((v) => (view === "float" ? v.play().catch(() => {}) : v.pause()));
   if (view === "ring") {
     ringList = list;
     stage.style.height = `${list.length ? pinHeight() + (list.length - 1) * RING_STEP_PX : 0}px`;

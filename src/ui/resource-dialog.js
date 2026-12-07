@@ -4,7 +4,7 @@
 //   · save its colours as a new Colour resource (a palette that can hatch a creature)
 //   · which creatures it has shaped, feed it to a creature, and related resources
 import { app, el, toast, safeUrl, removeResources, markViewed, markUsed, creaturesUsing, relatedTo, reload } from "../app.js";
-import { CATEGORY_LABELS, saveResource, saveRecord, imageOf } from "../store.js";
+import { CATEGORY_LABELS, saveResource, saveRecord, imageOf, mediaOf } from "../store.js";
 import { preview } from "./preview.js";
 import { lookOf, drawCreature } from "../creatures.js";
 import { chooseOrMake, showCollectionFiltered } from "../views/collection.js";
@@ -60,7 +60,23 @@ export function openResource(id) {
   const wrap = el("div", "detail");
   // ── Left: the resource itself, as large as possible ──
   const visual = el("div", "detail-visual");
-  visual.append(preview(item, { sample: item.title.length < 18 ? item.title : "Aa Bb Cc 123" }));
+  const media = mediaOf(item);
+  if (item.media_kind === "video" && media) {
+    // a video: the full player, with sound
+    const v = el("video", "detail-player");
+    v.controls = true; v.playsInline = true; v.preload = "metadata";
+    if (imageOf(item)) v.poster = imageOf(item);
+    v.src = media;
+    visual.append(v);
+  } else {
+    visual.append(preview(item, { sample: item.title.length < 18 ? item.title : "Aa Bb Cc 123" }));
+    if (item.media_kind === "audio" && media) {
+      const a = el("audio", "detail-player");   // a sound: its play bar under the card
+      a.controls = true; a.preload = "metadata";
+      a.src = media;
+      visual.append(a);
+    }
+  }
 
   // ── Right: information and actions ──
   const info = el("div", "detail-info");
@@ -168,8 +184,14 @@ export function openResource(id) {
     actions.append(link("Open original ↗", original, "button"));
     actions.append(button("Copy link", "button", () => copy(original, "the link")));
   }
-  const file = safeUrl(item.image instanceof Blob ? imageOf(item) : item.download_url || item.image_url);
-  if (file) {
+  const file = media || safeUrl(item.image instanceof Blob ? imageOf(item) : item.download_url || item.image_url);
+  if (media) {
+    // an uploaded font, sound or video: download it with its original name
+    const a = link("Download", media, "button");
+    a.download = item.file_name || item.title;
+    a.removeAttribute("target");
+    actions.append(a);
+  } else if (file) {
     const a = link(item.image instanceof Blob ? "Download" : "Open file", file, "button");
     if (item.image instanceof Blob) { a.download = `${item.title}.${(item.image.type.split("/")[1] || "png").replace("jpeg", "jpg")}`; a.removeAttribute("target"); }
     actions.append(a);

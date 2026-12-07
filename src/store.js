@@ -13,9 +13,33 @@ const OPEN_TIMEOUT_MS = 3000;             // if the database hasn't opened by th
 const SEEDED_KEY = "fetch-seeded-v1";     // set once the starter resources have been added
 const OLD_SAVED_KEY = "fetch-saved";      // the "Saved" list from the earlier version of fetch
 export const GRAPHIC_HATCH_EVERY = 3;     // every 3rd graphic you add hatches a creature (the others float in as objects)
-export const CATEGORIES = ["typography", "graphics", "illustrations", "photography", "textures", "patterns", "shapes", "colors", "references"];
+export const CATEGORIES = ["typography", "graphics", "illustrations", "photography", "textures", "patterns", "shapes", "colors", "sound", "video", "references"];
 export const CATEGORY_LABELS = { typography: "Typography", graphics: "Graphics", illustrations: "Illustrations",
-  photography: "Photography", textures: "Textures", patterns: "Patterns", shapes: "Shapes", colors: "Colours", references: "References" };
+  photography: "Photography", textures: "Textures", patterns: "Patterns", shapes: "Shapes", colors: "Colours",
+  sound: "Sound", video: "Video", references: "References" };
+
+// ── Files you can upload ──
+export const MAX_FILE_MB = 200;   // biggest file you can add (they're kept inside the browser, so huge videos fill it up)
+// What the file picker offers: pictures, fonts, sound and video
+export const ACCEPT_FILES = "image/*,audio/*,video/*,.ttf,.otf,.woff,.woff2,.mp3,.wav,.m4a,.ogg,.mp4,.mov,.webm";
+// What kind of file this is: "image", "font", "audio", "video", or null (something we can't use).
+// Some files (fonts especially, and iPad files) arrive without a type, so the name's ending counts too.
+export function fileKind(f) {
+  if (!f) return null;
+  const type = f.type || "", name = (f.name || "").toLowerCase();
+  if (type.startsWith("image/") || /\.(jpe?g|png|gif|webp|heic|heif|avif|bmp|svg)$/.test(name)) return "image";
+  if (type.startsWith("font/") || /\.(ttf|otf|woff2?)$/.test(name)) return "font";
+  if (type.startsWith("audio/") || /\.(mp3|wav|m4a|ogg|aac|flac)$/.test(name)) return "audio";
+  if (type.startsWith("video/") || /\.(mp4|mov|webm|m4v)$/.test(name)) return "video";
+  return null;
+}
+export const CATEGORY_FOR_KIND = { font: "typography", audio: "sound", video: "video" };
+// Checks a file before it's added; returns a message for you if it can't be, or "" if it's fine
+export function fileProblem(f) {
+  if (!fileKind(f)) return "That file type can't be added. Try an image, a font (.ttf .otf .woff), sound (.mp3 .wav .m4a) or video (.mp4 .mov .webm).";
+  if (f.size > MAX_FILE_MB * 1024 * 1024) return `That file is over ${MAX_FILE_MB} MB, too big to keep in the browser.`;
+  return "";
+}
 
 // ── The database ──
 // Three tables ("object stores"): resources, groups (folders you sort resources into) and boards (moodboards).
@@ -137,6 +161,14 @@ export function imageOf(item) {
     return blobUrls.get(item.id).url;
   }
   return item.image_url || null;
+}
+// The same for an uploaded font, sound or video file (kept in item.media, its kind in item.media_kind)
+export function mediaOf(item) {
+  if (!(item.media instanceof Blob)) return null;
+  if (!blobUrls.has(`m-${item.id}`) || blobUrls.get(`m-${item.id}`).blob !== item.media) {
+    blobUrls.set(`m-${item.id}`, { blob: item.media, url: URL.createObjectURL(item.media) });
+  }
+  return blobUrls.get(`m-${item.id}`).url;
 }
 
 // ── Turning a found resource (from the live search engine) into a collection item ──

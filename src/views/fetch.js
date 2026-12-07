@@ -4,9 +4,9 @@
 // and adds a find to your collection with its original link and licence.
 import { app, toast, el, reload } from "../app.js";
 import { flyToAquarium } from "../ui/fly.js";
-import { saveResource, CATEGORIES, CATEGORY_LABELS, fromSearchResult, imageOf } from "../store.js";
+import { saveResource, CATEGORIES, CATEGORY_LABELS, fromSearchResult, imageOf, fileKind, fileProblem, CATEGORY_FOR_KIND, ACCEPT_FILES } from "../store.js";
 import { extractColors } from "../colors.js";
-import { preview } from "../ui/preview.js";
+import { preview, firstFrame } from "../ui/preview.js";
 import { searchMood } from "../resources/search.js";
 import { cutout } from "../cutout.js";
 import { hatches } from "../creatures.js";
@@ -19,7 +19,9 @@ const DISCOVER_LIMIT = 60;
 const form = document.getElementById("fetch-form");
 const $ = (id) => document.getElementById(id);
 const drop = $("drop"), fileInput = $("file-input"), dropPreview = $("drop-preview"), dropText = $("drop-text");
-let file = null;          // the uploaded image (a Blob), if any
+let file = null;          // the uploaded file (a Blob), if any
+let kind = null;          // what that file is: "image", "font", "audio" or "video"
+let poster = null;        // a video's first frame (a picture), shown wherever the video can't play
 let editing = null;       // the resource being edited, if any
 let categoryTouched = false;   // once you pick a category yourself, we stop guessing
 
@@ -80,17 +82,34 @@ export function nameFromFile(fileName) {
   return name ? name[0].toUpperCase() + name.slice(1) : "Untitled";
 }
 
-// ── The image: upload, drop, paste or URL ──
+// ── The file: upload, drop, paste or URL (a picture, a font, a sound or a video) ──
 export async function useFile(f) {
-  // Some iPad files arrive without a type, so also trust a picture-like file name ("i" = ignore upper/lower case)
-  const looksLikeImage = f && (f.type.startsWith("image/") || /\.(jpe?g|png|gif|webp|heic|heif|avif|bmp)$/i.test(f.name || ""));
-  if (!looksLikeImage) { $("form-error").textContent = "That isn't an image file."; return; }
+  const problem = fileProblem(f);
+  if (problem) { $("form-error").textContent = problem; return; }
+  clearImage();
   file = f;
+  kind = fileKind(f);
   $("image-url").value = "";
-  const url = URL.createObjectURL(f);
-  showImage(url);
   if (!$("res-title").value) $("res-title").value = nameFromFile(f.name || "");
-  guessCategory(f.name || "", url);
+  const url = URL.createObjectURL(f);
+  if (kind === "image") { showImage(url); guessCategory(f.name || "", url); return; }
+  // a font, sound or video: its category is clear from the file
+  if (!categoryTouched && !editing) {
+    $("res-category").value = CATEGORY_FOR_KIND[kind];
+    $("category-guess").textContent = "· from the file";
+    toggleFontField();
+  }
+  $("form-error").textContent = "";
+  dropText.hidden = true;
+  if (kind === "video") {
+    poster = await firstFrame(url);                  // its first frame stands in for it as a picture
+    if (poster && file === f) showImage(URL.createObjectURL(poster));
+    return;
+  }
+  // a font sample or a sound card, drawn the same way as everywhere else on the site
+  const sample = preview({ id: "upload", title: $("res-title").value, category: CATEGORY_FOR_KIND[kind], media: f, media_kind: kind }, { sample: "Aa Bb Cc" });
+  sample.classList.add("drop-media");
+  drop.append(sample);
 }
 
 async function showImage(url) {
@@ -104,6 +123,9 @@ async function showImage(url) {
 
 function clearImage() {
   file = null;
+  kind = null;
+  poster = null;
+  drop.querySelector(".drop-media")?.remove();
   dropPreview.hidden = true;
   dropPreview.removeAttribute("src");
   dropText.hidden = false;
@@ -143,8 +165,8 @@ function setupImageInput() {
     e.preventDefault();
     stopHover();
     if (e.target.closest?.("#drop")) return;          // the drop zone on the Fetch page handles its own drops
-    const f = [...e.dataTransfer.files].find((x) => x.type.startsWith("image/"));
-    if (!f) return toast("Only images can be dropped in.");
+    const f = [...e.dataTransfer.files].find((x) => fileKind(x));
+    if (!f) return toast("Only images, fonts, sound and video can be dropped in.");
     if (editing) resetForm();
     location.hash = "fetch";
     useFile(f);
@@ -164,7 +186,7 @@ async function submit(event) {
   const source = $("res-source").value.trim();
   const hasImage = file || imageUrl || (editing && (editing.image || editing.image_url));
   if (!title) return void ($("form-error").textContent = "Give it a name.");
-  if (!hasImage && !font && !colors.length) { $("more-details").open = true; return void ($("form-error").textContent = "Add an image, a font family, or some colours."); }
+  if (!hasImage && !font && !colors.length && !(editing && editing.media)) { $("more-details").open = true; return void ($("form-error").textContent = "Add a file, a font family, or some colours."); }
   if (source && !/^https?:\/\//.test(source)) return void ($("form-error").textContent = "The source should start with https://");
 
   const item = {
@@ -176,11 +198,14 @@ async function submit(event) {
     font_family: font || null,
     in_aquarium: $("res-tank").checked,
   };
-  if (file) { item.image = file; item.image_url = null; item.cutout = false; }
-  else if (imageUrl) { item.image = null; item.image_url = imageUrl; item.cutout = false; }
+  if (file && kind !== "image") {
+    // a font, sound or video: the file itself is kept as it is, with its original name for downloading
+    Object.assign(item, { media: file, media_kind: kind, file_name: file.name || null, image: poster, image_url: null, cutout: false });
+  } else if (file) { Object.assign(item, { image: file, image_url: null, cutout: false, media: null, media_kind: null, file_name: null }); }
+  else if (imageUrl) { Object.assign(item, { image: null, image_url: imageUrl, cutout: false, media: null, media_kind: null, file_name: null }); }
   // Objects (anything that isn't a pattern, colour or texture) are kept on their own, without a background:
   // a plain background is erased right here and the cut-out is what gets saved
-  if (!hatches(item)) {
+  if (!hatches(item) && !item.media_kind) {
     if (file) {
       const original = URL.createObjectURL(file);
       const cut = await cutout(original);
@@ -237,6 +262,12 @@ export function startEdit(item) {
   toggleFontField();
   const picture = imageOf(item);
   if (picture) { dropPreview.src = picture; dropPreview.hidden = false; dropText.hidden = true; }
+  else if (item.media_kind) {   // a font or sound: show its sample / sound card in the box
+    const sample = preview(item, { sample: "Aa Bb Cc" });
+    sample.classList.add("drop-media");
+    drop.append(sample);
+    dropText.hidden = true;
+  }
   location.hash = "fetch";
   $("res-title").focus();
 }
@@ -275,7 +306,9 @@ async function discover(mood) {
 
 // The font field only matters for typography
 function toggleFontField() {
-  $("res-font").closest(".field").hidden = $("res-category").value !== "typography";
+  // the font family box is only for Google Fonts names: not needed when you've uploaded the font file itself
+  const hasFontFile = kind === "font" || (editing?.media_kind === "font" && !file);
+  $("res-font").closest(".field").hidden = $("res-category").value !== "typography" || hasFontFile;
 }
 
 // ── Tabs: Upload / Save a link / Discover (the address says which: #fetch, #fetch/link, #fetch/discover) ──
@@ -334,6 +367,7 @@ async function saveLink(event) {
 }
 
 export function setupFetch() {
+  fileInput.accept = ACCEPT_FILES;   // pictures, fonts, sound and video
   const select = $("res-category");
   CATEGORIES.filter((c) => c !== "references").forEach((c) => select.append(new Option(CATEGORY_LABELS[c], c)));
   select.value = "graphics";
