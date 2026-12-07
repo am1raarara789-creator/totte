@@ -75,12 +75,9 @@ const boardIds = (board) => new Set(board.items.map((piece) => piece.id));
 // What floats in the water right now
 function floatingItems() {
   const board = currentBoard();
-  const hasCreature = new Set(app.creatures.map((c) => c.born));
-  // everything in the aquarium floats, except pieces that swim as their own creature
-  // (a pattern / colour / texture without a creature, like a starter one, floats as a little fish)
-  if (!board) return app.items.filter((i) => i.in_aquarium && !hasCreature.has(i.id));
-  // a pattern / colour / texture with its own creature swims as that creature; anything else on the board floats
-  return [...boardIds(board)].map((id) => app.byId.get(id)).filter((i) => i && !hasCreature.has(i.id));
+  // every picture floats as itself, even one that hatched a creature (the creature swims as well)
+  if (!board) return app.items.filter((i) => i.in_aquarium);
+  return [...boardIds(board)].map((id) => app.byId.get(id)).filter(Boolean);
 }
 
 // Which creatures swim right now
@@ -193,9 +190,9 @@ function drawFloaters() {
   const old = new Map(floaters.map((f) => [f.id, f]));
   floatLayer.innerHTML = "";
   floaters = inTank.map((item, i) => {
-    // Patterns, colours and textures live in the tank as a little creature made from them;
-    // anything else (an object, a photo, a font…) floats in the water as itself, cut out from its background
-    const isFish = hatches(item);
+    // Every piece floats in the water as itself. (Patterns, colours and textures used to float as a little
+    // fish instead; set this to hatches(item) to bring that back.)
+    const isFish = false;
     const button = el("button", `floater ${isFish ? "fishy" : "objecty"}`);
     button.type = "button";
     button.setAttribute("aria-label", `${item.title} — open details`);
@@ -212,7 +209,8 @@ function drawFloaters() {
       button.style.setProperty("--s", (MIN_OBJECT + ((hash(item.id + "size") % 1000) / 1000) * (MAX_OBJECT - MIN_OBJECT)).toFixed(2));
       body = el("span", "thing");                // tumbles slowly as it drifts
       // erase a plain background, if it has one; videos loop silently in the water
-      body.append(preview({ ...item, cutout: true }, { sample: "Aa", motion: true }));
+      // (patterns, colours and textures keep their background: it's part of what they are)
+      body.append(preview({ ...item, cutout: !hatches(item) }, { sample: "Aa", motion: true }));
       keepVideo(item, body);
       button.append(body);
       if (item.media_kind === "video" || item.media_kind === "audio") { button.classList.add("has-media"); button.append(playButton(item, button)); }
