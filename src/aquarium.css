@@ -226,7 +226,7 @@ body.is-landing .topbar, body.is-landing main {visibility: hidden;}
 .empty-fish .sub {margin: 0;}
 .tank-empty {text-align: center; line-height: 1.6; background: rgba(255, 255, 255, 0.14); padding: 14px 22px; border-radius: 20px; backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.35);}
 .tank-empty {width: min(440px, 84%); box-sizing: border-box;}
-.floater.fishy {width: 175px; height: 117px; border-radius: 0; overflow: visible;}
+.floater.fishy {width: calc(175px * var(--crowd, 1)); height: calc(117px * var(--crowd, 1)); border-radius: 0; overflow: visible;}
 .floater.fishy .fish {position: absolute; inset: 0; display: block; transform-origin: 50% 45%; will-change: transform;}
 .floater.fishy .fish .creature-img {width: 100%; filter: drop-shadow(0 8px 10px rgba(2, 20, 60, 0.35)); animation: bob 2.2s ease-in-out infinite alternate;}
 .floater.fishy .label {top: 88%;}
@@ -234,7 +234,7 @@ body.is-landing .topbar, body.is-landing main {visibility: hidden;}
 .floater.fishy.is-held {cursor: grabbing;}
 .floater.fishy.is-held .fish .creature-img {filter: drop-shadow(0 18px 18px rgba(2, 20, 60, 0.45));}
 @media (max-width: 560px) {
-  .floater.fishy {width: 120px; height: 80px;}
+  .floater.fishy {width: calc(120px * var(--crowd, 1)); height: calc(80px * var(--crowd, 1));}
 }
 .hatch-source {position: absolute; left: 50%; top: 50%; width: 180px; height: 180px; margin: -90px 0 0 -90px; border-radius: 24px; overflow: hidden; display: none; pointer-events: none; background: rgba(255, 255, 255, 0.12); box-shadow: 0 0 40px rgba(180, 240, 255, 0.6);}
 .hatch-source .preview {width: 100%; height: 100%; background: none;}
@@ -262,7 +262,7 @@ body.is-landing .topbar, body.is-landing main {visibility: hidden;}
 /* hatching: the picture breaks into little letter tiles that fly out (the same tiles the creatures can be made of) */
 .hatch-dot {position: absolute; z-index: 5; width: 14px; height: 14px; margin: -7px; display: grid; place-items: center; pointer-events: none; background: #f4f4f2; color: #8d8d88; font: 500 9px/1 "IBM Plex Mono", ui-monospace, monospace; animation: hatch-dot 1.2s ease-out forwards;}
 @keyframes hatch-dot { from { transform: translate(0, 0) scale(1); opacity: 1; } to { transform: translate(var(--dx), var(--dy)) scale(0.3); opacity: 0; } }
-.floater.objecty {width: calc(clamp(170px, 17vw, 240px) * var(--s, 1)); height: calc(clamp(170px, 17vw, 240px) * var(--s, 1)); border-radius: 0; overflow: visible;}
+.floater.objecty {width: calc(clamp(170px, 17vw, 240px) * var(--s, 1) * var(--crowd, 1)); height: calc(clamp(170px, 17vw, 240px) * var(--s, 1) * var(--crowd, 1)); border-radius: 0; overflow: visible;}
 .floater.objecty .thing {position: absolute; inset: 0; display: grid; place-items: center; will-change: transform;}
 .floater.objecty .preview {width: 100%; height: 100%; background: none; border-radius: 0; box-shadow: none;}
 .floater.objecty .preview img {object-fit: contain; filter: drop-shadow(0 10px 12px rgba(2, 20, 60, 0.4));}
@@ -270,7 +270,7 @@ body.is-landing .topbar, body.is-landing main {visibility: hidden;}
 .floater.objecty:hover .preview img {filter: drop-shadow(0 0 12px rgba(255, 255, 255, 0.8)) drop-shadow(0 10px 12px rgba(2, 20, 60, 0.4));}
 .floater.objecty .label {top: 96%;}
 @media (max-width: 560px) {
-  .floater.objecty {width: calc(130px * var(--s, 1)); height: calc(130px * var(--s, 1));}
+  .floater.objecty {width: calc(130px * var(--s, 1) * var(--crowd, 1)); height: calc(130px * var(--s, 1) * var(--crowd, 1));}
 }
 .swimmer .fx {position: relative;}
 .swimmer .layer.white {position: absolute; inset: 0; opacity: 0; pointer-events: none;}
@@ -319,3 +319,18 @@ body.is-landing .topbar, body.is-landing main {visibility: hidden;}
 .tank-empty {width: min(var(--guide-width), 88%); padding: 22px 26px 24px; text-align: left; font-size: var(--guide-text); background: var(--guide-glass);}
 .tank-empty .guide-title {margin: 0 0 12px; font-size: 1.25em; font-weight: 700; text-align: center;}
 .tank-empty .guide-button {display: flex; justify-content: center; width: max-content; margin: 16px auto 0; padding: 12px 28px; font-size: 1.05em; text-shadow: none;}
+
+/* ── ▶ on videos and sounds in the tank: plays them with sound ── */
+.floater.has-media {z-index: 3;}   /* above other objects, so the ▶ is never covered */
+.floater .play-toggle {position: absolute; right: 8%; bottom: 8%; z-index: 2; width: 40px; height: 40px; display: grid; place-items: center; border-radius: 50%; cursor: pointer;
+  font-size: 13px; color: #fff; background: rgba(255, 255, 255, 0.2); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.55), 0 2px 10px rgba(0, 40, 80, 0.25); transition: background 0.2s, transform 0.2s;}
+.floater .play-toggle:hover {background: rgba(255, 255, 255, 0.38); transform: scale(1.08);}
+.floater.is-playing .play-toggle {background: rgba(220, 242, 75, 0.85); color: #111;}
+.floater.is-playing {filter: drop-shadow(0 0 12px rgba(220, 242, 75, 0.7));}
+/* a sound that's playing: its waveform dances */
+.floater.is-playing .sound-card .wave span {animation: wave-dance 0.5s ease-in-out infinite alternate; transform-origin: center;}
+.floater.is-playing .sound-card .wave span:nth-child(3n) {animation-delay: -0.2s;}
+.floater.is-playing .sound-card .wave span:nth-child(3n+1) {animation-delay: -0.35s;}
+@keyframes wave-dance { from { transform: scaleY(0.35); } to { transform: scaleY(1); } }
+@media (prefers-reduced-motion: reduce) { .floater.is-playing .sound-card .wave span {animation: none;} }

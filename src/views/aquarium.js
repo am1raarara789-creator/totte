@@ -9,11 +9,12 @@ import { app, onChange, el, toast, updateCreatures, markUsed } from "../app.js";
 import { preview } from "../ui/preview.js";
 import { lookOf, drawCreature, SPECIES, resourceCreature, hatches, whiteLook } from "../creatures.js";
 import { MASK_CREATURES } from "../creature-masks.js";
-import { saveResource, imageOf } from "../store.js";
+import { saveResource, imageOf, mediaOf } from "../store.js";
 import { extractColors } from "../colors.js";
 
 // ── Values to tweak ──
-const MAX_FLOATERS = 16;      // how many resources float in the tank at once (newest first)
+const MAX_FLOATERS = 80;      // most pieces the tank shows at once (newest first); more than fit → they all shrink a little
+const MIN_CROWD = 0.45;       // when the tank is crowded, pieces shrink down to at most this share of their size
 const BUBBLES = 9;            // rising decorative bubbles (kept few, so your creatures stand out)
 const CROWDING = 2.6;         // space each floating bubble gets (in bubble-areas); higher = fewer bubbles on small screens
 const WATER_DRAG = 0.955;     // how quickly things slow down in the water (closer to 1 = glides longer)
@@ -40,6 +41,7 @@ const CURIOUS_RADIUS = 280;   // a still cursor this close makes creatures come 
 const SCARE_RADIUS = 200;     // a fast cursor this close makes creatures dart away
 const SEEN_KEY = "fetch-tank-seen-v1";   // remembers which resources have already plunged in
 const FEED_REACH = 0.42;      // how close (share of a fish's width) a dropped bubble must be to feed it
+const SOUND_VOLUME = 0.9;     // how loud a video or sound plays when you press ▶ in the tank (0–1)
 const FEED_NUDGE = 5;         // how hard a fed piece is pushed gently away from the creature (it stays in the tank)
 const IDLE_MS = 60000;        // after this long with nobody touching anything, the tank goes into attract mode
 const LABEL_MS = 3500;        // how long a name stays up after landing or a first tap
@@ -73,8 +75,10 @@ const boardIds = (board) => new Set(board.items.map((piece) => piece.id));
 // What floats in the water right now
 function floatingItems() {
   const board = currentBoard();
-  if (!board) return app.items.filter((i) => i.in_aquarium && !hatches(i));
   const hasCreature = new Set(app.creatures.map((c) => c.born));
+  // everything in the aquarium floats, except pieces that swim as their own creature
+  // (a pattern / colour / texture without a creature, like a starter one, floats as a little fish)
+  if (!board) return app.items.filter((i) => i.in_aquarium && !hasCreature.has(i.id));
   // a pattern / colour / texture with its own creature swims as that creature; anything else on the board floats
   return [...boardIds(board)].map((id) => app.byId.get(id)).filter((i) => i && !hasCreature.has(i.id));
 }
@@ -171,6 +175,7 @@ function homeFor(id, i, n) {
 }
 
 function drawFloaters() {
+  floatLayer.style.setProperty("--crowd", 1);                     // measure at full size first
   const probe = el("button", "floater fishy");                   // measure the bubble size the CSS gives on this screen
   floatLayer.append(probe);
   bubbleSize = probe.offsetWidth || 104;
@@ -179,7 +184,11 @@ function drawFloaters() {
   const { w, h } = size();
   const room = Math.max(4, Math.floor((w * h * 0.72) / (bubbleSize * bubbleSize * CROWDING)));
   // patterns, colours and textures are creatures (drawn by drawSwimmers); everything else floats as itself
-  const inTank = floatingItems().slice(0, Math.min(MAX_FLOATERS, room));
+  const inTank = floatingItems().slice(0, MAX_FLOATERS);
+  // more pieces than comfortably fit: shrink them all a little, rather than leaving any out
+  const crowd = Math.max(MIN_CROWD, Math.min(1, Math.sqrt(room / Math.max(1, inTank.length))));
+  floatLayer.style.setProperty("--crowd", crowd.toFixed(3));
+  bubbleSize *= crowd; fishH *= crowd;   // the spacing between pieces shrinks with them
   if (!seen) { seen = new Set(app.items.filter((i) => i.in_aquarium).map((i) => i.id)); saveSeen(); }   // first visit: nothing animates
   const old = new Map(floaters.map((f) => [f.id, f]));
   floatLayer.innerHTML = "";
@@ -202,8 +211,11 @@ function drawFloaters() {
       // every object gets its own size (from 45% to 120% of the base size), always the same for that object
       button.style.setProperty("--s", (MIN_OBJECT + ((hash(item.id + "size") % 1000) / 1000) * (MAX_OBJECT - MIN_OBJECT)).toFixed(2));
       body = el("span", "thing");                // tumbles slowly as it drifts
-      body.append(preview({ ...item, cutout: true }, { sample: "Aa", motion: true }));   // videos loop silently in the water   // erase a plain background, if it has one
+      // erase a plain background, if it has one; videos loop silently in the water
+      body.append(preview({ ...item, cutout: true }, { sample: "Aa", motion: true }));
+      keepVideo(item, body);
       button.append(body);
+      if (item.media_kind === "video" || item.media_kind === "audio") { button.classList.add("has-media"); button.append(playButton(item, button)); }
     }
     button.append(el("span", "label", item.title));
     if (fedGlow.has(item.id)) button.classList.add("is-fed-piece");   // keep the glow when the tank redraws
@@ -376,6 +388,80 @@ async function feed(f, s) {
   toast(after !== before ? `${creature.name} evolved: ${before} → ${after}! ✨` : `${creature.name} absorbed “${item.title}”`);
   const fish = swimmers.find((x) => x.id === creature.id);
   if (fish) { fish.el.classList.add("is-fed"); setTimeout(() => fish.el.classList.remove("is-fed"), 1200); }
+}
+
+// ── Playing videos and sounds in the tank ──
+// Videos loop silently on their own; the ▶ button on a video or sound plays it WITH sound, right in the water.
+// Only one plays with sound at a time, and it stops when you leave the Aquarium page.
+const liveVideos = new Map();   // id → its <video>, kept across redraws so playback never jumps back to the start
+const sounds = new Map();       // id → its <audio> (sounds have no picture to play in)
+let playing = null;             // id of the piece playing with sound
+
+// Reuse the video already playing for this piece, instead of the fresh copy a redraw makes
+function keepVideo(item, body) {
+  const fresh = body.querySelector("video");
+  if (!fresh) return;
+  const kept = liveVideos.get(item.id);
+  if (kept && kept.src === fresh.src) { fresh.replaceWith(kept); kept.play().catch(() => {}); }
+  else liveVideos.set(item.id, fresh);
+}
+
+function mediaFor(id) {
+  const item = app.byId.get(id);
+  if (!item) return null;
+  if (item.media_kind === "video") return liveVideos.get(id) || null;
+  if (!sounds.has(id)) {
+    const a = new Audio(mediaOf(item));
+    a.addEventListener("ended", () => stopSound());   // a sound plays once, then the button resets
+    sounds.set(id, a);
+  }
+  return sounds.get(id);
+}
+
+function startSound(id) {
+  if (playing && playing !== id) stopSound();
+  const m = mediaFor(id);
+  if (!m) return;
+  playing = id;
+  m.volume = SOUND_VOLUME;
+  if (m.tagName === "VIDEO") { m.muted = false; m.loop = false; m.currentTime = 0; }
+  m.play().catch(() => { toast("This file can't play in this browser."); stopSound(); });
+  if (m.tagName === "VIDEO") m.onended = () => stopSound();
+  markPlaying();
+}
+
+function stopSound() {
+  const m = playing && mediaFor(playing);
+  if (m?.tagName === "VIDEO") { m.muted = true; m.loop = true; m.onended = null; m.play().catch(() => {}); }   // back to the silent loop
+  else if (m) { m.pause(); m.currentTime = 0; }
+  playing = null;
+  markPlaying();
+}
+
+// Show which piece is playing (its button turns to ❚❚, a sound card's waveform dances)
+function markPlaying() {
+  floaters.forEach((f) => {
+    const on = f.id === playing;
+    f.el.classList.toggle("is-playing", on);
+    const b = f.el.querySelector(".play-toggle");
+    if (b) { b.textContent = on ? "❚❚" : "▶"; b.setAttribute("aria-label", on ? "Stop" : "Play with sound"); }
+  });
+}
+
+// The small glass ▶ on a video or sound piece. It's a span, not a button, because the piece itself is a button.
+function playButton(item, piece) {
+  const b = el("span", "play-toggle", item.id === playing ? "❚❚" : "▶");
+  b.setAttribute("role", "button");
+  b.setAttribute("aria-label", item.id === playing ? "Stop" : "Play with sound");
+  if (item.id === playing) piece.classList.add("is-playing");
+  // stop the tank from treating a press on ▶ as grabbing the piece or opening it
+  b.addEventListener("pointerdown", (e) => e.stopPropagation());
+  b.addEventListener("click", (e) => {
+    e.stopPropagation();
+    e.preventDefault();
+    if (playing === item.id) stopSound(); else startSound(item.id);
+  });
+  return b;
 }
 
 // Show a bubble's or creature's name for a moment
@@ -754,7 +840,10 @@ export function setupAquarium() {
   window.addEventListener("creature-evolved", (e) => celebrate.add(e.detail.id));
   window.addEventListener("resize", () => { tank.style.setProperty("--tank-h", `${tank.clientHeight}px`); render(); });
   // the tank has no size while another page is shown, so lay it out again when it comes back
-  window.addEventListener("hashchange", () => { if (location.hash === "#aquarium") requestAnimationFrame(render); });
+  window.addEventListener("hashchange", () => {
+    if (location.hash === "#aquarium") requestAnimationFrame(render);
+    else if (playing) stopSound();   // leaving the tank: no sound keeps playing in the background
+  });
   onChange(render);
   render();
   requestAnimationFrame(step);
