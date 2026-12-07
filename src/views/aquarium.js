@@ -5,7 +5,7 @@
 //   · click empty water → a ripple ring and a burst of bubbles push everything away
 //   · newly added resources plunge in from above with a splash
 //   · creatures wander, turn smoothly, get curious about a still cursor and dart away from a fast one
-import { app, onChange, el, toast, updateCreatures } from "../app.js";
+import { app, onChange, el, toast, updateCreatures, markUsed } from "../app.js";
 import { preview } from "../ui/preview.js";
 import { lookOf, drawCreature, SPECIES, resourceCreature, hatches, whiteLook } from "../creatures.js";
 import { MASK_CREATURES } from "../creature-masks.js";
@@ -14,7 +14,7 @@ import { extractColors } from "../colors.js";
 
 // ── Values to tweak ──
 const MAX_FLOATERS = 16;      // how many resources float in the tank at once (newest first)
-const BUBBLES = 22;           // rising decorative bubbles
+const BUBBLES = 9;            // rising decorative bubbles (kept few, so your creatures stand out)
 const CROWDING = 2.6;         // space each floating bubble gets (in bubble-areas); higher = fewer bubbles on small screens
 const WATER_DRAG = 0.955;     // how quickly things slow down in the water (closer to 1 = glides longer)
 const CURRENT = 0.018;        // strength of the slow, swirling water current
@@ -31,8 +31,8 @@ const HATCH_MS = 2600;        // length of the hatching animation: the upload di
 const LITTLE_SWIM = 0.035;    // how strongly the little resource-fish swim around on their own
 const MIN_OBJECT = 0.5;       // smallest object size (share of the base size in styles.css)
 const MAX_OBJECT = 1.6;       // largest object size
-const DISTANT = 4;            // far-away creatures drifting in the haze (they're there even in an empty tank)
-const SNOW = 40;              // tiny particles floating in the water
+const DISTANT = 3;            // far-away creatures drifting in the haze (they're there even in an empty tank)
+const SNOW = 18;              // tiny particles floating in the water
 const SINK = 0.03;            // how fast objects sink through the water to the bottom (lighter = slower)
 const UNLOCK_MS = 5200;       // the whole "new creature unlocked" moment: picture → dots → white creature → colour flows in → banner
 const SWIM_SPEED = 0.9;       // creatures' cruising speed (px per frame)
@@ -173,9 +173,26 @@ function drawFloaters() {
   });
   emptyNote.hidden = inTank.length > 0 || app.creatures.length > 0;
   if (hintDone.size < 3) hint.hidden = !inTank.length || !app.creatures.length;   // the hint needs little fish and pets to make sense
+  drawHud(inTank.length);
+}
+
+// The quiet overlay at the top of the tank: counts, and the resources most recently fed or used
+const HUD_RECENT = 5;   // how many recent resources the overlay shows
+function drawHud(inTankCount) {
   stats.textContent = "";
-  stats.append(el("span", "", `${inTank.length} resource${inTank.length === 1 ? "" : "s"} in the tank`),
-    el("span", "", `${app.items.length} in your collection`), el("span", "", `${app.creatures.length} creature${app.creatures.length === 1 ? "" : "s"}`));
+  const hud = document.getElementById("hud-stats");
+  hud.innerHTML = "";
+  [[inTankCount, "in the tank"], [app.creatures.length, app.creatures.length === 1 ? "creature" : "creatures"], [app.items.length, "in collection"]]
+    .forEach(([n, label]) => { const d = el("div"); d.append(el("b", "", n), el("span", "", label)); hud.append(d); });
+  const recent = app.items.filter((i) => i.used_at).sort((a, b) => b.used_at - a.used_at).slice(0, HUD_RECENT);
+  document.getElementById("hud-recent-card").hidden = !recent.length;
+  const row = document.getElementById("hud-recent");
+  row.innerHTML = "";
+  recent.forEach((i) => {
+    const p = preview(i, { sample: "Aa" });
+    p.title = i.title;
+    row.append(p);
+  });
 }
 
 // A new resource HATCHES: the upload appears in the middle of the tank, dissolves into halftone dots,
@@ -302,6 +319,7 @@ async function feed(f, s) {
   const back = floaters.find((x) => x.id === item.id);   // …and it will pop back in at its home spot
   if (back) { back.x = back.hx; back.y = back.hy; back.vx = back.vy = 0; }
   const before = lookOf(creature, app.byId).stage;
+  markUsed(item);
   updateCreatures(() => creature.applied.push(item.id));
   const after = lookOf(creature, app.byId).stage;
   toast(after !== before ? `${creature.name} evolved: ${before} → ${after}! ✨` : `${creature.name} absorbed “${item.title}”`);

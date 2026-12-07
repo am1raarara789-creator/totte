@@ -10,11 +10,12 @@
   <meta name="apple-mobile-web-app-title" content="totte">
   <meta name="apple-mobile-web-app-status-bar-style" content="black">
   <link rel="manifest" href="manifest.webmanifest">   <!-- newer iPads read this: open as an app, without Safari bars -->
-  <meta name="theme-color" content="#0b3d66">
+  <meta name="theme-color" content="#0b2a3c">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="src/styles.css?v=20261207233558">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="src/styles.css?v=20261207235842">     <!-- design system + library pages -->
+  <link rel="stylesheet" href="src/aquarium.css?v=20261207235842">   <!-- the water: start screen, tank, creatures -->
 </head>
 <body class="is-landing">
   <!-- ── Landing: the entrance to the aquarium (full-screen ocean, logo, start) ── -->
@@ -43,30 +44,28 @@
     </div>
   </div>
 
-  <!-- ── Top bar: logo, the four sections, and the main action ── -->
-  <header class="topbar glass">
+  <!-- ── Top bar: logo, sections, search, add ── -->
+  <header class="topbar">
     <a class="wordmark" href="#aquarium">totte<span class="dot">.</span></a>
     <nav class="nav" aria-label="Sections">
-      <a href="#aquarium" data-page="aquarium"><span class="long">My </span>Aquarium</a>
-      <a href="#fetch" data-page="fetch">Fetch</a>
+      <a href="#aquarium" data-page="aquarium">Aquarium</a>
       <a href="#collection" data-page="collection">Collection</a>
+      <a href="#boards" data-page="boards">Boards</a>
       <a href="#species" data-page="species">Species</a>
     </nav>
-    <a class="button primary cta" href="#fetch">Fetch something</a>
+    <div class="bar-actions">
+      <button class="search-trigger" type="button" id="search-open" aria-label="Search everything (shortcut: /)">
+        <svg viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="M13 13l4 4" stroke-linecap="round"/></svg>
+        <span class="txt">Search</span><kbd>/</kbd>
+      </button>
+      <a class="button quiet fetch-link" href="#fetch" data-page="fetch">Fetch</a>
+      <button class="button accent" type="button" id="capture-open" aria-label="Add a resource">+ Add</button>
+    </div>
   </header>
 
   <main>
-    <!-- ── 1. My Aquarium ── -->
-    <section class="page" id="page-aquarium" aria-label="My Aquarium">
-      <div class="page-head">
-        <div>
-          <h1>My Aquarium</h1>
-          <p class="sub">Patterns, colours and textures hatch into sea creatures; objects drop in as themselves. Click anything to open it, or drop it on a big creature to feed it.</p>
-        </div>
-        <div class="head-actions">
-          <button class="button" type="button" id="add-to-tank">Add from collection</button>
-        </div>
-      </div>
+    <!-- ── Aquarium: full-bleed water ── -->
+    <section class="page" id="page-aquarium" aria-label="Aquarium">
       <div class="tank" id="tank">
         <div class="tank-water"></div>
         <div class="tank-rays" aria-hidden="true"></div>
@@ -122,40 +121,120 @@
           </ol>
           <a class="button primary guide-button" href="#fetch">Upload an image</a>
         </div>
+        <!-- the quiet overlay: what's in the tank and what changed recently (drawn by aquarium.js) -->
+        <div class="tank-hud" id="tank-hud">
+          <div class="hud-card"><div class="hud-stats" id="hud-stats"></div></div>
+          <div class="hud-card" id="hud-recent-card" hidden><span class="label">Recently fed</span><div class="hud-recent" id="hud-recent"></div></div>
+          <div class="hud-actions">
+            <button class="button small" type="button" id="add-to-tank">Add from collection</button>
+          </div>
+        </div>
       </div>
       <div class="tank-stats" id="tank-stats"></div>
     </section>
 
-    <!-- ── 2. Fetch: add a resource ── -->
+    <!-- ── Collection ── -->
+    <section class="page" id="page-collection" aria-label="Collection" hidden>
+      <div class="collection-head">
+        <div>
+          <h1>Collection</h1>
+          <p class="meta" id="collection-count"></p>
+        </div>
+        <div id="rediscover-slot"></div>
+      </div>
+      <div class="toolbar">
+        <input class="input" type="search" id="collection-search" placeholder="Search names, tags, notes, sources" aria-label="Search the collection">
+        <select class="input" id="collection-sort" aria-label="Sort">
+          <option value="new">Newest</option>
+          <option value="old">Oldest</option>
+          <option value="az">Name A–Z</option>
+          <option value="used">Recently used</option>
+          <option value="viewed">Recently viewed</option>
+        </select>
+        <div class="seg" id="collection-views" role="tablist" aria-label="Layout">
+          <button type="button" data-view="gallery" role="tab">Gallery</button>
+          <button type="button" data-view="float" role="tab">Float</button>
+          <button type="button" data-view="ring" role="tab">Ring</button>
+          <button type="button" data-view="scatter" role="tab">Scatter</button>
+        </div>
+        <span class="spacer"></span>
+        <button class="button quiet" type="button" id="surprise">Surprise me</button>
+        <button class="button" type="button" id="collection-select" aria-pressed="false">Select</button>
+      </div>
+      <div class="filters">
+        <div class="row"><span class="label">Type</span><div class="chips" id="filter-categories"></div></div>
+        <div class="row"><span class="label">Show</span><div class="chips" id="filter-quick"></div></div>
+        <div class="row"><span class="label">Groups</span><div class="chips" id="filter-groups"></div></div>
+        <div class="row" id="tags-row"><span class="label">Tags</span><div class="chips" id="filter-tags"></div></div>
+      </div>
+      <div class="stage" id="stage" aria-live="polite"></div>
+      <div class="empty" id="collection-empty" hidden></div>
+      <!-- appears in select mode: act on every ticked resource at once -->
+      <div class="select-bar" id="select-bar" hidden>
+        <span class="count" id="select-count">0 selected</span>
+        <button class="button small" type="button" data-bulk="all">Select all</button>
+        <button class="button small" type="button" data-bulk="fav">Favourite</button>
+        <button class="button small" type="button" data-bulk="group">Add to group</button>
+        <button class="button small" type="button" data-bulk="board">Add to board</button>
+        <button class="button small" type="button" data-bulk="category">Category</button>
+        <button class="button small" type="button" data-bulk="tags">Add tags</button>
+        <button class="button small" type="button" data-bulk="tank">Aquarium in/out</button>
+        <button class="button small danger" type="button" data-bulk="delete">Delete</button>
+        <button class="button small" type="button" data-bulk="done">Done</button>
+      </div>
+    </section>
+
+    <!-- ── Boards: moodboards made from your collection ── -->
+    <section class="page" id="page-boards" aria-label="Boards" hidden>
+      <div id="boards-index">
+        <div class="page-head">
+          <div><h1>Boards</h1><p class="meta">Arrange resources from your collection into moodboards.</p></div>
+          <div class="actions"><button class="button primary" type="button" id="board-new">New board</button></div>
+        </div>
+        <div class="board-list" id="board-list"></div>
+      </div>
+      <div id="board-view" hidden>
+        <div class="page-head">
+          <button class="button quiet" type="button" id="board-back">← Boards</button>
+          <input class="name-input" id="board-name" aria-label="Board name" style="max-width:420px">
+          <div class="actions">
+            <button class="button" type="button" id="board-add">Add resources</button>
+            <button class="button quiet" type="button" id="board-arrange">Tidy up</button>
+            <button class="button danger" type="button" id="board-delete">Delete board</button>
+          </div>
+        </div>
+        <div class="board-canvas" id="board-canvas"></div>
+      </div>
+    </section>
+
+    <!-- ── Fetch: bring something in ── -->
     <section class="page" id="page-fetch" aria-label="Fetch" hidden>
       <div class="page-head">
-        <div>
-          <h1>Fetch</h1>
-          <p class="sub">Add something you love. Upload or paste an image, or discover free resources from real libraries.</p>
+        <div><h1>Fetch</h1><p class="meta">Upload an image, save a link, or discover free resources.</p></div>
+        <div class="actions">
+          <div class="seg" id="fetch-tabs" role="tablist" aria-label="How to add">
+            <button type="button" data-tab="upload" role="tab">Upload</button>
+            <button type="button" data-tab="link" role="tab">Save a link</button>
+            <button type="button" data-tab="discover" role="tab">Discover</button>
+          </div>
         </div>
       </div>
-      <div class="fetch-layout">
-        <form class="card fetch-form" id="fetch-form" autocomplete="off">
+
+      <div class="fetch-layout" data-panel="upload">
+        <form class="panel fetch-form" id="fetch-form" autocomplete="off">
           <h2>Add a resource</h2>
-          <!-- the short upload guide for visitors -->
-          <ol class="upload-guide compact">
-            <li>Tap the box → <strong>Choose Files</strong> → Downloads › <strong>sample collection</strong> (or pick from Photos)</li>
-            <li>Name it and pick a category: <strong>Patterns, Colours, Textures</strong> hatch a creature</li>
-            <li>Tap <strong>Save to collection</strong></li>
-          </ol>
           <label class="drop" id="drop" tabindex="0">
             <input type="file" id="file-input" accept="image/*" class="visually-hidden">
             <img id="drop-preview" alt="" hidden>
-            <span class="drop-text" id="drop-text"><strong>Tap to choose an image</strong><br><span class="muted">from Files or Photos</span></span>
+            <span class="drop-text" id="drop-text"><strong>Choose, drop or paste an image</strong>from Files, Photos or your desktop</span>
           </label>
           <div class="field"><label for="res-title">Name</label><input id="res-title" required placeholder="Sakura sticker"></div>
           <div class="field-row">
             <div class="field"><label for="res-category">Category <span class="muted" id="category-guess"></span></label><select id="res-category"></select></div>
-            <div class="field"><label for="res-font">Font family <span class="muted">(typography)</span></label><input id="res-font" placeholder="e.g. Fraunces"></div>
+            <div class="field"><label for="res-font">Font family</label><input id="res-font" placeholder="e.g. Fraunces"></div>
           </div>
-          <!-- everything else is optional, so it's tucked away -->
           <details class="more-details" id="more-details">
-            <summary>More details <span class="muted">(link, colours, tags, source, notes)</span></summary>
+            <summary>More details: link, colours, tags, source, notes</summary>
             <div class="field"><label for="image-url">Image URL <span class="muted">(instead of uploading)</span></label><input id="image-url" type="url" placeholder="https://…/image.png"></div>
             <div class="field"><label for="res-colors">Colours <span class="muted">(read from the image, or type hex codes)</span></label><input id="res-colors" placeholder="#ffb3c7 #9fdcff"></div>
             <div class="field"><label for="res-tags">Tags <span class="muted">(comma separated)</span></label><input id="res-tags" placeholder="floral, pastel, spring"></div>
@@ -169,91 +248,71 @@
             <button class="button primary" type="submit" id="form-submit">Save to collection</button>
           </div>
         </form>
+        <aside class="panel">
+          <h2>How it works</h2>
+          <ol class="upload-guide">
+            <li>Tap the box → <strong>Choose Files</strong> → Downloads › <strong>sample collection</strong>, or pick from Photos</li>
+            <li>Name it and pick a category. <strong>Patterns, Colours and Textures</strong> hatch a sea creature in their colours; anything else floats in as itself</li>
+            <li>Tap <strong>Save to collection</strong></li>
+          </ol>
+          <p class="meta">Tip: drop an image anywhere on totte, or press <kbd>+ Add</kbd> from any page. With the totte browser extension you can save straight from any website.</p>
+        </aside>
+      </div>
 
-        <div class="card discover">
-          <h2>Discover free resources</h2>
-          <p class="sub small">Searches real libraries live — rawpixel, Iconify, Google Fonts, Poly Haven and more — with each original link and licence.</p>
-          <form class="discover-search" id="discover-form">
-            <input id="discover-input" placeholder="nostalgic japanese summer festival" aria-label="Describe a mood">
-            <button class="button primary" type="submit">Search</button>
-          </form>
-          <div class="chips" id="discover-chips"></div>
-          <p class="discover-status muted" id="discover-status"></p>
-          <div class="discover-grid" id="discover-grid"></div>
-        </div>
+      <div class="fetch-layout" data-panel="link" hidden>
+        <form class="panel" id="link-form" autocomplete="off">
+          <h2>Save a link</h2>
+          <div class="field"><label for="link-url">Web address</label><input id="link-url" type="url" required placeholder="https://…"></div>
+          <div class="field"><label for="link-title">Name</label><input id="link-title" placeholder="Taken from the address if you leave it empty"></div>
+          <div class="field-row">
+            <div class="field"><label for="link-category">Category</label><select id="link-category"></select></div>
+            <div class="field"><label for="link-tags">Tags</label><input id="link-tags" placeholder="layout, editorial"></div>
+          </div>
+          <div class="field"><label for="link-notes">Notes</label><textarea id="link-notes" rows="2"></textarea></div>
+          <p class="form-error" id="link-error" role="alert"></p>
+          <div class="form-actions"><button class="button primary" type="submit">Save link</button></div>
+        </form>
+        <aside class="panel">
+          <h2>What gets saved</h2>
+          <p class="meta" style="margin-bottom:12px">A link to a picture (ending in .jpg, .png, .webp…) is saved as that image, with its colours.</p>
+          <p class="meta" style="margin-bottom:12px">Any other web page is saved as a <strong>reference</strong>: its address, the name you give it, tags and notes. A website can't hand its content to another site, so totte doesn't pretend to copy the page.</p>
+          <p class="meta">To keep a screenshot or an image from a page, use the totte browser extension (the floating bubble): it captures what you see and keeps the original link.</p>
+        </aside>
+      </div>
+
+      <div class="panel" data-panel="discover" hidden>
+        <h2>Discover free resources</h2>
+        <p class="meta">Searches real libraries live (rawpixel, Iconify, Google Fonts, Poly Haven and more), with each original link and licence.</p>
+        <form class="discover-search" id="discover-form">
+          <input class="input" id="discover-input" placeholder="nostalgic japanese summer festival" aria-label="Describe a mood">
+          <button class="button primary" type="submit">Search</button>
+        </form>
+        <div class="chips" id="discover-chips"></div>
+        <p class="discover-status" id="discover-status"></p>
+        <div class="discover-grid" id="discover-grid"></div>
       </div>
     </section>
 
-    <!-- ── 3. Collection ── -->
-    <section class="page" id="page-collection" aria-label="Collection" hidden>
-      <div class="page-head">
-        <div>
-          <h1>Collection</h1>
-          <p class="sub" id="collection-count"></p>
-        </div>
-        <!-- how the collection is laid out -->
-        <div class="view-switch" id="collection-views" role="tablist" aria-label="View">
-          <button type="button" data-view="float" role="tab">Float</button>
-          <button type="button" data-view="ring" role="tab">Ring</button>
-          <button type="button" data-view="tilt" role="tab">Tilt</button>
-          <button type="button" data-view="gallery" role="tab">Gallery</button>
-        </div>
-      </div>
-      <div class="collection-tools">
-        <input type="search" id="collection-search" placeholder="Search names, tags and notes" aria-label="Search the collection">
-        <select id="collection-sort" aria-label="Sort">
-          <option value="new">Recently added</option>
-          <option value="old">Oldest first</option>
-          <option value="az">Name A–Z</option>
-        </select>
-        <button class="button" type="button" id="collection-select" aria-pressed="false">Select</button>
-        <button class="button" type="button" id="collection-clear">Clear all</button>
-      </div>
-      <div class="chips" id="collection-categories"></div>
-      <div class="chips tags" id="collection-tags"></div>
-      <!-- Float / Ring / Tilt: the floating archive. Drag to explore, scroll or pinch to zoom. -->
-      <div class="archive" id="archive" data-mode="float">
-        <div class="archive-world" id="archive-world"></div>
-        <div class="archive-empty" id="archive-empty"></div>
-        <div class="archive-zoom">
-          <button type="button" id="archive-zoom-out" aria-label="Zoom out">−</button>
-          <button type="button" id="archive-reset" aria-label="Back to the default view">Reset</button>
-          <button type="button" id="archive-zoom-in" aria-label="Zoom in">+</button>
-        </div>
-        <p class="archive-hint">drag to explore · scroll to zoom · click to open</p>
-      </div>
-      <div class="collection-grid" id="collection-grid"></div>
-      <!-- appears in select mode: what to do with the ticked resources -->
-      <div class="select-bar glass" id="select-bar" hidden>
-        <span id="select-count">0 selected</span>
-        <button class="button small" type="button" id="select-all">Select all</button>
-        <button class="button small" type="button" id="select-tank-in">Put in aquarium</button>
-        <button class="button small" type="button" id="select-tank-out">Take out of aquarium</button>
-        <button class="button small danger" type="button" id="select-delete">Delete</button>
-        <button class="button small" type="button" id="select-done">Done</button>
-      </div>
-    </section>
-
-    <!-- ── 4. Species ── -->
+    <!-- ── Species: the archive of creatures ── -->
     <section class="page" id="page-species" aria-label="Species" hidden>
       <div class="page-head">
-        <div>
-          <h1>Species</h1>
-          <p class="sub">Every creature is shaped by the resources you feed it. Collect more to hatch and evolve new species.</p>
-        </div>
+        <div><h1>Species</h1><p class="meta" id="species-count">Every creature is shaped by the resources you feed it.</p></div>
       </div>
       <div class="species-grid" id="species-grid"></div>
     </section>
   </main>
 
-  <!-- ── Pop-up windows ── -->
+  <!-- ── Pop-up windows (filled in by the scripts) ── -->
   <dialog class="sheet" id="resource-dialog" aria-label="Resource details"></dialog>
-  <dialog class="sheet wide" id="creature-dialog" aria-label="Creature profile"></dialog>
-  <dialog class="sheet wide" id="picker-dialog" aria-label="Choose a resource"></dialog>
+  <dialog class="sheet" id="creature-dialog" aria-label="Creature profile"></dialog>
+  <dialog class="sheet narrow" id="picker-dialog" aria-label="Choose resources"></dialog>
+  <dialog class="sheet narrow" id="capture-dialog" aria-label="Add a resource"></dialog>
+  <dialog class="sheet narrow" id="ask-dialog" aria-label="Question"></dialog>
+  <dialog class="palette-dialog" id="search-dialog" aria-label="Search everything"></dialog>
 
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div class="toast" id="toast" role="status" aria-live="polite" popover="manual"></div>
 
-  <script type="importmap">{"imports": {"./src/app.js": "./src/app.js?v=20261207233558", "./src/colors.js": "./src/colors.js?v=20261207233558", "./src/creature-masks.js": "./src/creature-masks.js?v=20261207233558", "./src/creatures.js": "./src/creatures.js?v=20261207233558", "./src/cutout.js": "./src/cutout.js?v=20261207233558", "./src/exhibition.js": "./src/exhibition.js?v=20261207233558", "./src/landing.js": "./src/landing.js?v=20261207233558", "./src/main.js": "./src/main.js?v=20261207233558", "./src/resources/adapters/cleveland.js": "./src/resources/adapters/cleveland.js?v=20261207233558", "./src/resources/adapters/curated.js": "./src/resources/adapters/curated.js?v=20261207233558", "./src/resources/adapters/fontsource.js": "./src/resources/adapters/fontsource.js?v=20261207233558", "./src/resources/adapters/iconify.js": "./src/resources/adapters/iconify.js?v=20261207233558", "./src/resources/adapters/openverse.js": "./src/resources/adapters/openverse.js?v=20261207233558", "./src/resources/adapters/polyhaven.js": "./src/resources/adapters/polyhaven.js?v=20261207233558", "./src/resources/adapters/shapes.js": "./src/resources/adapters/shapes.js?v=20261207233558", "./src/resources/model.js": "./src/resources/model.js?v=20261207233558", "./src/resources/mood.js": "./src/resources/mood.js?v=20261207233558", "./src/resources/net.js": "./src/resources/net.js?v=20261207233558", "./src/resources/search.js": "./src/resources/search.js?v=20261207233558", "./src/store.js": "./src/store.js?v=20261207233558", "./src/ui/creature-dialog.js": "./src/ui/creature-dialog.js?v=20261207233558", "./src/ui/fly.js": "./src/ui/fly.js?v=20261207233558", "./src/ui/preview.js": "./src/ui/preview.js?v=20261207233558", "./src/ui/resource-dialog.js": "./src/ui/resource-dialog.js?v=20261207233558", "./src/views/aquarium.js": "./src/views/aquarium.js?v=20261207233558", "./src/views/archive.js": "./src/views/archive.js?v=20261207233558", "./src/views/collection.js": "./src/views/collection.js?v=20261207233558", "./src/views/fetch.js": "./src/views/fetch.js?v=20261207233558", "./src/views/species.js": "./src/views/species.js?v=20261207233558"}}</script>
-  <script type="module" src="src/main.js?v=20261207233558"></script>
+  <script type="importmap">{"imports": {"./src/app.js": "./src/app.js?v=20261207235842", "./src/bridge.js": "./src/bridge.js?v=20261207235842", "./src/colors.js": "./src/colors.js?v=20261207235842", "./src/creature-masks.js": "./src/creature-masks.js?v=20261207235842", "./src/creatures.js": "./src/creatures.js?v=20261207235842", "./src/cutout.js": "./src/cutout.js?v=20261207235842", "./src/exhibition.js": "./src/exhibition.js?v=20261207235842", "./src/landing.js": "./src/landing.js?v=20261207235842", "./src/main.js": "./src/main.js?v=20261207235842", "./src/resources/adapters/cleveland.js": "./src/resources/adapters/cleveland.js?v=20261207235842", "./src/resources/adapters/curated.js": "./src/resources/adapters/curated.js?v=20261207235842", "./src/resources/adapters/fontsource.js": "./src/resources/adapters/fontsource.js?v=20261207235842", "./src/resources/adapters/iconify.js": "./src/resources/adapters/iconify.js?v=20261207235842", "./src/resources/adapters/openverse.js": "./src/resources/adapters/openverse.js?v=20261207235842", "./src/resources/adapters/polyhaven.js": "./src/resources/adapters/polyhaven.js?v=20261207235842", "./src/resources/adapters/shapes.js": "./src/resources/adapters/shapes.js?v=20261207235842", "./src/resources/model.js": "./src/resources/model.js?v=20261207235842", "./src/resources/mood.js": "./src/resources/mood.js?v=20261207235842", "./src/resources/net.js": "./src/resources/net.js?v=20261207235842", "./src/resources/search.js": "./src/resources/search.js?v=20261207235842", "./src/store.js": "./src/store.js?v=20261207235842", "./src/ui/ask.js": "./src/ui/ask.js?v=20261207235842", "./src/ui/capture.js": "./src/ui/capture.js?v=20261207235842", "./src/ui/creature-dialog.js": "./src/ui/creature-dialog.js?v=20261207235842", "./src/ui/fly.js": "./src/ui/fly.js?v=20261207235842", "./src/ui/preview.js": "./src/ui/preview.js?v=20261207235842", "./src/ui/resource-dialog.js": "./src/ui/resource-dialog.js?v=20261207235842", "./src/ui/search.js": "./src/ui/search.js?v=20261207235842", "./src/views/aquarium.js": "./src/views/aquarium.js?v=20261207235842", "./src/views/boards.js": "./src/views/boards.js?v=20261207235842", "./src/views/collection.js": "./src/views/collection.js?v=20261207235842", "./src/views/fetch.js": "./src/views/fetch.js?v=20261207235842", "./src/views/species.js": "./src/views/species.js?v=20261207235842"}}</script>
+  <script type="module" src="src/main.js?v=20261207235842"></script>
 </body>
 </html>

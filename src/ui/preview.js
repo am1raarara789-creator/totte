@@ -37,6 +37,13 @@ export function preview(item, { sample = "Aa Bb Cc" } = {}) {
     else img.src = picture;
     img.addEventListener("error", () => box.classList.add("is-broken"));
     box.append(img);
+  } else if (item.category === "references" || item.source_url || item.page_url) {
+    // a saved web page: its site and name, like a bookmark card
+    const card = el("div", "ref-card");
+    let site = "";
+    try { site = new URL(item.page_url || item.source_url).hostname.replace(/^www\./, ""); } catch { /* no address */ }
+    card.append(el("span", "site", site || "Web page"), el("span", "ttl", item.title));
+    box.append(card);
   } else {
     box.append(el("span", "font-sample", item.title.slice(0, 2)));
   }

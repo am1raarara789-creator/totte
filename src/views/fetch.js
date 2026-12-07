@@ -36,7 +36,7 @@ const CATEGORY_WORDS = [
   ["graphics", /sticker|clip ?art|graphic|element|ornament/],
 ];
 
-function pictureKind(url) {
+export function pictureKind(url) {
   return new Promise((resolve) => {
     const img = new Image();
     img.crossOrigin = "anonymous";
@@ -56,6 +56,12 @@ function pictureKind(url) {
   });
 }
 
+// The category a file most likely belongs to (used by quick capture too)
+export async function likelyCategory(name, url) {
+  const byName = CATEGORY_WORDS.find(([, re]) => re.test(name.toLowerCase()));
+  return byName ? byName[0] : (await pictureKind(url)) || "graphics";
+}
+
 async function guessCategory(name, url) {
   if (categoryTouched || editing) return;
   const words = name.toLowerCase();
@@ -68,14 +74,14 @@ async function guessCategory(name, url) {
 }
 
 // A friendlier name from a file name: "sakura_sticker-2.png" → "Sakura sticker 2", "IMG_2041.jpg" → "Photo 2041"
-function nameFromFile(fileName) {
+export function nameFromFile(fileName) {
   let name = fileName.replace(/\.[^.]+$/, "").replace(/[-_]+/g, " ").replace(/\s*\(\d+\)$/, "").replace(/\s+/g, " ").trim();
   name = name.replace(/^(img|dsc|pxl|dscn|image)\s*/i, "Photo ");
   return name ? name[0].toUpperCase() + name.slice(1) : "Untitled";
 }
 
 // ── The image: upload, drop, paste or URL ──
-async function useFile(f) {
+export async function useFile(f) {
   // Some iPad files arrive without a type, so also trust a picture-like file name ("i" = ignore upper/lower case)
   const looksLikeImage = f && (f.type.startsWith("image/") || /\.(jpe?g|png|gif|webp|heic|heif|avif|bmp)$/i.test(f.name || ""));
   if (!looksLikeImage) { $("form-error").textContent = "That isn't an image file."; return; }
@@ -116,7 +122,7 @@ function setupImageInput() {
   drop.addEventListener("drop", (e) => { e.preventDefault(); drop.classList.remove("is-over"); useFile(e.dataTransfer.files[0]); });
   // Paste an image anywhere on the Fetch page
   document.addEventListener("paste", (e) => {
-    if (document.getElementById("page-fetch").hidden) return;
+    if (document.getElementById("page-fetch").hidden || document.querySelector("dialog[open]")) return;
     const item = [...(e.clipboardData?.items || [])].find((i) => i.type.startsWith("image/"));
     if (item) { e.preventDefault(); useFile(item.getAsFile()); }
   });
@@ -272,18 +278,64 @@ function toggleFontField() {
   $("res-font").closest(".field").hidden = $("res-category").value !== "typography";
 }
 
+// ── Tabs: Upload / Save a link / Discover (the address says which: #fetch, #fetch/link, #fetch/discover) ──
 let discoveredOnce = false;
-// The first time you open Fetch, show some free resources straight away
-export function onFetchShown() {
-  if (discoveredOnce) return;
-  discoveredOnce = true;
-  $("discover-input").value = QUICK_MOODS[0];
-  discover(QUICK_MOODS[0]);
+export function onFetchShown(tab = "upload") {
+  if (!["upload", "link", "discover"].includes(tab)) tab = "upload";
+  document.querySelectorAll("#page-fetch [data-panel]").forEach((p) => { p.hidden = p.dataset.panel !== tab; });
+  $("fetch-tabs").querySelectorAll("button").forEach((b) => {
+    b.classList.toggle("is-active", b.dataset.tab === tab);
+    b.setAttribute("aria-selected", b.dataset.tab === tab);
+  });
+  // the first time Discover opens, show some free resources straight away
+  if (tab === "discover" && !discoveredOnce) {
+    discoveredOnce = true;
+    $("discover-input").value = QUICK_MOODS[0];
+    discover(QUICK_MOODS[0]);
+  }
+}
+
+// ── Save a link ──
+// A link to a picture becomes that picture. Any other page is kept as a "reference": its address, your name, tags
+// and notes. (A website can't read another website's content from the browser, so we don't pretend to.)
+const IMAGE_LINK = /\.(jpe?g|png|gif|webp|avif|svg)(\?|#|$)/i;
+function nameFromUrl(url) {
+  try {
+    const u = new URL(url);
+    const last = decodeURIComponent(u.pathname.split("/").filter(Boolean).pop() || "").replace(/\.[a-z0-9]+$/i, "").replace(/[-_+]+/g, " ").trim();
+    const site = u.hostname.replace(/^www\./, "");
+    return last && last.length < 60 && !/^\d+$/.test(last) ? `${last[0].toUpperCase()}${last.slice(1)}` : site;
+  } catch { return "Saved link"; }
+}
+async function saveLink(event) {
+  event.preventDefault();
+  const url = $("link-url").value.trim();
+  const error = $("link-error");
+  if (!/^https?:\/\//.test(url)) return void (error.textContent = "Paste a full web address, starting with https://");
+  error.textContent = "";
+  const isImage = IMAGE_LINK.test(url);
+  let category = $("link-category").value;
+  if (isImage && category === "references") category = (await pictureKind(url)) || "graphics";
+  const item = {
+    title: $("link-title").value.trim() || nameFromUrl(url),
+    category,
+    tags: $("link-tags").value.split(",").map((t) => t.trim().toLowerCase()).filter(Boolean),
+    notes: $("link-notes").value.trim(),
+    origin: "link",
+    in_aquarium: isImage,
+    image_url: isImage ? url : null,
+    source_url: url,
+    colors: isImage ? await extractColors(url) : [],
+  };
+  const saved = await saveResource(item);
+  $("link-form").reset();
+  $("link-category").value = "references";
+  toast(isImage ? `Saved the image “${saved.title}”` : `Saved “${saved.title}” as a reference`, 4000, { label: "Open", run: () => app.openResource(saved.id) });
 }
 
 export function setupFetch() {
   const select = $("res-category");
-  CATEGORIES.forEach((c) => select.append(new Option(CATEGORY_LABELS[c], c)));
+  CATEGORIES.filter((c) => c !== "references").forEach((c) => select.append(new Option(CATEGORY_LABELS[c], c)));
   select.value = "graphics";
   select.addEventListener("change", () => {
     categoryTouched = true;
@@ -294,6 +346,14 @@ export function setupFetch() {
   toggleFontField();
   setupImageInput();
   form.addEventListener("submit", submit);
+  const linkCategory = $("link-category");
+  CATEGORIES.forEach((c) => linkCategory.append(new Option(CATEGORY_LABELS[c], c)));
+  linkCategory.value = "references";
+  $("link-form").addEventListener("submit", saveLink);
+  $("fetch-tabs").addEventListener("click", (e) => {
+    const b = e.target.closest("button");
+    if (b) location.hash = b.dataset.tab === "upload" ? "fetch" : `fetch/${b.dataset.tab}`;
+  });
   $("form-cancel").addEventListener("click", () => { resetForm(); location.hash = "collection"; });
 
   const chips = $("discover-chips");

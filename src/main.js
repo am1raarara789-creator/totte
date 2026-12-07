@@ -1,39 +1,51 @@
 // totte. — a personal visual resource library, presented as a living aquarium.
-// This file starts everything and switches between the four sections (Aquarium, Fetch, Collection, Species).
-// The section is chosen by the address: #aquarium, #fetch, #collection, #species (so Back/Forward work).
-import "./exhibition.js";   // must stay first: wipes saved data on refresh during the exhibition
+// This file starts everything and switches between the sections. The address picks the section,
+// so Back/Forward work:  #aquarium · #collection · #boards (#boards/<id>) · #species · #fetch (#fetch/link, #fetch/discover)
+import "./exhibition.js";   // must stay first: wipes saved data on refresh when exhibition mode is on
 import { app, startApp, el, toast } from "./app.js";
 import { saveResource } from "./store.js";
 import { setupAquarium } from "./views/aquarium.js";
 import { setupFetch, startEdit, onFetchShown } from "./views/fetch.js";
 import { setupCollection } from "./views/collection.js";
+import { setupBoards, showBoards } from "./views/boards.js";
 import { setupSpecies } from "./views/species.js";
 import { setupResourceDialog, openResource } from "./ui/resource-dialog.js";
 import { setupCreatureDialog, openCreature } from "./ui/creature-dialog.js";
+import { setupCapture } from "./ui/capture.js";
+import { setupSearch } from "./ui/search.js";
+import { setupBridge } from "./bridge.js";
 import { preview } from "./ui/preview.js";
 import { setupLanding } from "./landing.js";
 import { loadMasks } from "./creature-masks.js";
 
-const PAGES = ["aquarium", "fetch", "collection", "species"];
+const PAGES = ["aquarium", "collection", "boards", "species", "fetch"];
+
+// "#boards/abc" → { page: "boards", sub: "abc" }
+function route() {
+  const [page, sub = null] = location.hash.slice(1).split("/");
+  return PAGES.includes(page) ? { page, sub } : { page: "aquarium", sub: null };
+}
 
 let currentPage = null;
 function showPage() {
-  const page = PAGES.includes(location.hash.slice(1)) ? location.hash.slice(1) : "aquarium";
-  // a sweep of light when you move to another page (see body.is-switching in styles.css)
-  if (currentPage && page !== currentPage) {
-    document.body.classList.remove("is-switching"); void document.body.offsetWidth; document.body.classList.add("is-switching");
-    setTimeout(() => document.body.classList.remove("is-switching"), 850);
-  }
+  const { page, sub } = route();
+  const changedPage = page !== currentPage;
   currentPage = page;
   PAGES.forEach((p) => { document.getElementById(`page-${p}`).hidden = p !== page; });
-  document.querySelectorAll(".nav a").forEach((a) => {
+  document.body.classList.toggle("on-aquarium", page === "aquarium");   // the top bar turns dark over the water
+  document.querySelectorAll(".topbar [data-page]").forEach((a) => {
     const on = a.dataset.page === page;
     a.classList.toggle("is-active", on);
     if (on) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
   });
-  document.querySelector(".topbar .cta").hidden = page === "fetch";   // no "Fetch something" button while on Fetch
-  if (page === "fetch" && setupDone) onFetchShown();
-  window.scrollTo({ top: 0 });
+  if (setupDone) {
+    if (page === "fetch") onFetchShown(sub || "upload");
+    if (page === "boards") showBoards(sub);
+  }
+  if (changedPage) {
+    window.scrollTo({ top: 0 });
+    document.querySelectorAll("dialog[open]").forEach((d) => d.close());   // moving to another page closes pop-ups
+  }
 }
 let setupDone = false;
 
@@ -43,27 +55,28 @@ function setupPicker() {
   dialog.addEventListener("click", (e) => { if (e.target === dialog) dialog.close(); });
   document.getElementById("add-to-tank").addEventListener("click", () => {
     dialog.innerHTML = "";
-    const close = el("button", "sheet-close", "×");
+    const close = el("button", "icon-button sheet-close", "×");
+    close.type = "button";
     close.setAttribute("aria-label", "Close");
     close.addEventListener("click", () => dialog.close());
     const body = el("div", "sheet-body");
     body.append(el("h2", "", "Add to your aquarium"));
     const outside = app.items.filter((i) => !i.in_aquarium);
     if (!outside.length) {
-      const p = el("p", "sub", "Everything in your collection is already in the tank. ");
+      const p = el("p", "meta", "Everything in your collection is already in the tank. ");
       const a = el("a", "", "Fetch something new");
       a.href = "#fetch";
       a.addEventListener("click", () => dialog.close());
       p.append(a);
       body.append(p);
     } else {
-      body.append(el("p", "sub small", "Click a resource to let it float in the tank."));
+      body.append(el("p", "meta", "Click a resource to let it float in the tank."));
       const grid = el("div", "picker-grid");
       outside.forEach((item) => {
         const b = el("button");
         b.type = "button";
         b.append(preview(item, { sample: "Aa" }), el("span", "", item.title));
-        b.addEventListener("click", async () => { await saveResource({ ...item, in_aquarium: true }); b.remove(); toast(`“${item.title}” is floating in your aquarium 🫧`); });
+        b.addEventListener("click", async () => { await saveResource({ ...item, in_aquarium: true }); b.remove(); toast(`“${item.title}” is floating in your aquarium`); });
         grid.append(b);
       });
       body.append(grid);
@@ -86,9 +99,13 @@ async function start() {
   setupAquarium();
   setupFetch();
   setupCollection();
+  setupBoards();
   setupSpecies();
+  setupCapture();
+  setupSearch();
+  setupBridge();     // receives what you save with the totte browser extension
   setupDone = true;
-  if (location.hash === "#fetch") onFetchShown();
+  showPage();
 }
 
 start();

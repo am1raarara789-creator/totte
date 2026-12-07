@@ -1,6 +1,6 @@
 // A creature's profile: its look, species, rarity, stage, personality and the resources that shaped it.
 // "Feed a resource": pick something from your collection to PREVIEW the change, then Apply it.
-import { app, el, toast, updateCreatures } from "../app.js";
+import { app, el, toast, updateCreatures, markUsed } from "../app.js";
 import { saveResource, imageOf, CATEGORY_LABELS } from "../store.js";
 import { extractColors } from "../colors.js";
 import { SPECIES, lookOf, drawCreature, describe, stageIndex, STAGES, nextStep } from "../creatures.js";
@@ -22,16 +22,15 @@ export function openCreature(id, previewId = null) {
   let picked = previewId ? app.byId.get(previewId) : null;
 
   dialog.innerHTML = "";
-  const close = el("button", "sheet-close", "×");
+  const close = el("button", "icon-button sheet-close", "×");
+  close.type = "button";
   close.setAttribute("aria-label", "Close");
   close.addEventListener("click", () => dialog.close());
-  const body = el("div", "sheet-body");
   const layout = el("div", "profile");
   const art = el("div", "profile-art");
-  const info = el("div");
+  const info = el("div", "profile-info");
   layout.append(art, info);
-  body.append(layout);
-  dialog.append(close, body);
+  dialog.append(close, layout);
 
   async function draw() {
     if (picked) picked = await withColors(picked);
@@ -45,13 +44,14 @@ export function openCreature(id, previewId = null) {
     name.value = creature.name;
     name.setAttribute("aria-label", "Creature name");
     name.addEventListener("change", () => updateCreatures(() => { creature.name = name.value.trim() || sp.name; }));
-    info.append(name, el("p", "sub small", `${look.stage === "Rare" ? sp.rareName : sp.name} · species ${sp.name}`));
+    const born = app.byId.get(creature.born)?.created;
+    info.append(name, el("p", "meta", `${look.stage === "Rare" ? sp.rareName : sp.name} · species ${sp.name}${born ? ` · hatched ${new Date(born).toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" })}` : ""}`));
 
     const badges = el("div", "badges");
     badges.append(el("span", `badge${sp.rarity === "Rare" || look.stage === "Rare" ? " rare" : ""}`, look.stage === "Rare" ? "Rare evolution" : sp.rarity),
       el("span", "badge stage", `Stage ${stageIndex(look.stage) + 1}/4 · ${look.stage}`));
     if (picked && look.stage !== now.stage) badges.append(el("span", "badge rare", `${now.stage} → ${look.stage}!`));
-    info.append(badges, el("p", "sub small", sp.personality));
+    info.append(badges, el("p", "meta", sp.personality));
 
     info.append(el("p", "section-label", "Looks"));
     const traits = el("ul", "traits");
@@ -70,11 +70,11 @@ export function openCreature(id, previewId = null) {
       path.append(step);
       if (i < STAGES.length - 1) path.append(el("span", "evo-arrow", "›"));
     });
-    info.append(path, el("p", "sub small evo-next", nextStep(creature, now)));
+    info.append(path, el("p", "meta evo-next", nextStep(creature, now)));
 
-    info.append(el("p", "section-label", `Inspired by (${now.applied.length})`));
+    info.append(el("p", "section-label", `Influenced by (${now.applied.length})`));
     const used = el("div", "used");
-    if (!now.applied.length) used.append(el("span", "sub small", "Nothing yet — feed it something from your collection."));
+    if (!now.applied.length) used.append(el("span", "meta", "Nothing yet. Feed it something from your collection."));
     now.applied.forEach((item) => {
       const b = el("button");
       b.type = "button";
@@ -89,7 +89,7 @@ export function openCreature(id, previewId = null) {
     // ── Feed a resource: preview, then apply ──
     const candidates = app.items.filter((i) => !creature.applied.includes(i.id));
     info.append(el("p", "section-label", "Feed a resource"));
-    if (!candidates.length) { info.append(el("p", "sub small", "Fetch more resources to feed it.")); return; }
+    if (!candidates.length) { info.append(el("p", "meta", "Fetch more resources to feed it.")); return; }
     const strip = el("div", "apply-strip");
     candidates.slice(0, 40).forEach((item) => {
       const b = el("button", picked?.id === item.id ? "is-picked" : "");
@@ -100,15 +100,16 @@ export function openCreature(id, previewId = null) {
       strip.append(b);
     });
     info.append(strip);
-    const actions = el("div", "sheet-actions");
+    const actions = el("div", "feed-row");
     const apply = el("button", "button primary", picked ? `Apply “${picked.title}”` : "Pick a resource to preview");
     apply.type = "button";
     apply.disabled = !picked;
     apply.addEventListener("click", async () => {
       const before = now.stage;
+      markUsed(picked);
       updateCreatures(() => creature.applied.push(picked.id));
       const after = lookOf(creature, app.byId).stage;
-      toast(after !== before ? `${creature.name} evolved: ${before} → ${after}! ✨` : `${creature.name} absorbed “${picked.title}”`);
+      toast(after !== before ? `${creature.name} evolved: ${before} → ${after}` : `${creature.name} absorbed “${picked.title}”`);
       picked = null;
       await draw();
       if (after !== before) evolveAnimation(art, after === "Rare" ? sp.rareName : after);

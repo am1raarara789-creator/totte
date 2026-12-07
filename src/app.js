@@ -1,12 +1,14 @@
 // Shared state for every page: your collection, your creatures, and small helpers (toast messages,
 // opening pop-ups). Pages call onChange() to redraw whenever something changes.
-import { allResources, seedIfFirstVisit, onCollectionChange, saveResource, deleteResource } from "./store.js";
+import { allResources, allOf, seedIfFirstVisit, onCollectionChange, saveResource, deleteResource } from "./store.js";
 import { loadCreatures, saveCreatures, SPECIES, lookOf, stageIndex, hatches, creatureFor } from "./creatures.js";
 
 export const app = {
   items: [],              // your collection (newest first)
   byId: new Map(),        // the same items, looked up by id
   creatures: [],          // your creatures (saved in localStorage)
+  groups: [],             // folders you sort resources into: { id, name }
+  boards: [],             // moodboards: { id, name, items: [{ id, x, y, w }] }
   openResource: () => {}, // set by main.js: open a resource's detail pop-up
   openCreature: () => {}, // set by main.js: open a creature's profile pop-up
 };
@@ -17,7 +19,7 @@ const emit = () => listeners.forEach((fn) => fn());
 
 // Reload the collection from storage, hatch any species it has unlocked, and redraw every page
 export async function reload() {
-  app.items = await allResources();
+  [app.items, app.groups, app.boards] = await Promise.all([allResources(), allOf("groups"), allOf("boards")]);
   app.byId = new Map(app.items.map((i) => [i.id, i]));
   hatch();
   emit();
@@ -64,6 +66,34 @@ export async function startApp() {
   await reload();
 }
 
+// Remember when a resource was last opened or used, without redrawing every page
+// (sorting by "Recently viewed" / "Recently used" reads these)
+export function markViewed(item) { item.viewed_at = Date.now(); saveResource(item, { quiet: true }); }
+export function markUsed(item) { item.used_at = Date.now(); saveResource(item, { quiet: true }); }
+
+// How many creatures a resource has been fed to (or hatched)
+export const creaturesUsing = (id) => app.creatures.filter((c) => c.applied?.includes(id) || c.born === id);
+
+// Resources that belong with this one: same group, shared tags, same category, similar colours.
+// A simple score, highest first. No AI needed: these are things you decided yourself.
+export function relatedTo(item, limit = 8) {
+  const tags = new Set(item.tags || []);
+  const groups = new Set(item.groups || []);
+  const near = (a, b) => {
+    const n = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
+    const [x, y] = [n(a), n(b)];
+    return Math.hypot(x[0] - y[0], x[1] - y[1], x[2] - y[2]) < 60;
+  };
+  return app.items.filter((o) => o.id !== item.id).map((o) => {
+    let score = 0;
+    (o.tags || []).forEach((t) => { if (tags.has(t)) score += 3; });
+    (o.groups || []).forEach((g) => { if (groups.has(g)) score += 4; });
+    if (o.category === item.category) score += 1;
+    if ((item.colors || []).some((a) => (o.colors || []).some((b) => near(a, b)))) score += 2;
+    return [score, o];
+  }).filter(([score]) => score >= 2).sort((a, b) => b[0] - a[0]).slice(0, limit).map(([, o]) => o);
+}
+
 // A short message at the bottom of the screen, optionally with one button (e.g. "Undo")
 let toastTimer;
 export function toast(text, ms = 2600, action = null) {
@@ -78,6 +108,8 @@ export function toast(text, ms = 2600, action = null) {
     box.append(b);
   }
   box.classList.toggle("has-action", !!action);
+  // a "popover" sits above open pop-up windows, so the message is never hidden behind one
+  if (box.showPopover) { try { box.hidePopover(); } catch { /* wasn't showing */ } box.showPopover(); }
   box.classList.add("is-on");
   clearTimeout(toastTimer);
   toastTimer = setTimeout(() => box.classList.remove("is-on"), ms);

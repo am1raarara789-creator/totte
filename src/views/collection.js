@@ -1,193 +1,416 @@
-// Collection: every resource you've saved, as a searchable, filterable grid.
-import { app, onChange, el, toast, updateCreatures, removeResources } from "../app.js";
-import { CATEGORIES, CATEGORY_LABELS, clearResources, saveResource } from "../store.js";
-import { drawCreature, lookOf, whiteLook } from "../creatures.js";
-import { setupArchive, showArchive, setArchiveMode, resumeArchive } from "./archive.js";
-
-// ── Values to tweak ──
-const DEFAULT_VIEW = "float";            // Float, Ring, Tilt or Gallery
-const VIEW_KEY = "fetch-collection-view";  // remembers the view you picked
-let view = DEFAULT_VIEW;
-try { view = localStorage.getItem(VIEW_KEY) || DEFAULT_VIEW; } catch { /* fine */ }
+// Collection: every resource you've saved.
+//   · four layouts: Gallery (a tidy masonry grid with names), Float, Ring and Scatter (freer, picture-only)
+//   · search, filters (type, favourites/aquarium/…, groups, tags: pick several), five sorts
+//   · Select mode: tick resources, then favourite / group / board / category / tags / aquarium / delete them all at once
+//   · "Rediscover": something you saved a while ago and haven't opened since; "Surprise me": open a random one
+// Every resource is one "tile" element that stays on the page; a layout only MOVES the tiles,
+// so switching layouts (or filtering) animates smoothly.
+import { app, onChange, el, toast, removeResources, reload } from "../app.js";
+import { CATEGORIES, CATEGORY_LABELS, saveResource, saveRecord } from "../store.js";
 import { preview } from "../ui/preview.js";
+import { ask } from "../ui/ask.js";
 
 // ── Values to tweak ──
-const TOP_TAGS = 14;          // how many tags are offered as filters
+const DEFAULT_VIEW = "gallery";
+const VIEW_KEY = "fetch-collection-view";   // remembers the layout you picked
+const GALLERY_COL = 220;     // ideal gallery column width (px); the number of columns follows the screen
+const GAP = 16;              // space between tiles (px)
+const FREE_SIZE = [110, 190];      // smallest and largest tile in Float / Ring (px)
+const SCATTER_SIZE = [150, 260];   // smallest and largest tile in Scatter (px)
+const RING_GAP = 1.15;       // space between tiles on a ring (1 = touching)
+const TOP_TAGS = 16;         // how many tags are offered as filters
+const REDISCOVER_DAYS = 3;   // a resource has to be at least this old (and not opened since) to be rediscovered
+const QUICK = [              // the "Show" filters: [id, label, test]
+  ["fav", "Favourites", (i) => i.favorite],
+  ["tank", "In aquarium", (i) => i.in_aquarium],
+  ["viewed", "Viewed this week", (i) => Date.now() - (i.viewed_at || 0) < 7 * 864e5],
+  ["upload", "My uploads", (i) => i.origin === "upload" || i.origin === "capture"],
+  ["web", "From the web", (i) => i.origin === "web" || i.origin === "extension" || i.origin === "link"],
+];
 
-const grid = document.getElementById("collection-grid");
-const search = document.getElementById("collection-search");
-const sort = document.getElementById("collection-sort");
-const categoryChips = document.getElementById("collection-categories");
-const tagChips = document.getElementById("collection-tags");
-const count = document.getElementById("collection-count");
-
-const filters = { category: "all", tag: null };
-// Select mode: tick several resources, then act on them all at once
+const $ = (id) => document.getElementById(id);
+const stage = $("stage"), search = $("collection-search"), sort = $("collection-sort");
+const filters = { categories: new Set(), quick: new Set(), groups: new Set(), tags: new Set() };
+let view = DEFAULT_VIEW;
+try { view = localStorage.getItem(VIEW_KEY) || DEFAULT_VIEW; } catch { /* storage blocked: fine */ }
+if (!["gallery", "float", "ring", "scatter"].includes(view)) view = DEFAULT_VIEW;   // e.g. the old "Tilt" layout
 let selecting = false;
 const selected = new Set();
-const $ = (id) => document.getElementById(id);
+const tiles = new Map();      // resource id → { el, item, ratio }
+const ratios = new Map();     // resource id → picture width / height, learned when it loads
+const hash = (text) => [...String(text)].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7);
+const rand = (id, salt) => (hash(id + salt) % 1000) / 1000;   // a "random" number that is always the same for this resource
 
+// ── Which resources are shown, in which order ──
 function matches(item) {
   const q = search.value.trim().toLowerCase();
-  if (filters.category !== "all" && item.category !== filters.category) return false;
-  if (filters.tag && !(item.tags || []).includes(filters.tag)) return false;
-  if (q && ![item.title, item.notes, item.source_name, ...(item.tags || [])].join(" ").toLowerCase().includes(q)) return false;
+  if (filters.categories.size && !filters.categories.has(item.category)) return false;
+  for (const id of filters.quick) if (!QUICK.find((x) => x[0] === id)[2](item)) return false;
+  if (filters.groups.size && !(item.groups || []).some((g) => filters.groups.has(g))) return false;
+  for (const t of filters.tags) if (!(item.tags || []).includes(t)) return false;
+  if (q && ![item.title, item.notes, item.source_name, item.source_url, item.creator, item.font_family, CATEGORY_LABELS[item.category], ...(item.tags || [])]
+    .join(" ").toLowerCase().includes(q)) return false;
   return true;
 }
-
 function sorted(list) {
-  if (sort.value === "old") return [...list].sort((a, b) => a.created - b.created);
-  if (sort.value === "az") return [...list].sort((a, b) => a.title.localeCompare(b.title));
-  return list; // already newest first
+  const by = { old: (a, b) => a.created - b.created, az: (a, b) => a.title.localeCompare(b.title),
+    used: (a, b) => (b.used_at || 0) - (a.used_at || 0) || b.created - a.created,
+    viewed: (a, b) => (b.viewed_at || 0) - (a.viewed_at || 0) || b.created - a.created }[sort.value];
+  return by ? [...list].sort(by) : list;   // "new": already newest first
 }
+const visible = () => sorted(app.items.filter(matches));
+const anyFilter = () => search.value.trim() || Object.values(filters).some((s) => s.size);
 
-function chip(label, active, onClick) {
-  const b = el("button", `chip${active ? " is-active" : ""}`, label);
+// ── Filter chips ──
+function chip(label, active, onClick, extraClass = "", count = null) {
+  const b = el("button", `chip ${extraClass}${active ? " is-active" : ""}`, label);
   b.type = "button";
+  b.setAttribute("aria-pressed", active);
+  if (count != null) b.append(el("span", "count", count));
   b.addEventListener("click", onClick);
   return b;
 }
+const toggle = (set, value) => () => { set.has(value) ? set.delete(value) : set.add(value); render(); };
 
 function drawFilters() {
-  categoryChips.innerHTML = "";
-  const counts = Object.fromEntries(CATEGORIES.map((c) => [c, app.items.filter((i) => i.category === c).length]));
-  categoryChips.append(chip(`All ${app.items.length}`, filters.category === "all", () => { filters.category = "all"; render(); }));
-  CATEGORIES.forEach((c) => categoryChips.append(chip(`${CATEGORY_LABELS[c]} ${counts[c] || ""}`.trim(), filters.category === c, () => { filters.category = c; render(); })));
+  const cats = $("filter-categories");
+  cats.innerHTML = "";
+  cats.append(chip("All", !filters.categories.size, () => { filters.categories.clear(); render(); }, "", app.items.length));
+  CATEGORIES.forEach((c) => {
+    const n = app.items.filter((i) => i.category === c).length;
+    if (n || filters.categories.has(c)) cats.append(chip(CATEGORY_LABELS[c], filters.categories.has(c), toggle(filters.categories, c), "", n));
+  });
 
-  tagChips.innerHTML = "";
+  const quick = $("filter-quick");
+  quick.innerHTML = "";
+  QUICK.forEach(([id, label, test]) => quick.append(chip(label, filters.quick.has(id), toggle(filters.quick, id), "", app.items.filter(test).length)));
+
+  const groups = $("filter-groups");
+  groups.innerHTML = "";
+  app.groups.forEach((g) => groups.append(chip(g.name, filters.groups.has(g.id), toggle(filters.groups, g.id), "", app.items.filter((i) => (i.groups || []).includes(g.id)).length)));
+  const add = chip("+ New group", false, async () => {
+    const name = await ask({ title: "New group", label: "Name", placeholder: "e.g. Poster references" });
+    if (name) { await saveRecord("groups", { name }); toast(`Made the group “${name}”`); }
+  }, "tag");
+  groups.append(add);
+
+  const tags = $("filter-tags");
+  tags.innerHTML = "";
   const tally = new Map();
   app.items.forEach((i) => (i.tags || []).forEach((t) => tally.set(t, (tally.get(t) || 0) + 1)));
   [...tally.entries()].sort((a, b) => b[1] - a[1]).slice(0, TOP_TAGS)
-    .forEach(([t]) => tagChips.append(chip(`#${t}`, filters.tag === t, () => { filters.tag = filters.tag === t ? null : t; render(); })));
+    .forEach(([t]) => tags.append(chip(`#${t}`, filters.tags.has(t), toggle(filters.tags, t), "tag")));
+  $("tags-row").hidden = !tally.size;
 }
 
-function card(item) {
-  const b = el("button", "res-card");
-  b.type = "button";
-  b.setAttribute("aria-label", `${item.title}, ${CATEGORY_LABELS[item.category]}. Open details`);
-  const info = el("div", "res-info");
-  info.append(el("span", "res-title", item.title));
-  const meta = el("span", "res-meta", CATEGORY_LABELS[item.category]);
-  if (item.in_aquarium) meta.append(el("span", "in-tank", "· in aquarium"));
-  info.append(meta);
-  if (item.colors?.length && item.category !== "colors") {
-    const dots = el("span", "res-dots");
-    item.colors.slice(0, 5).forEach((hex) => { const d = el("span"); d.style.background = hex; dots.append(d); });
-    info.append(dots);
-  }
-  b.append(preview(item), info);
-  if (selecting) {
-    b.classList.add("is-selectable");
-    b.classList.toggle("is-selected", selected.has(item.id));
-    b.setAttribute("aria-pressed", String(selected.has(item.id)));
-    b.setAttribute("aria-label", `${item.title} — ${selected.has(item.id) ? "selected" : "not selected"}`);
-  }
-  b.addEventListener("click", () => {
-    if (!selecting) return app.openResource(item.id);
-    if (selected.has(item.id)) selected.delete(item.id); else selected.add(item.id);
-    render();
+// ── Tiles ──
+function makeTile(item) {
+  const tile = el("button", "tile");
+  tile.type = "button";
+  const frame = el("div", "frame");
+  const pic = preview(item, { sample: item.title.length < 10 ? item.title : "Aa" });
+  const img = pic.querySelector("img");
+  if (img) img.addEventListener("load", () => {
+    const r = img.naturalWidth / img.naturalHeight;
+    if (r && Math.abs((ratios.get(item.id) || 1) - r) > 0.05) { ratios.set(item.id, r); scheduleLayout(); }
   });
-  return b;
+  frame.append(pic, el("span", "tick", "✓"));
+  if (item.favorite) frame.append(el("span", "fav", "★"));
+  const cap = el("div", "cap");
+  cap.append(el("span", "name", item.title), el("span", "kind", CATEGORY_LABELS[item.category] || ""));
+  tile.append(frame, cap);
+  tile.setAttribute("aria-label", `${item.title}, ${CATEGORY_LABELS[item.category] || ""}`);
+  tile.addEventListener("click", () => {
+    if (!selecting) return app.openResource(item.id);
+    selected.has(item.id) ? selected.delete(item.id) : selected.add(item.id);
+    tile.classList.toggle("is-selected", selected.has(item.id));
+    drawSelectBar();
+  });
+  tile.style.setProperty("--delay", `${-rand(item.id, "d") * 9}s`);
+  tile.style.setProperty("--tilt", `${(rand(item.id, "t") - 0.5) * 7}deg`);
+  return tile;
 }
 
-function drawSelectBar() {
-  // forget ticks on resources that no longer exist
-  [...selected].forEach((id) => { if (!app.byId.has(id)) selected.delete(id); });
-  $("select-bar").hidden = !selecting;
-  $("collection-select").textContent = selecting ? "Cancel" : "Select";
-  $("collection-select").setAttribute("aria-pressed", String(selecting));
-  $("select-count").textContent = `${selected.size} selected`;
-  ["select-tank-in", "select-tank-out", "select-delete"].forEach((id) => { $(id).disabled = !selected.size; });
+// Make sure there's one tile per resource, rebuilt when the resource changed
+function syncTiles() {
+  const alive = new Set(app.items.map((i) => i.id));
+  for (const [id, t] of tiles) if (!alive.has(id)) { t.el.remove(); tiles.delete(id); }
+  for (const item of app.items) {
+    const t = tiles.get(item.id);
+    if (t && t.item.updated === item.updated && t.item.favorite === item.favorite) { t.item = item; continue; }
+    const fresh = makeTile(item);
+    if (t) { fresh.style.transform = t.el.style.transform; fresh.style.width = t.el.style.width; t.el.replaceWith(fresh); }
+    else { fresh.classList.add("is-hidden"); stage.append(fresh); }
+    tiles.set(item.id, { el: fresh, item });
+  }
 }
 
+// ── Layouts: each returns positions { id: [x, y, width] } and the stage height ──
+function layoutGallery(list, W) {
+  const cols = Math.max(2, Math.round((W + GAP) / (GALLERY_COL + GAP)));
+  const w = (W - GAP * (cols - 1)) / cols;
+  const heights = Array(cols).fill(0);
+  const pos = {};
+  for (const item of list) {
+    const c = heights.indexOf(Math.min(...heights));         // shortest column first (masonry)
+    const ratio = Math.min(2, Math.max(0.6, ratios.get(item.id) || 1));
+    pos[item.id] = [c * (w + GAP), heights[c], w];
+    heights[c] += w / ratio + 30 + GAP;                       // picture + caption
+  }
+  return { pos, height: Math.max(...heights, 0) };
+}
+function layoutFloat(list, W) {
+  // spread across a field that grows with the number of resources; each has its own spot
+  const per = Math.max(3, Math.floor(W / 200));
+  const rows = Math.ceil(list.length / per);
+  const H = Math.max(520, rows * 210);
+  const pos = {};
+  list.forEach((item, i) => {
+    const size = FREE_SIZE[0] + rand(item.id, "s") * (FREE_SIZE[1] - FREE_SIZE[0]);
+    const cellW = W / per, cellH = H / Math.max(rows, 1);
+    const col = i % per, row = Math.floor(i / per);
+    pos[item.id] = [col * cellW + rand(item.id, "x") * Math.max(0, cellW - size), row * cellH + rand(item.id, "y") * Math.max(0, cellH - size), size];
+  });
+  return { pos, height: H };
+}
+function layoutRing(list, W) {
+  // concentric rings around the centre; the newest (or first in your sort) sits in the middle
+  const size = Math.min(140, Math.max(90, W / 10));
+  const pos = {};
+  let ring = 0, placed = 0;
+  const rings = [];
+  while (placed < list.length) {
+    const r = ring * size * RING_GAP;
+    const fits = ring === 0 ? 1 : Math.floor((2 * Math.PI * r) / (size * RING_GAP));
+    rings.push({ r, items: list.slice(placed, placed + fits) });
+    placed += fits; ring++;
+  }
+  const R = rings.at(-1)?.r || 0;
+  const H = Math.max(520, 2 * R + size + 80);
+  const cx = W / 2, cy = H / 2;
+  rings.forEach(({ r, items }, k) => items.forEach((item, j) => {
+    const a = (j / items.length) * Math.PI * 2 + k * 0.4;
+    pos[item.id] = [cx + Math.cos(a) * r - size / 2, cy + Math.sin(a) * r - size / 2, size];
+  }));
+  return { pos, height: H };
+}
+function layoutScatter(list, W) {
+  // an editorial spread: a loose grid, every piece a different size, slightly turned
+  const per = Math.max(2, Math.floor(W / 300));
+  const cellW = W / per;
+  const heights = Array(per).fill(40);
+  const pos = {};
+  list.forEach((item, i) => {
+    const size = Math.min(cellW - 24, SCATTER_SIZE[0] + rand(item.id, "s") * (SCATTER_SIZE[1] - SCATTER_SIZE[0]));
+    const c = i % per;
+    const ratio = Math.min(1.6, Math.max(0.7, ratios.get(item.id) || 1));
+    const x = c * cellW + rand(item.id, "x") * (cellW - size);
+    pos[item.id] = [x, heights[c] + rand(item.id, "y") * 40, size];
+    heights[c] += size / ratio + 40 + rand(item.id, "g") * 40;
+  });
+  return { pos, height: Math.max(...heights) + 40 };
+}
+const LAYOUTS = { gallery: layoutGallery, float: layoutFloat, ring: layoutRing, scatter: layoutScatter };
+
+function layout() {
+  const list = visible();
+  const W = stage.clientWidth;
+  if (!W) return;   // the page is hidden: lay out when it's shown
+  const free = view !== "gallery";
+  const { pos, height } = LAYOUTS[view](list, free ? W - 32 : W);
+  const pad = free ? 16 : 0;
+  stage.style.height = `${list.length ? height + pad * 2 : 0}px`;
+  const shown = new Set(list.map((i) => i.id));
+  for (const [id, t] of tiles) {
+    const on = shown.has(id);
+    t.el.classList.toggle("is-hidden", !on);
+    t.el.tabIndex = on ? 0 : -1;
+    if (!on) continue;
+    const [x, y, w] = pos[id];
+    t.el.style.width = `${w}px`;
+    t.el.style.transform = `translate(${x + pad}px, ${y + pad}px)`;
+    t.el.querySelector(".preview").style.setProperty("--ratio", view === "gallery" || view === "scatter" ? Math.min(2, Math.max(view === "scatter" ? 0.7 : 0.6, ratios.get(id) || 1)) : 1);
+  }
+  // keep keyboard order the same as the visual order
+  list.forEach((item) => stage.append(tiles.get(item.id).el));
+}
+let layoutQueued = false;
+function scheduleLayout() {
+  if (layoutQueued) return;
+  layoutQueued = true;
+  requestAnimationFrame(() => { layoutQueued = false; layout(); });
+}
+
+// ── Empty states, count, rediscover ──
+function drawEmpty(count) {
+  const box = $("collection-empty");
+  box.innerHTML = "";
+  box.hidden = count > 0;
+  if (count) return;
+  if (!app.items.length) {
+    box.append(el("h3", "", "Your collection is empty"),
+      el("p", "", "Upload an image, save a link, or discover free resources. Everything you add lives here, and patterns, colours and textures hatch creatures in your aquarium."));
+    const row = el("div", "form-actions");
+    const add = el("a", "button primary", "Add a resource"); add.href = "#fetch";
+    const disc = el("a", "button", "Discover free resources"); disc.href = "#fetch/discover";
+    row.append(add, disc);
+    box.append(row);
+  } else {
+    box.append(el("h3", "", "Nothing matches"), el("p", "", "Try fewer filters or a different search."));
+    const clear = el("button", "button", "Clear filters");
+    clear.type = "button";
+    clear.addEventListener("click", clearFilters);
+    box.append(clear);
+  }
+}
+function clearFilters() {
+  search.value = "";
+  Object.values(filters).forEach((s) => s.clear());
+  render();
+}
+
+function drawRediscover() {
+  const slot = $("rediscover-slot");
+  slot.innerHTML = "";
+  const old = app.items.filter((i) => Date.now() - i.created > REDISCOVER_DAYS * 864e5 && (i.viewed_at || 0) < Date.now() - REDISCOVER_DAYS * 864e5);
+  if (!old.length) return;
+  // the same pick all day, so it doesn't jump around every time something changes
+  const pick = old[hash(new Date().toDateString()) % old.length];
+  const card = el("button", "rediscover");
+  card.type = "button";
+  const text = el("div");
+  const days = Math.round((Date.now() - pick.created) / 864e5);
+  text.append(el("span", "label", "Rediscover"), el("strong", "", pick.title), el("span", "meta", `Saved ${days} days ago, not opened since`));
+  card.append(preview(pick, { sample: "Aa" }), text);
+  card.addEventListener("click", () => app.openResource(pick.id));
+  slot.append(card);
+}
+
+// ── Select mode and bulk actions ──
 function setSelecting(on) {
   selecting = on;
-  selected.clear();
-  render();
-}
-
-const chosen = () => app.items.filter((i) => selected.has(i.id));
-
-async function setInTank(inTank) {
-  const items = chosen().filter((i) => !!i.in_aquarium !== inTank);
-  for (const item of items) await saveResource({ ...item, in_aquarium: inTank });
-  toast(inTank ? `${items.length} put in your aquarium 🫧` : `${items.length} taken out of your aquarium`);
-  setSelecting(false);
-}
-
-function render() {
+  if (!on) selected.clear();
+  stage.classList.toggle("is-selecting", on);
+  $("collection-select").setAttribute("aria-pressed", on);
+  $("collection-select").textContent = on ? "Cancel" : "Select";
+  tiles.forEach((t, id) => t.el.classList.toggle("is-selected", selected.has(id)));
   drawSelectBar();
+}
+function drawSelectBar() {
+  $("select-bar").hidden = !selecting;
+  $("select-count").textContent = `${selected.size} selected`;
+  $("select-bar").querySelectorAll("button:not([data-bulk=all]):not([data-bulk=done])").forEach((b) => { b.disabled = !selected.size; });
+}
+const picked = () => [...selected].map((id) => app.byId.get(id)).filter(Boolean);
+
+async function bulk(action) {
+  const items = picked();
+  const n = items.length;
+  const saveAll = async (change) => { for (const i of items) await saveResource(change({ ...i })); };
+  if (action === "all") { visible().forEach((i) => selected.add(i.id)); setSelecting(true); return; }
+  if (action === "done") return setSelecting(false);
+  if (!n) return;
+  if (action === "fav") {
+    const on = !items.every((i) => i.favorite);
+    await saveAll((i) => ({ ...i, favorite: on }));
+    toast(on ? `Favourited ${n}` : `Removed ${n} from favourites`);
+  } else if (action === "tank") {
+    const on = !items.every((i) => i.in_aquarium);
+    await saveAll((i) => ({ ...i, in_aquarium: on }));
+    toast(on ? `${n} now floating in your aquarium` : `Took ${n} out of the aquarium`);
+  } else if (action === "category") {
+    const c = await ask({ title: `Change category of ${n}`, choices: CATEGORIES.map((c) => [c, CATEGORY_LABELS[c]]), confirm: "Change" });
+    if (!c) return;
+    await saveAll((i) => ({ ...i, category: c }));
+    toast(`Moved ${n} to ${CATEGORY_LABELS[c]}`);
+  } else if (action === "tags") {
+    const text = await ask({ title: `Add tags to ${n}`, label: "Tags (comma separated)", placeholder: "poster, warm" });
+    if (!text) return;
+    const add = text.split(",").map((t) => t.trim().toLowerCase()).filter(Boolean);
+    await saveAll((i) => ({ ...i, tags: [...new Set([...(i.tags || []), ...add])] }));
+    toast(`Tagged ${n}`);
+  } else if (action === "group") {
+    const id = await chooseOrMake("groups", `Add ${n} to a group`);
+    if (!id) return;
+    await saveAll((i) => ({ ...i, groups: [...new Set([...(i.groups || []), id])] }));
+    toast(`Added ${n} to “${app.groups.find((g) => g.id === id)?.name}”`);
+  } else if (action === "board") {
+    const id = await chooseOrMake("boards", `Add ${n} to a board`);
+    if (!id) return;
+    const board = app.boards.find((b) => b.id === id);
+    const have = new Set(board.items.map((x) => x.id));
+    const extra = items.filter((i) => !have.has(i.id)).map((i, k) => ({ id: i.id, x: 0.05 + ((board.items.length + k) % 5) * 0.18, y: 0.06 + Math.floor((board.items.length + k) / 5) * 0.28, w: 0.16 }));
+    await saveRecord("boards", { ...board, items: [...board.items, ...extra] });
+    toast(`Added ${extra.length} to “${board.name}”`, 4000, { label: "Open board", run: () => { location.hash = `boards/${id}`; } });
+  } else if (action === "delete") {
+    const yes = await ask({ title: `Delete ${n} resource${n === 1 ? "" : "s"}?`, text: "You can undo this for a few seconds afterwards.", confirm: "Delete", danger: true });
+    if (!yes) return;
+    setSelecting(false);
+    await removeResources(items);
+  }
+}
+
+// Pick an existing group/board, or make a new one on the spot
+export async function chooseOrMake(table, title) {
+  const list = table === "groups" ? app.groups : app.boards;
+  const NEW = "__new";
+  const id = list.length ? await ask({ title, choices: [...list.map((x) => [x.id, x.name]), [NEW, "New…"]], confirm: "Add" }) : NEW;
+  if (id !== NEW) return id;
+  const name = await ask({ title: table === "groups" ? "New group" : "New board", label: "Name" });
+  if (!name) return null;
+  const made = await saveRecord(table, table === "groups" ? { name } : { name, items: [] });
+  await reload();   // so the new group/board is in app.groups / app.boards straight away
+  return made.id;
+}
+
+// ── Drawing everything ──
+function render() {
+  syncTiles();
   drawFilters();
-  const shown = sorted(app.items.filter(matches));
-  count.textContent = `${app.items.length} resource${app.items.length === 1 ? "" : "s"} collected${shown.length !== app.items.length ? ` · showing ${shown.length}` : ""}`;
-  grid.innerHTML = "";
-  // Float / Ring / Tilt show the floating archive; Gallery (and select mode) show the grid
-  const gallery = view === "gallery" || selecting;
-  grid.hidden = !gallery;
-  $("archive").hidden = gallery;
-  document.querySelectorAll("#collection-views button").forEach((b) => {
-    const on = b.dataset.view === (selecting ? "gallery" : view);
-    b.classList.toggle("is-active", on);
-    b.setAttribute("aria-selected", String(on));
+  const list = visible();
+  $("collection-count").textContent = anyFilter()
+    ? `${list.length} of ${app.items.length} resources`
+    : `${app.items.length} resource${app.items.length === 1 ? "" : "s"} · ${app.groups.length} group${app.groups.length === 1 ? "" : "s"}`;
+  stage.className = `stage is-${view}${view !== "gallery" ? " is-free" : ""}${selecting ? " is-selecting" : ""}`;
+  $("collection-views").querySelectorAll("button").forEach((b) => {
+    b.classList.toggle("is-active", b.dataset.view === view);
+    b.setAttribute("aria-selected", b.dataset.view === view);
   });
-  const archiveEmpty = $("archive-empty");
-  archiveEmpty.innerHTML = "";
-  if (!gallery) {
-    setArchiveMode(view);
-    showArchive(shown);
-    if (!shown.length) archiveEmpty.append(emptyState());
-    return;
-  }
-  if (!shown.length) { grid.append(emptyState()); return; }
-  shown.forEach((item) => grid.append(card(item)));
-}
-
-function emptyState() {
-  if (app.items.length) return el("p", "empty-state", "Nothing matches. Try another search or filter.");
-  {
-    // nothing collected yet: a plain white fish asks for its first resource
-    const empty = el("div", "empty-state empty-fish");
-    const fish = el("div");
-    fish.innerHTML = drawCreature("goldfish", whiteLook(lookOf({ species: "goldfish", applied: [] }, app.byId)), { title: "A plain white goldfish" });   // our own drawing
-    const go = el("a", "button primary", "Fetch your first resource →");
-    go.href = "#fetch";
-    empty.append(fish, el("p", "", "Add a pattern or a colour to bring me to life!"), el("p", "sub small", "Upload or drop an image anywhere, or discover free ones."), go);
-    return empty;
-  }
-}
-
-// "Clear collection": delete every resource and make the creatures unfed babies again, so you can start fresh
-async function clearAll() {
-  const n = app.items.length;
-  if (!n) return toast("Your collection is already empty.");
-  if (!confirm(`Delete all ${n} resources from your collection? Your creatures go back to being babies. This can't be undone.`)) return;
-  await clearResources();
-  updateCreatures((creatures) => creatures.forEach((c) => { c.applied = []; }));
-  toast("Collection cleared — fetch your own resources to fill it up.");
-}
-
-function setView(next) {
-  view = next;
-  try { localStorage.setItem(VIEW_KEY, view); } catch { /* fine */ }
-  if (selecting && view !== "gallery") selecting = false;
-  render();
+  drawEmpty(list.length);
+  stage.hidden = !list.length;
+  drawRediscover();
+  scheduleLayout();
+  drawSelectBar();
 }
 
 export function setupCollection() {
-  setupArchive();
-  document.querySelectorAll("#collection-views button").forEach((b) => b.addEventListener("click", () => setView(b.dataset.view)));
-  // start the floating animation again whenever you come back to the Collection
-  window.addEventListener("hashchange", () => { if (location.hash === "#collection") requestAnimationFrame(resumeArchive); });
-  document.getElementById("collection-clear").addEventListener("click", clearAll);
-  $("collection-select").addEventListener("click", () => setSelecting(!selecting));
-  $("select-done").addEventListener("click", () => setSelecting(false));
-  $("select-all").addEventListener("click", () => { app.items.filter(matches).forEach((i) => selected.add(i.id)); render(); });
-  $("select-tank-in").addEventListener("click", () => setInTank(true));
-  $("select-tank-out").addEventListener("click", () => setInTank(false));
-  $("select-delete").addEventListener("click", async () => { const items = chosen(); setSelecting(false); await removeResources(items); });
-  window.addEventListener("keydown", (e) => { if (e.key === "Escape" && selecting && !document.querySelector("dialog[open]")) setSelecting(false); });
   search.addEventListener("input", render);
   sort.addEventListener("change", render);
+  $("collection-views").addEventListener("click", (e) => {
+    const b = e.target.closest("button");
+    if (!b) return;
+    view = b.dataset.view;
+    try { localStorage.setItem(VIEW_KEY, view); } catch { /* fine */ }
+    render();
+  });
+  $("collection-select").addEventListener("click", () => setSelecting(!selecting));
+  $("select-bar").addEventListener("click", (e) => { const b = e.target.closest("[data-bulk]"); if (b) bulk(b.dataset.bulk); });
+  $("surprise").addEventListener("click", () => {
+    const list = visible().length ? visible() : app.items;
+    if (!list.length) return toast("Add something first, then I can surprise you.");
+    app.openResource(list[Math.floor(Math.random() * list.length)].id);
+  });
+  window.addEventListener("keydown", (e) => { if (e.key === "Escape" && selecting && !document.querySelector("dialog[open]")) setSelecting(false); });
+  new ResizeObserver(scheduleLayout).observe(stage);
   onChange(render);
+  render();
+}
+
+// Show the collection filtered to one tag / group (used by the detail view's chips)
+export function showCollectionFiltered({ tag, group } = {}) {
+  clearFilters();
+  if (tag) filters.tags.add(tag);
+  if (group) filters.groups.add(group);
+  location.hash = "collection";
   render();
 }

@@ -7,32 +7,39 @@ import { FRESH_START } from "./exhibition.js";   // exhibition mode: start with 
 
 // ── Values to tweak ──
 const DB_NAME = "fetch";
+const DB_VERSION = 2;                     // 1 = resources only; 2 adds groups and boards (existing resources are kept)
 const STORE = "resources";
 const OPEN_TIMEOUT_MS = 3000;             // if the database hasn't opened by then, work in memory for this visit (never load empty)
 const SEEDED_KEY = "fetch-seeded-v1";     // set once the starter resources have been added
 const OLD_SAVED_KEY = "fetch-saved";      // the "Saved" list from the earlier version of fetch
-export const CATEGORIES = ["typography", "graphics", "illustrations", "photography", "textures", "patterns", "shapes", "colors"];
+export const CATEGORIES = ["typography", "graphics", "illustrations", "photography", "textures", "patterns", "shapes", "colors", "references"];
 export const CATEGORY_LABELS = { typography: "Typography", graphics: "Graphics", illustrations: "Illustrations",
-  photography: "Photography", textures: "Textures", patterns: "Patterns", shapes: "Shapes", colors: "Colors" };
+  photography: "Photography", textures: "Textures", patterns: "Patterns", shapes: "Shapes", colors: "Colours", references: "References" };
 
 // ── The database ──
+// Three tables ("object stores"): resources, groups (folders you sort resources into) and boards (moodboards).
+const TABLES = [STORE, "groups", "boards"];
 let dbPromise = null;
-const memory = new Map();       // fallback when IndexedDB isn't available
+const memory = Object.fromEntries(TABLES.map((t) => [t, new Map()]));   // fallback when IndexedDB isn't available
 let useMemory = false;
 
 function openDb() {
   dbPromise ??= new Promise((resolve, reject) => {
     if (!("indexedDB" in window)) { reject(new Error("no IndexedDB")); return; }
     setTimeout(() => reject(new Error("database took too long to open")), OPEN_TIMEOUT_MS);   // ignored if it already opened
-    const request = indexedDB.open(DB_NAME, 1);
-    request.onupgradeneeded = () => request.result.createObjectStore(STORE, { keyPath: "id" }); // first visit: make the table
+    const request = indexedDB.open(DB_NAME, DB_VERSION);
+    // First visit, or an older version: add whichever tables are missing. Existing ones (and your resources) stay untouched.
+    request.onupgradeneeded = () => {
+      const db = request.result;
+      TABLES.forEach((t) => { if (!db.objectStoreNames.contains(t)) db.createObjectStore(t, { keyPath: "id" }); });
+    };
     request.onsuccess = () => {
       const db = request.result;
       db.onversionchange = () => db.close();   // let another tab upgrade or delete the database instead of getting stuck
       if (!FRESH_START) { resolve(db); return; }
-      // Exhibition mode: empty the collection before anything else can read it
-      const wipe = db.transaction(STORE, "readwrite");
-      wipe.objectStore(STORE).clear();
+      // Exhibition mode: empty everything before anything else can read it
+      const wipe = db.transaction(TABLES, "readwrite");
+      TABLES.forEach((t) => wipe.objectStore(t).clear());
       wipe.oncomplete = () => resolve(db);
       wipe.onerror = () => reject(wipe.error);
     };
@@ -41,49 +48,74 @@ function openDb() {
   return dbPromise;
 }
 
-// Run one database operation and wait for it to finish
-async function run(mode, action) {
+// Run one database operation on a table and wait for it to finish.
+// `action` gets the real table, or null in memory mode (then it uses `memory[table]` and hands back { result }).
+async function run(table, mode, action) {
   const db = await openDb();
-  if (useMemory || !db) return action(null)?.result;   // memory mode: the actions hand back { result } like a real request ("?." = skip if nothing came back)
+  if (useMemory || !db) return action(null)?.result;   // "?." = skip if nothing came back
   return new Promise((resolve, reject) => {
-    const transaction = db.transaction(STORE, mode);
-    const request = action(transaction.objectStore(STORE));
+    const transaction = db.transaction(table, mode);
+    const request = action(transaction.objectStore(table));
     transaction.oncomplete = () => resolve(request?.result);
     transaction.onerror = () => reject(transaction.error);
   });
 }
 
-// ── Change notifications (so every page redraws when the collection changes) ──
+// ── Change notifications (so every page redraws when something changes) ──
 const listeners = new Set();
 export const onCollectionChange = (fn) => listeners.add(fn);
 const changed = () => listeners.forEach((fn) => fn());
 
+const newId = (prefix) => `${prefix}-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
+
 // ── Reading and writing resources ──
 export async function allResources() {
-  const list = await run("readonly", (s) => (s ? s.getAll() : { result: [...memory.values()] }));
+  const list = await run(STORE, "readonly", (s) => (s ? s.getAll() : { result: [...memory[STORE].values()] }));
   return (list || []).sort((a, b) => b.created - a.created);   // newest first
 }
 
 export async function getResource(id) {
-  return run("readonly", (s) => (s ? s.get(id) : { result: memory.get(id) }));
+  return run(STORE, "readonly", (s) => (s ? s.get(id) : { result: memory[STORE].get(id) }));
 }
 
-export async function saveResource(item) {
+// Save a resource. Every resource has the same fields, so older saves get sensible defaults.
+// { quiet: true } saves without redrawing every page (used for small things like "last viewed").
+export async function saveResource(item, { quiet = false } = {}) {
   const now = Date.now();
-  const full = { tags: [], colors: [], in_aquarium: true, notes: "", ...item, id: item.id || `res-${now}-${Math.random().toString(36).slice(2, 7)}`, created: item.created || now, updated: now };
-  await run("readwrite", (s) => (s ? s.put(full) : memory.set(full.id, full)));
-  changed();
+  const full = { tags: [], colors: [], in_aquarium: true, notes: "", favorite: false, groups: [], viewed_at: 0, used_at: 0,
+    ...item, id: item.id || newId("res"), created: item.created || now, updated: quiet ? item.updated || now : now };
+  await run(STORE, "readwrite", (s) => (s ? s.put(full) : memory[STORE].set(full.id, full)));
+  if (!quiet) changed();
   return full;
 }
 
 export async function deleteResource(id) {
-  await run("readwrite", (s) => (s ? s.delete(id) : memory.delete(id)));
+  await run(STORE, "readwrite", (s) => (s ? s.delete(id) : memory[STORE].delete(id)));
   changed();
 }
 
 // Remove every resource at once (the starters are not added back: the "seeded" flag stays set)
 export async function clearResources() {
-  await run("readwrite", (s) => (s ? s.clear() : memory.clear()));
+  await run(STORE, "readwrite", (s) => (s ? s.clear() : memory[STORE].clear()));
+  changed();
+}
+
+// ── Groups and boards (same pattern, their own tables) ──
+// group: { id, name, created }
+// board: { id, name, created, updated, items: [{ id (resource id), x, y, w }] }  (x, y, w are shares of the canvas, 0–1)
+export async function allOf(table) {
+  const list = await run(table, "readonly", (s) => (s ? s.getAll() : { result: [...memory[table].values()] }));
+  return (list || []).sort((a, b) => a.created - b.created);
+}
+export async function saveRecord(table, record) {
+  const now = Date.now();
+  const full = { ...record, id: record.id || newId(table.slice(0, 3)), created: record.created || now, updated: now };
+  await run(table, "readwrite", (s) => (s ? s.put(full) : memory[table].set(full.id, full)));
+  changed();
+  return full;
+}
+export async function deleteRecord(table, id) {
+  await run(table, "readwrite", (s) => (s ? s.delete(id) : memory[table].delete(id)));
   changed();
 }
 
