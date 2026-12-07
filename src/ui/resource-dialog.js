@@ -6,7 +6,7 @@
 import { app, el, toast, safeUrl, removeResources, markViewed, markUsed, creaturesUsing, relatedTo, reload } from "../app.js";
 import { CATEGORY_LABELS, saveResource, saveRecord, imageOf, mediaOf } from "../store.js";
 import { preview } from "./preview.js";
-import { lookOf, drawCreature } from "../creatures.js";
+import { lookOf, drawCreature, hatches } from "../creatures.js";
 import { chooseOrMake, showCollectionFiltered } from "../views/collection.js";
 
 const dialog = document.getElementById("resource-dialog");
@@ -195,6 +195,15 @@ export function openResource(id) {
     const a = link(item.image instanceof Blob ? "Download" : "Open file", file, "button");
     if (item.image instanceof Blob) { a.download = `${item.title}.${(item.image.type.split("/")[1] || "png").replace("jpeg", "jpg")}`; a.removeAttribute("target"); }
     actions.append(a);
+  }
+  // a picture whose creature was removed: let it hatch again
+  if (item.no_creature && hatches(item) && item.origin !== "starter") {
+    actions.append(button("Hatch creature again", "button", async () => {
+      await saveResource({ ...item, no_creature: false, in_aquarium: true });
+      toast("Its creature is hatching in the aquarium");
+      await reload();
+      openResource(item.id);
+    }));
   }
   actions.append(button(item.in_aquarium ? "Take out of aquarium" : "Put in aquarium", "button", async () => {
     await saveResource({ ...item, in_aquarium: !item.in_aquarium });

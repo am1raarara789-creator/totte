@@ -470,6 +470,7 @@ dialog.palette-dialog::backdrop { background: rgba(255, 255, 255, 0.55); }
 
 /* Creature profile */
 .profile { display: grid; grid-template-columns: minmax(0, 1fr) minmax(300px, 1fr); }
+.profile-footer { display: flex; justify-content: flex-end; padding: var(--s3) var(--s5) var(--s5); border-top: 1px solid var(--line, rgba(0,0,0,.08)); }   /* Remove creature */
 .profile-art { position: relative; display: grid; place-items: center; min-height: 420px; background: var(--ocean); }
 .profile-art .creature-img { width: 78%; }
 .profile-art .preview-tag { position: absolute; left: var(--s4); bottom: var(--s4); font-size: var(--t-xs); color: var(--ink); background: var(--chartreuse); padding: 6px 10px; transform: rotate(-3deg); }

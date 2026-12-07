@@ -29,7 +29,8 @@ export async function reload() {
 // (the tank plays their unlock animation) and remove creatures whose resource is gone or taken out
 function hatch() {
   // Starter resources never hatch a creature: every coloured creature should show something the visitor added
-  const wanted = app.items.filter((i) => hatches(i) && i.in_aquarium && i.origin !== "starter");
+  // (a picture whose creature you removed is marked no_creature, so it doesn't hatch again)
+  const wanted = app.items.filter((i) => hatches(i) && i.in_aquarium && i.origin !== "starter" && !i.no_creature);
   const wantedIds = new Set(wanted.map((i) => i.id));
   const before = app.creatures.length;
   app.creatures = app.creatures.filter((c) => wantedIds.has(c.born));

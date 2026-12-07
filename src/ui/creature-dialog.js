@@ -1,6 +1,7 @@
 // A creature's profile: its look, species, rarity, stage, personality and the resources that shaped it.
 // "Feed a resource": pick something from your collection to PREVIEW the change, then Apply it.
-import { app, el, toast, updateCreatures, markUsed } from "../app.js";
+import { app, el, toast, updateCreatures, markUsed, reload } from "../app.js";
+import { ask } from "./ask.js";
 import { saveResource, imageOf, CATEGORY_LABELS } from "../store.js";
 import { extractColors } from "../colors.js";
 import { SPECIES, lookOf, drawCreature, describe, stageIndex, STAGES, nextStep } from "../creatures.js";
@@ -30,7 +31,23 @@ export function openCreature(id, previewId = null) {
   const art = el("div", "profile-art");
   const info = el("div", "profile-info");
   layout.append(art, info);
-  dialog.append(close, layout);
+  // ── Remove the creature (its picture stays in your collection and tank) ──
+  const footer = el("div", "profile-footer");
+  const remove = el("button", "button danger", "Remove creature");
+  remove.type = "button";
+  remove.addEventListener("click", async () => {
+    const yes = await ask({ title: `Remove ${creature.name}?`, danger: true, confirm: "Remove creature",
+      text: "It leaves the tank and the Species page. The picture it hatched from stays in your collection and tank, and won't hatch it again unless you choose “Hatch creature again” on that picture." });
+    if (!yes) return;
+    const born = app.byId.get(creature.born);
+    if (born) await saveResource({ ...born, no_creature: true });   // the next refresh lets the creature go
+    else updateCreatures((all) => all.splice(all.indexOf(creature), 1));
+    await reload();
+    dialog.close();
+    toast(`${creature.name} was removed`);
+  });
+  footer.append(remove);
+  dialog.append(close, layout, footer);
 
   async function draw() {
     if (picked) picked = await withColors(picked);
