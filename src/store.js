@@ -12,6 +12,7 @@ const STORE = "resources";
 const OPEN_TIMEOUT_MS = 3000;             // if the database hasn't opened by then, work in memory for this visit (never load empty)
 const SEEDED_KEY = "fetch-seeded-v1";     // set once the starter resources have been added
 const OLD_SAVED_KEY = "fetch-saved";      // the "Saved" list from the earlier version of fetch
+export const GRAPHIC_HATCH_EVERY = 3;     // every 3rd graphic you add hatches a creature (the others float in as objects)
 export const CATEGORIES = ["typography", "graphics", "illustrations", "photography", "textures", "patterns", "shapes", "colors", "references"];
 export const CATEGORY_LABELS = { typography: "Typography", graphics: "Graphics", illustrations: "Illustrations",
   photography: "Photography", textures: "Textures", patterns: "Patterns", shapes: "Shapes", colors: "Colours", references: "References" };
@@ -82,6 +83,12 @@ export async function getResource(id) {
 // { quiet: true } saves without redrawing every page (used for small things like "last viewed").
 export async function saveResource(item, { quiet = false } = {}) {
   const now = Date.now();
+  // A graphic decides once, when it's first saved as a graphic, whether it's one of the few that hatch a creature
+  if (item.category === "graphics" && item.hatch === undefined && item.origin !== "starter") {
+    const all = await run(STORE, "readonly", (s) => (s ? s.getAll() : { result: [...memory[STORE].values()] }));
+    const mine = (all || []).filter((r) => r.category === "graphics" && r.origin !== "starter" && r.id !== item.id).length;
+    item = { ...item, hatch: (mine + 1) % GRAPHIC_HATCH_EVERY === 0 };
+  }
   const full = { tags: [], colors: [], in_aquarium: true, notes: "", favorite: false, groups: [], viewed_at: 0, used_at: 0,
     ...item, id: item.id || newId("res"), created: item.created || now, updated: quiet ? item.updated || now : now };
   await run(STORE, "readwrite", (s) => (s ? s.put(full) : memory[STORE].set(full.id, full)));

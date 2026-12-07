@@ -57,8 +57,8 @@ const MASK_SPECIES = {
   goldfish: { name: "Goldfish", rarity: "Common", unlockHint: "Add a colour palette (or a texture)", personality: "Bright and bubbly. Shows off every colour it's given." },
   jellyfish: { name: "Jellyfish", rarity: "Uncommon", unlockHint: "Add a colour palette or a texture", personality: "Soft and drifting. Glows in the colours of the moment." },
   shark: { name: "Shark", rarity: "Uncommon", unlockHint: "Add a pattern", personality: "Fast and sharp-eyed. Loves a strong, graphic pattern." },
-  lobster: { name: "Lobster", rarity: "Rare", unlockHint: "Add a pattern", personality: "Patient and a little grumpy. Collects tiny details." },
-  seahorse: { name: "Seahorse", rarity: "Rare", unlockHint: "Add a texture", personality: "Shy and elegant. Curls up around rough, tactile things." },
+  lobster: { name: "Lobster", rarity: "Rare", unlockHint: "Add a pattern, or a few graphics", personality: "Patient and a little grumpy. Collects tiny details." },
+  seahorse: { name: "Seahorse", rarity: "Rare", unlockHint: "Add a texture, or a few graphics", personality: "Shy and elegant. Curls up around rough, tactile things." },
 };
 for (const [id, sp] of Object.entries(MASK_SPECIES)) {
   SPECIES[id] = {
@@ -186,15 +186,16 @@ export const stageIndex = (stage) => STAGES.indexOf(stage);
 
 // Every resource in the aquarium becomes its own little creature. Its species comes from the kind of resource,
 // and its colours, skin pattern and fins come from the resource itself (via lookOf, as if it had been fed it).
-// Only patterns, colours and textures hatch into creatures; everything else (an object, a photo, a font…)
-// drops into the tank as itself.
+// Patterns, colours and textures hatch into creatures, and so does every few graphics (store.js marks those
+// with hatch: true when they're saved); everything else (an object, a photo, a font…) drops into the tank as itself.
 export const HATCHING_CATEGORIES = ["patterns", "colors", "textures"];
-export const hatches = (item) => HATCHING_CATEGORIES.includes(item.category);
+export const hatches = (item) => HATCHING_CATEGORIES.includes(item.category) || (item.category === "graphics" && item.hatch === true);
 // Which of your creature designs a resource becomes: two choices per kind, picked by the resource itself
 const CREATURES_BY_CATEGORY = {
   colors: ["goldfish", "jellyfish"],
   patterns: ["shark", "lobster"],
   textures: ["seahorse", "jellyfish"],
+  graphics: ["lobster", "seahorse"],
 };
 export function creatureFor(item) {
   const options = CREATURES_BY_CATEGORY[item.category] || MASK_CREATURES;

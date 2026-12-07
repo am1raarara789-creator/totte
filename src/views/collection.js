@@ -1,5 +1,6 @@
 // Collection: every resource you've saved.
-//   · four layouts: Gallery (a tidy masonry grid with names), Float, Ring and Scatter (freer, picture-only)
+//   · four layouts: Gallery (a tidy masonry grid with names), Float, Ring and Scatter (freer, picture-only).
+//     Ring is a turning rail, like a wardrobe in a shop: scrolling the page turns it one piece at a time.
 //   · search, filters (type, favourites/aquarium/…, groups, tags: pick several), five sorts
 //   · Select mode: tick resources, then favourite / group / board / category / tags / aquarium / delete them all at once
 //   · "Rediscover": something you saved a while ago and haven't opened since; "Surprise me": open a random one
@@ -19,7 +20,14 @@ const FREE_SIZE = [110, 190];      // smallest and largest tile in Float / Ring 
 const SCATTER_SIZE = [130, 250];   // smallest and largest piece in the Scatter pile (px)
 const SCATTER_TILT = 50;           // Scatter: pieces are turned up to half this many degrees either way
 const PILE_DENSITY = 0.38;         // Scatter: how tightly the pile packs (smaller = more overlap)
-const RING_GAP = 1.15;       // space between tiles on a ring (1 = touching)
+// Ring (the turning rail)
+const RING_STEP_PX = 140;    // how far you scroll to turn the ring by one piece
+const RING_MIN_SPACING = 12; // at most this many pieces fit round the ring; more wait "off the rail" until they come round
+const RING_FRONT = 260;      // width of the piece at the front (px)
+const RING_BACK = 0.38;      // pieces at the very back are this much of the front size
+const RING_BACK_FADE = 0.3;  // …and this see-through (1 = solid)
+const RING_FRONT_POP = 0.3;  // the piece right at the front grows this much extra, so it stands out
+const RING_TILT = 0.16;      // how flat the ellipse is (0 = a line, 1 = a circle): we look at the rail from a little above
 const TOP_TAGS = 16;         // how many tags are offered as filters
 const REDISCOVER_DAYS = 3;   // a resource has to be at least this old (and not opened since) to be rediscovered
 const QUICK = [              // the "Show" filters: [id, label, test]
@@ -123,6 +131,7 @@ function makeTile(item) {
   tile.append(frame, cap);
   tile.setAttribute("aria-label", `${item.title}, ${CATEGORY_LABELS[item.category] || ""}`);
   tile.addEventListener("click", () => {
+    if (!selecting && view === "ring" && ringFront !== item.id) return turnTo(item.id);   // a piece at the side: turn it to the front first
     if (!selecting) return app.openResource(item.id);
     selected.has(item.id) ? selected.delete(item.id) : selected.add(item.id);
     tile.classList.toggle("is-selected", selected.has(item.id));
@@ -175,27 +184,6 @@ function layoutFloat(list, W) {
   });
   return { pos, height: H };
 }
-function layoutRing(list, W) {
-  // concentric rings around the centre; the newest (or first in your sort) sits in the middle
-  const size = Math.min(140, Math.max(90, W / 10));
-  const pos = {};
-  let ring = 0, placed = 0;
-  const rings = [];
-  while (placed < list.length) {
-    const r = ring * size * RING_GAP;
-    const fits = ring === 0 ? 1 : Math.floor((2 * Math.PI * r) / (size * RING_GAP));
-    rings.push({ r, items: list.slice(placed, placed + fits) });
-    placed += fits; ring++;
-  }
-  const R = rings.at(-1)?.r || 0;
-  const H = Math.max(520, 2 * R + size + 80);
-  const cx = W / 2, cy = H / 2;
-  rings.forEach(({ r, items }, k) => items.forEach((item, j) => {
-    const a = (j / items.length) * Math.PI * 2 + k * 0.4;
-    pos[item.id] = [cx + Math.cos(a) * r - size / 2, cy + Math.sin(a) * r - size / 2, size];
-  }));
-  return { pos, height: H };
-}
 function layoutScatter(list, W) {
   // one dense pile in the middle (like Twomuch.Studio): a sunflower spiral, so pieces overlap evenly.
   // The pile grows with the number of pieces; it's wider than tall, and never wider than the page.
@@ -213,12 +201,84 @@ function layoutScatter(list, W) {
   });
   return { pos, height: H };
 }
-const LAYOUTS = { gallery: layoutGallery, float: layoutFloat, ring: layoutRing, scatter: layoutScatter };
+const LAYOUTS = { gallery: layoutGallery, float: layoutFloat, scatter: layoutScatter };
+
+// ── Ring: a turning rail ──
+// The stage is made tall (one RING_STEP_PX of scrolling per piece). While you scroll through it, the ring is
+// held in place on screen (like position: sticky) and the scroll distance becomes the ring's rotation.
+const rail = el("div", "ring-rail");          // the outlined ellipse the pieces hang on
+const caption = el("div", "ring-caption");    // the name of the piece at the front
+let ringFront = null;                          // id of the piece at the front
+let ringList = [];
+
+function pinHeight() { return Math.min(760, Math.max(420, innerHeight - 40)); }
+
+function layoutRingTurn() {
+  const list = ringList;
+  const W = stage.clientWidth;
+  if (!W || !list.length) return;
+  const H = pinHeight();
+  const travel = (list.length - 1) * RING_STEP_PX;
+  // how far the stage has scrolled past the top of the window = how far the ring has turned
+  const top = stage.getBoundingClientRect().top;
+  const held = Math.min(travel, Math.max(0, 20 - top));
+  const turn = held / RING_STEP_PX;                                   // 0 → first piece at the front, 1 → second…
+  const step = Math.max((Math.PI * 2) / list.length, (Math.PI * 2) / RING_MIN_SPACING);
+  const front = Math.min(RING_FRONT, W * 0.42);                       // narrow screens: smaller pieces, so the ring still shows
+  const rx = Math.min(W / 2 - front / 2, 520), ry = rx * RING_TILT;
+  const cx = W / 2, cy = held + H * 0.52;
+  rail.style.cssText = `left:${cx - rx}px;top:${cy - ry}px;width:${rx * 2}px;height:${ry * 2}px`;
+  list.forEach((item, i) => {
+    const t = tiles.get(item.id).el;
+    const a = (i - turn) * step;                                        // 0 = front, ±π = back
+    const off = Math.abs(a) > Math.PI;                                  // waiting off the rail
+    const depth = (Math.cos(a) + 1) / 2;                                // 1 front … 0 back
+    const ratio = Math.min(1.6, Math.max(0.6, ratios.get(item.id) || 1));
+    const pop = 1 + RING_FRONT_POP * Math.max(0, 1 - Math.abs(a) / step);   // only the front piece pops
+    const w = front * (RING_BACK + (1 - RING_BACK) * depth ** 3) * pop;
+    const h = w / ratio;
+    const x = cx + Math.sin(a) * rx - w / 2;
+    const y = cy + Math.cos(a) * ry - h * 0.85;                         // pieces hang from the rail
+    t.style.width = `${w}px`;
+    t.style.transform = `translate(${x}px, ${y}px)`;
+    t.style.zIndex = Math.round(depth * 100);
+    t.style.opacity = off ? 0 : RING_BACK_FADE + (1 - RING_BACK_FADE) * depth;
+    t.classList.toggle("is-offrail", off);
+    t.querySelector(".preview").style.setProperty("--ratio", ratio);
+  });
+  const atFront = list[Math.max(0, Math.min(list.length - 1, Math.round(turn)))];
+  ringFront = atFront.id;
+  caption.textContent = `${atFront.title}  ·  ${list.indexOf(atFront) + 1} / ${list.length}`;
+  caption.style.cssText = `left:${cx}px;top:${cy + ry + 34}px`;
+}
+
+// Turn the ring until this piece is at the front (by scrolling the page)
+function turnTo(id) {
+  const i = ringList.findIndex((x) => x.id === id);
+  if (i < 0) return;
+  const top = stage.getBoundingClientRect().top + scrollY;
+  window.scrollTo({ top: top - 20 + i * RING_STEP_PX, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+}
 
 function layout() {
   const list = visible();
   const W = stage.clientWidth;
   if (!W) return;   // the page is hidden: lay out when it's shown
+  if (view === "ring") {
+    ringList = list;
+    stage.style.height = `${list.length ? pinHeight() + (list.length - 1) * RING_STEP_PX : 0}px`;
+    const shown = new Set(list.map((i) => i.id));
+    for (const [id, t] of tiles) {
+      t.el.classList.toggle("is-hidden", !shown.has(id));
+      t.el.tabIndex = shown.has(id) ? 0 : -1;
+    }
+    if (!rail.isConnected) stage.append(rail, caption);
+    layoutRingTurn();
+    list.forEach((item) => stage.append(tiles.get(item.id).el));
+    return;
+  }
+  rail.remove(); caption.remove();
+  for (const [, t] of tiles) { t.el.style.zIndex = ""; t.el.style.opacity = ""; t.el.classList.remove("is-offrail"); }
   const free = view !== "gallery";
   const { pos, height } = LAYOUTS[view](list, free ? W - 32 : W);
   const pad = free ? 16 : 0;
@@ -406,6 +466,20 @@ export function setupCollection() {
   });
   window.addEventListener("keydown", (e) => { if (e.key === "Escape" && selecting && !document.querySelector("dialog[open]")) setSelecting(false); });
   new ResizeObserver(scheduleLayout).observe(stage);
+  // Ring: scrolling turns it; ← → turn it one piece
+  let turnQueued = false;
+  window.addEventListener("scroll", () => {
+    if (view !== "ring" || turnQueued || $("page-collection").hidden) return;
+    turnQueued = true;
+    requestAnimationFrame(() => { turnQueued = false; layoutRingTurn(); });
+  }, { passive: true });
+  window.addEventListener("keydown", (e) => {
+    if (view !== "ring" || $("page-collection").hidden || document.querySelector("dialog[open]") || e.target.closest?.("input, textarea, select")) return;
+    if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+    e.preventDefault();
+    const i = ringList.findIndex((x) => x.id === ringFront) + (e.key === "ArrowRight" ? 1 : -1);
+    if (ringList[i]) turnTo(ringList[i].id);
+  });
   onChange(render);
   render();
 }

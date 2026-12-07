@@ -252,6 +252,13 @@ input, select, textarea { font: inherit; color: var(--ink); }
 .stage.is-scatter .tile .frame { transform: rotate(var(--tilt, 0deg)); }
 .stage.is-scatter .tile:hover .frame { transform: rotate(calc(var(--tilt, 0deg) * 0.3)) scale(1.04); }
 .stage.is-free .tile:hover { z-index: 500; }
+/* Ring: the turning rail. Pieces move with the scroll, so no sliding transition here (it would lag behind) */
+.stage.is-ring .tile { transition: opacity var(--fast) var(--ease); }
+.stage.is-ring .tile:hover { z-index: auto; }
+.stage.is-ring .tile.is-offrail { pointer-events: none; }
+.stage.is-ring .tile .preview { background: transparent; }
+.ring-rail { position: absolute; border: 1px solid var(--ink); border-radius: 50%; pointer-events: none; }
+.ring-caption { position: absolute; transform: translateX(-50%); white-space: nowrap; max-width: 90%; overflow: hidden; text-overflow: ellipsis; font: 400 var(--t-sm)/1.3 var(--font); background: var(--chartreuse); padding: 6px 12px; pointer-events: none; z-index: 200; }
 .empty {
   display: grid; justify-items: center; gap: var(--s3); padding: var(--s8) var(--s5); text-align: center; color: var(--ink-2);
   border: 0; background: var(--chartreuse); transform: rotate(-1.5deg); max-width: 560px; margin: var(--s6) auto;
