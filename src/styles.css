@@ -252,13 +252,19 @@ input, select, textarea { font: inherit; color: var(--ink); }
 .stage.is-scatter .tile .frame { transform: rotate(var(--tilt, 0deg)); }
 .stage.is-scatter .tile:hover .frame { transform: rotate(calc(var(--tilt, 0deg) * 0.3)) scale(1.04); }
 .stage.is-free .tile:hover { z-index: 500; }
-/* Ring: the turning rail. Pieces move with the scroll, so no sliding transition here (it would lag behind) */
-.stage.is-ring .tile { transition: opacity var(--fast) var(--ease); }
-.stage.is-ring .tile:hover { z-index: auto; }
-.stage.is-ring .tile.is-offrail { pointer-events: none; }
+/* Ring: a flat circle of small pictures (it moves with the scroll, so no sliding transition: it would lag behind) */
+.stage.is-ring .tile { transition: none; }
+.stage.is-ring .tile:hover { z-index: 3 !important; }
+.stage.is-ring .tile:hover .frame { transform: scale(1.08); }
 .stage.is-ring .tile .preview { background: transparent; }
-.ring-rail { position: absolute; border: 1px solid var(--ink); border-radius: 50%; pointer-events: none; }
-.ring-caption { position: absolute; transform: translateX(-50%); white-space: nowrap; max-width: 90%; overflow: hidden; text-overflow: ellipsis; font: 400 var(--t-sm)/1.3 var(--font); background: var(--chartreuse); padding: 6px 12px; pointer-events: none; z-index: 200; }
+.ring-centre { position: absolute; transform: translate(-50%, -50%); display: grid; gap: 6px; justify-items: center; text-align: center; border: 0; background: none; padding: 8px; cursor: pointer; font: inherit; color: var(--ink); }
+.ring-centre .kind { font: 400 11px/1 var(--mono); text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
+.ring-centre .name { font: 400 clamp(18px, 2.2vw, 28px)/1.15 var(--font); letter-spacing: -0.01em; overflow-wrap: anywhere; }
+.ring-centre .open { font-size: var(--t-xs); text-transform: uppercase; border: 1px solid var(--ink); border-radius: var(--r-pill); padding: 5px 10px; margin-top: 4px; }
+.ring-centre:hover .open { background: var(--ink); color: #fff; }
+.ring-corner { position: absolute; font: 400 12px/1 var(--font); text-transform: uppercase; letter-spacing: 0.04em; color: var(--ink); }
+.ring-corner.left { left: 0; }
+.ring-corner.right { right: 0; font-family: var(--mono); }
 .empty {
   display: grid; justify-items: center; gap: var(--s3); padding: var(--s8) var(--s5); text-align: center; color: var(--ink-2);
   border: 0; background: var(--chartreuse); transform: rotate(-1.5deg); max-width: 560px; margin: var(--s6) auto;
@@ -482,20 +488,34 @@ dialog.palette-dialog::backdrop { background: rgba(255, 255, 255, 0.55); }
 #page-aquarium .tank { height: 100vh; min-height: 480px; border-radius: 0; box-shadow: none; }
 /* The tank's notes (Studio Dogu): a turned beige card with the counts and "recently fed" (bottom left),
    and a turned chartreuse note to add things from the collection (bottom right) */
-.tank-hud { position: absolute; z-index: 6; left: var(--gutter); right: calc(var(--gutter) + 56px); bottom: var(--s5); display: flex; gap: var(--s4); align-items: flex-end; pointer-events: none; }
-.tank-hud > * { pointer-events: auto; }
-.hud-card { display: grid; gap: 6px; padding: 14px 18px 16px; background: var(--beige); color: var(--ink); font-size: var(--t-xs); transform: rotate(3deg); }
-.hud-card + .hud-card { transform: rotate(-2deg); }
-.hud-card strong { font-size: var(--t-sm); font-weight: 500; }
-.hud-stats { display: flex; gap: var(--s4); }
-.hud-stats div { display: grid; }
-.hud-stats b { font: 400 var(--t-lg)/1.1 var(--font); }
-.hud-actions { margin-left: auto; display: flex; gap: var(--s2); }
-.hud-actions .button { height: auto; padding: 16px 20px; border: 0; background: var(--chartreuse); color: var(--ink); font-size: var(--t-sm); transform: rotate(-5deg); transition: transform var(--mid) var(--ease); }
-.hud-actions .button:hover { background: var(--chartreuse); transform: rotate(0deg); }
-.hud-recent { display: flex; gap: 6px; align-items: center; }
-.hud-recent .preview { width: 28px; height: 28px; background: transparent; }
-.hud-recent .preview .font-sample { font-size: 11px; padding: 0; }
+/* Tank side bar: one frosted-glass strip down the right edge, so the water shows through it */
+.tank-hud {
+  --glass-width: 132px;                      /* how wide the side bar is */
+  --glass-tint: rgba(255, 255, 255, 0.14);   /* how white the glass is (raise for more frost) */
+  --glass-blur: 18px;                        /* how blurry the water behind it looks */
+  --glass-edge: rgba(255, 255, 255, 0.42);   /* the thin bright rim */
+  position: absolute; z-index: 6; right: 18px; top: 50%; transform: translateY(-50%);
+  width: var(--glass-width); max-height: calc(100% - 140px); overflow: auto;
+  display: grid; gap: var(--s4); padding: 18px 14px; color: #fff;
+  background: var(--glass-tint);
+  backdrop-filter: blur(var(--glass-blur)) saturate(1.3); -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(1.3);
+  box-shadow: inset 0 0 0 1px var(--glass-edge), inset 0 1px 0 rgba(255, 255, 255, 0.6);
+  border-radius: 22px;
+}
+.hud-card { display: grid; gap: 8px; font-size: var(--t-xs); }
+.hud-card + .hud-card { padding-top: var(--s4); border-top: 1px solid rgba(255, 255, 255, 0.28); }
+.hud-card .label { font: 400 10px/1.2 var(--mono); text-transform: uppercase; letter-spacing: 0.06em; color: rgba(255, 255, 255, 0.75); }
+.hud-stats { display: grid; gap: 12px; }
+.hud-stats div { display: grid; gap: 2px; }
+.hud-stats b { font: 400 26px/1 var(--font); }
+.hud-stats span { font: 400 10px/1.2 var(--mono); text-transform: uppercase; letter-spacing: 0.06em; color: rgba(255, 255, 255, 0.75); }
+.hud-recent { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+.hud-recent .preview { width: 100%; aspect-ratio: 1; height: auto; border-radius: 10px; overflow: hidden; background: rgba(255, 255, 255, 0.12); }
+.hud-recent .preview .font-sample { font-size: 13px; padding: 0; color: #fff; }
+.hud-actions { display: grid; gap: 8px; justify-items: stretch; }
+.hud-actions .button { height: auto; padding: 10px 8px; border: 0; border-radius: 999px; font-size: var(--t-xs); line-height: 1.2; white-space: normal; text-align: center;
+  color: #fff; background: rgba(255, 255, 255, 0.18); box-shadow: inset 0 0 0 1px var(--glass-edge); transition: background var(--mid) var(--ease); }
+.hud-actions .button:hover { background: rgba(255, 255, 255, 0.34); color: #fff; }
 #page-aquarium .tank-stats { display: none; }   /* replaced by the HUD */
 .tank-empty .guide-button { background: #fff; color: var(--ocean); border-color: #fff; }
 .tank-empty .upload-guide { color: rgba(255, 255, 255, 0.9); }
@@ -525,7 +545,16 @@ dialog.palette-dialog::backdrop { background: rgba(255, 255, 255, 0.55); }
   .nav a { font-size: 11px; padding: 6px 8px; margin: 0 -1px 0 0; transform: rotate(var(--r, 0deg)); }
   .field-row { grid-template-columns: 1fr; }
   .filters .row > .label { display: none; }
-  .hud-card { display: none; }
+  /* the side bar becomes a thin glass strip along the bottom */
+  .tank-hud { top: auto; bottom: 12px; left: 12px; right: 12px; width: auto; transform: none; max-height: none;
+    display: flex; align-items: center; gap: var(--s3); padding: 8px 10px; border-radius: 18px; }
+  .hud-stats { display: flex; gap: 12px; }
+  .hud-stats b { font-size: 18px; }
+  .hud-stats span { font-size: 8px; white-space: nowrap; }
+  .hud-stats div:nth-child(3) { display: none; }   /* "in collection" is left out to fit the strip */
+  #hud-recent-card { display: none; }
+  .hud-actions { margin-left: auto; display: flex; align-items: center; }
+  .hud-actions .button { padding: 8px 12px; white-space: nowrap; }
 }
 
 /* ── Reduced motion: keep every state change, drop the travel ── */
@@ -533,7 +562,6 @@ dialog.palette-dialog::backdrop { background: rgba(255, 255, 255, 0.55); }
   *, *::before, *::after { animation-duration: 1ms !important; animation-iteration-count: 1 !important; transition-duration: 1ms !important; }
   .stage.is-float .tile .frame { animation: none; }
 }
-.hud-card .label { color: var(--ink-2); }
 .species-section { margin: var(--s6) 0 var(--s3); }
 .species-section:first-child { margin-top: 0; }
 .species-card .species-art.is-silhouette { opacity: 0.35; }

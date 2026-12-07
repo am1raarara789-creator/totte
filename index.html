@@ -14,8 +14,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="src/styles.css?v=20261208005439">     <!-- design system + library pages -->
-  <link rel="stylesheet" href="src/aquarium.css?v=20261208005439">   <!-- the water: start screen, tank, creatures -->
+  <link rel="stylesheet" href="src/styles.css?v=20261208010239">     <!-- design system + library pages -->
+  <link rel="stylesheet" href="src/aquarium.css?v=20261208010239">   <!-- the water: start screen, tank, creatures -->
 </head>
 <body class="is-landing">
   <!-- ── Landing: the entrance to the aquarium (full-screen ocean, logo, start) ── -->
@@ -107,7 +107,6 @@
           <span data-step="drag">drag something</span> · <span data-step="tap">tap the water</span> · <span data-step="feed">drop it on a big creature to feed it</span>
         </p>
         <p class="tank-attract" id="tank-attract" aria-hidden="true">touch the water</p>
-        <button class="tank-full" id="tank-full" type="button" aria-label="Full-screen tank" title="Full-screen tank">⤢</button>
         <!-- the upload guide, shown while the tank is empty -->
         <div class="tank-empty" id="tank-empty" hidden>
           <p class="guide-title">Your aquarium is empty. Bring something in!</p>
@@ -119,14 +118,15 @@
           </ol>
           <a class="button primary guide-button" href="#fetch">Upload an image</a>
         </div>
-        <!-- the quiet overlay: what's in the tank and what changed recently (drawn by aquarium.js) -->
-        <div class="tank-hud" id="tank-hud">
+        <!-- the glass side bar: what's in the tank, what was fed recently, and the tank's buttons (drawn by aquarium.js) -->
+        <aside class="tank-hud" id="tank-hud" aria-label="Tank">
           <div class="hud-card"><div class="hud-stats" id="hud-stats"></div></div>
           <div class="hud-card" id="hud-recent-card" hidden><span class="label">Recently fed</span><div class="hud-recent" id="hud-recent"></div></div>
           <div class="hud-actions">
             <button class="button small" type="button" id="add-to-tank">Add from collection</button>
+            <button class="tank-full" id="tank-full" type="button" aria-label="Full-screen tank" title="Full-screen tank">⤢</button>
           </div>
-        </div>
+        </aside>
       </div>
       <div class="tank-stats" id="tank-stats"></div>
     </section>
@@ -312,7 +312,7 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite" popover="manual"></div>
 
-  <script type="importmap">{"imports": {"./src/app.js": "./src/app.js?v=20261208005439", "./src/bridge.js": "./src/bridge.js?v=20261208005439", "./src/colors.js": "./src/colors.js?v=20261208005439", "./src/creature-masks.js": "./src/creature-masks.js?v=20261208005439", "./src/creatures.js": "./src/creatures.js?v=20261208005439", "./src/cutout.js": "./src/cutout.js?v=20261208005439", "./src/exhibition.js": "./src/exhibition.js?v=20261208005439", "./src/landing.js": "./src/landing.js?v=20261208005439", "./src/main.js": "./src/main.js?v=20261208005439", "./src/resources/adapters/cleveland.js": "./src/resources/adapters/cleveland.js?v=20261208005439", "./src/resources/adapters/curated.js": "./src/resources/adapters/curated.js?v=20261208005439", "./src/resources/adapters/fontsource.js": "./src/resources/adapters/fontsource.js?v=20261208005439", "./src/resources/adapters/iconify.js": "./src/resources/adapters/iconify.js?v=20261208005439", "./src/resources/adapters/openverse.js": "./src/resources/adapters/openverse.js?v=20261208005439", "./src/resources/adapters/polyhaven.js": "./src/resources/adapters/polyhaven.js?v=20261208005439", "./src/resources/adapters/shapes.js": "./src/resources/adapters/shapes.js?v=20261208005439", "./src/resources/model.js": "./src/resources/model.js?v=20261208005439", "./src/resources/mood.js": "./src/resources/mood.js?v=20261208005439", "./src/resources/net.js": "./src/resources/net.js?v=20261208005439", "./src/resources/search.js": "./src/resources/search.js?v=20261208005439", "./src/store.js": "./src/store.js?v=20261208005439", "./src/ui/ask.js": "./src/ui/ask.js?v=20261208005439", "./src/ui/capture.js": "./src/ui/capture.js?v=20261208005439", "./src/ui/creature-dialog.js": "./src/ui/creature-dialog.js?v=20261208005439", "./src/ui/fly.js": "./src/ui/fly.js?v=20261208005439", "./src/ui/preview.js": "./src/ui/preview.js?v=20261208005439", "./src/ui/resource-dialog.js": "./src/ui/resource-dialog.js?v=20261208005439", "./src/ui/search.js": "./src/ui/search.js?v=20261208005439", "./src/views/aquarium.js": "./src/views/aquarium.js?v=20261208005439", "./src/views/boards.js": "./src/views/boards.js?v=20261208005439", "./src/views/collection.js": "./src/views/collection.js?v=20261208005439", "./src/views/fetch.js": "./src/views/fetch.js?v=20261208005439", "./src/views/species.js": "./src/views/species.js?v=20261208005439"}}</script>
-  <script type="module" src="src/main.js?v=20261208005439"></script>
+  <script type="importmap">{"imports": {"./src/app.js": "./src/app.js?v=20261208010239", "./src/bridge.js": "./src/bridge.js?v=20261208010239", "./src/colors.js": "./src/colors.js?v=20261208010239", "./src/creature-masks.js": "./src/creature-masks.js?v=20261208010239", "./src/creatures.js": "./src/creatures.js?v=20261208010239", "./src/cutout.js": "./src/cutout.js?v=20261208010239", "./src/exhibition.js": "./src/exhibition.js?v=20261208010239", "./src/landing.js": "./src/landing.js?v=20261208010239", "./src/main.js": "./src/main.js?v=20261208010239", "./src/resources/adapters/cleveland.js": "./src/resources/adapters/cleveland.js?v=20261208010239", "./src/resources/adapters/curated.js": "./src/resources/adapters/curated.js?v=20261208010239", "./src/resources/adapters/fontsource.js": "./src/resources/adapters/fontsource.js?v=20261208010239", "./src/resources/adapters/iconify.js": "./src/resources/adapters/iconify.js?v=20261208010239", "./src/resources/adapters/openverse.js": "./src/resources/adapters/openverse.js?v=20261208010239", "./src/resources/adapters/polyhaven.js": "./src/resources/adapters/polyhaven.js?v=20261208010239", "./src/resources/adapters/shapes.js": "./src/resources/adapters/shapes.js?v=20261208010239", "./src/resources/model.js": "./src/resources/model.js?v=20261208010239", "./src/resources/mood.js": "./src/resources/mood.js?v=20261208010239", "./src/resources/net.js": "./src/resources/net.js?v=20261208010239", "./src/resources/search.js": "./src/resources/search.js?v=20261208010239", "./src/store.js": "./src/store.js?v=20261208010239", "./src/ui/ask.js": "./src/ui/ask.js?v=20261208010239", "./src/ui/capture.js": "./src/ui/capture.js?v=20261208010239", "./src/ui/creature-dialog.js": "./src/ui/creature-dialog.js?v=20261208010239", "./src/ui/fly.js": "./src/ui/fly.js?v=20261208010239", "./src/ui/preview.js": "./src/ui/preview.js?v=20261208010239", "./src/ui/resource-dialog.js": "./src/ui/resource-dialog.js?v=20261208010239", "./src/ui/search.js": "./src/ui/search.js?v=20261208010239", "./src/views/aquarium.js": "./src/views/aquarium.js?v=20261208010239", "./src/views/boards.js": "./src/views/boards.js?v=20261208010239", "./src/views/collection.js": "./src/views/collection.js?v=20261208010239", "./src/views/fetch.js": "./src/views/fetch.js?v=20261208010239", "./src/views/species.js": "./src/views/species.js?v=20261208010239"}}</script>
+  <script type="module" src="src/main.js?v=20261208010239"></script>
 </body>
 </html>
