@@ -503,8 +503,22 @@ dialog.palette-dialog::backdrop { background: rgba(255, 255, 255, 0.55); }
   border-radius: 22px;
 }
 .hud-card { display: grid; gap: 8px; font-size: var(--t-xs); }
+/* the board menu at the top of the side bar: a glass pill with the board's name */
+.hud-board { display: grid; gap: 6px; }
+.hud-board select { width: 100%; appearance: none; -webkit-appearance: none; cursor: pointer; font: 400 var(--t-xs)/1.2 var(--font); color: #fff;
+  padding: 8px 26px 8px 12px; border: 0; border-radius: 999px; background: rgba(255, 255, 255, 0.18) no-repeat right 10px center / 8px
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 5'%3E%3Cpath d='M0 0l4 5 4-5z' fill='white'/%3E%3C/svg%3E");
+  box-shadow: inset 0 0 0 1px var(--glass-edge); text-overflow: ellipsis; }
+.hud-board select:hover { background-color: rgba(255, 255, 255, 0.3); }
+.hud-board option { color: var(--ink); }
+/* switching boards: the old pieces fade out, the new ones fade in */
+#tank-floaters, #tank-creatures { transition: opacity 0.35s ease; }
+.tank.is-switching #tank-floaters, .tank.is-switching #tank-creatures { opacity: 0; }
+.tank-board-empty { position: absolute; left: 50%; top: 45%; transform: translate(-50%, -50%); z-index: 4; margin: 0; padding: 12px 20px; border-radius: 20px; color: #fff; text-align: center;
+  background: rgba(255, 255, 255, 0.14); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.35); }
+.tank-board-empty a { color: #fff; }
 .hud-card + .hud-card { padding-top: var(--s4); border-top: 1px solid rgba(255, 255, 255, 0.28); }
-.hud-card .label { font: 400 10px/1.2 var(--mono); text-transform: uppercase; letter-spacing: 0.06em; color: rgba(255, 255, 255, 0.75); }
+.hud-card .label, .hud-board .label { font: 400 10px/1.2 var(--mono); text-transform: uppercase; letter-spacing: 0.06em; color: rgba(255, 255, 255, 0.75); }
 .hud-stats { display: grid; gap: 12px; }
 .hud-stats div { display: grid; gap: 2px; }
 .hud-stats b { font: 400 26px/1 var(--font); }
@@ -548,6 +562,8 @@ dialog.palette-dialog::backdrop { background: rgba(255, 255, 255, 0.55); }
   /* the side bar becomes a thin glass strip along the bottom */
   .tank-hud { top: auto; bottom: 12px; left: 12px; right: 12px; width: auto; transform: none; max-height: none;
     display: flex; align-items: center; gap: var(--s3); padding: 8px 10px; border-radius: 18px; }
+  .tank-hud { flex-wrap: wrap; }
+  .hud-board { flex: 1 0 100%; grid-template-columns: auto 1fr; align-items: center; gap: 8px; }   /* the menu gets its own row */
   .hud-stats { display: flex; gap: 12px; }
   .hud-stats b { font-size: 18px; }
   .hud-stats span { font-size: 8px; white-space: nowrap; }

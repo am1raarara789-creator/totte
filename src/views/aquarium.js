@@ -43,6 +43,8 @@ const FEED_REACH = 0.42;      // how close (share of a fish's width) a dropped b
 const IDLE_MS = 60000;        // after this long with nobody touching anything, the tank goes into attract mode
 const LABEL_MS = 3500;        // how long a name stays up after landing or a first tap
 const HINT_KEY = "fetch-tank-hint-v1";   // remembers which hint steps you've already tried
+const BOARD_KEY = "totte-tank-board-v1";  // remembers which board the tank shows ("" = everything)
+const SWITCH_MS = 350;        // how long the old pieces take to fade out when you switch boards
 
 const tank = document.getElementById("tank");
 const floatLayer = document.getElementById("tank-floaters");
@@ -58,6 +60,51 @@ const mouse = { x: -9999, y: -9999, vx: 0, vy: 0, still: 0 };   // still = frame
 const hash = (text) => [...String(text)].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 11);
 const size = () => ({ w: tank.clientWidth, h: tank.clientHeight });
 const celebrate = new Set();   // creatures that just evolved: play their animation in the tank
+
+// ── Which board the tank shows ──
+// "Everything" (the default) shows the whole tank. A board shows only what's on that board: its pieces float in
+// (even ones taken out of the tank, or starters), and only creatures hatched from a piece on it swim.
+// Switching never deletes or resets a creature: the others just wait off-screen.
+let showing = (() => { try { return localStorage.getItem(BOARD_KEY) || ""; } catch { return ""; } })();
+const currentBoard = () => app.boards.find((b) => b.id === showing) || null;   // a deleted board → Everything
+const boardIds = (board) => new Set(board.items.map((piece) => piece.id));
+
+// What floats in the water right now
+function floatingItems() {
+  const board = currentBoard();
+  if (!board) return app.items.filter((i) => i.in_aquarium && !hatches(i));
+  const hasCreature = new Set(app.creatures.map((c) => c.born));
+  // a pattern / colour / texture with its own creature swims as that creature; anything else on the board floats
+  return [...boardIds(board)].map((id) => app.byId.get(id)).filter((i) => i && !hasCreature.has(i.id));
+}
+
+// Which creatures swim right now
+function swimmingCreatures() {
+  const board = currentBoard();
+  if (!board) return app.creatures;
+  const ids = boardIds(board);
+  return app.creatures.filter((c) => ids.has(c.born));
+}
+
+// Switch the tank to a board ("" = everything): fade out, swap, fade back in
+export function showBoardInTank(id) {
+  showing = id || "";
+  try { localStorage.setItem(BOARD_KEY, showing); } catch { /* private mode: it just won't be remembered */ }
+  // the board's pieces should glide in, not play "new arrival" animations
+  const board = currentBoard();
+  if (board && seen) { boardIds(board).forEach((i) => seen.add(i)); saveSeen(); }
+  tank.classList.add("is-switching");
+  setTimeout(() => { render(); requestAnimationFrame(() => tank.classList.remove("is-switching")); }, SWITCH_MS);
+}
+
+// The menu at the top of the side bar: Everything, then each board
+function drawBoardMenu() {
+  const menu = document.getElementById("tank-board");
+  const wanted = [["", "Everything"], ...app.boards.map((b) => [b.id, b.name || "Untitled board"])];
+  menu.innerHTML = "";
+  wanted.forEach(([value, label]) => { const o = el("option", "", label); o.value = value; menu.append(o); });
+  menu.value = currentBoard() ? showing : "";
+}
 
 // Which resources have already been seen in the tank (so only new ones plunge in)
 function loadSeen() {
@@ -131,7 +178,7 @@ function drawFloaters() {
   const { w, h } = size();
   const room = Math.max(4, Math.floor((w * h * 0.72) / (bubbleSize * bubbleSize * CROWDING)));
   // patterns, colours and textures are creatures (drawn by drawSwimmers); everything else floats as itself
-  const inTank = app.items.filter((i) => i.in_aquarium && !hatches(i)).slice(0, Math.min(MAX_FLOATERS, room));
+  const inTank = floatingItems().slice(0, Math.min(MAX_FLOATERS, room));
   if (!seen) { seen = new Set(app.items.filter((i) => i.in_aquarium).map((i) => i.id)); saveSeen(); }   // first visit: nothing animates
   const old = new Map(floaters.map((f) => [f.id, f]));
   floatLayer.innerHTML = "";
@@ -171,18 +218,22 @@ function drawFloaters() {
     grab(f);
     return f;
   });
-  emptyNote.hidden = inTank.length > 0 || app.creatures.length > 0;
-  if (hintDone.size < 3) hint.hidden = !inTank.length || !app.creatures.length;   // the hint needs little fish and pets to make sense
-  drawHud(inTank.length);
+  const swimming = swimmingCreatures();
+  const board = currentBoard();
+  emptyNote.hidden = !!board || inTank.length > 0 || app.creatures.length > 0;   // the upload guide is for an empty tank, not an empty board
+  document.getElementById("tank-board-empty").hidden = !board || board.items.length > 0;
+  if (hintDone.size < 3) hint.hidden = !inTank.length || !swimming.length;   // the hint needs little fish and pets to make sense
+  drawHud(inTank.length, swimming.length);
 }
 
 // The quiet overlay at the top of the tank: counts, and the resources most recently fed or used
 const HUD_RECENT = 5;   // how many recent resources the overlay shows
-function drawHud(inTankCount) {
+function drawHud(inTankCount, creatureCount) {
   stats.textContent = "";
+  drawBoardMenu();
   const hud = document.getElementById("hud-stats");
   hud.innerHTML = "";
-  [[inTankCount, "in the tank"], [app.creatures.length, app.creatures.length === 1 ? "creature" : "creatures"], [app.items.length, "in collection"]]
+  [[inTankCount, "in the tank"], [creatureCount, creatureCount === 1 ? "creature" : "creatures"], [app.items.length, "in collection"]]
     .forEach(([n, label]) => { const d = el("div"); d.append(el("b", "", n), el("span", "", label)); hud.append(d); });
   const recent = app.items.filter((i) => i.used_at).sort((a, b) => b.used_at - a.used_at).slice(0, HUD_RECENT);
   document.getElementById("hud-recent-card").hidden = !recent.length;
@@ -378,7 +429,8 @@ function drawSwimmers() {
   const old = new Map(swimmers.map((s) => [s.id, s]));
   swimLayer.innerHTML = "";
   const { w, h } = size();
-  swimmers = app.creatures.map((creature, i) => {
+  const list = swimmingCreatures();
+  swimmers = list.map((creature, i) => {
     const look = lookOf(creature, app.byId);
     const button = el("button", "swimmer");
     button.type = "button";
@@ -413,7 +465,7 @@ function drawSwimmers() {
     swimLayer.append(button);
     const prev = laidOut(old.get(creature.id));
     const swimW = button.offsetWidth || 200;
-    const start = prev || { x: Math.max(0, (w * (i + 0.5)) / app.creatures.length - swimW / 2), y: h * (0.18 + 0.5 * ((i * 0.37) % 1)), vx: 0, vy: 0, heading: Math.random() * 6.28, facing: 1 };
+    const start = prev || { x: Math.max(0, (w * (i + 0.5)) / list.length - swimW / 2), y: h * (0.18 + 0.5 * ((i * 0.37) % 1)), vx: 0, vy: 0, heading: Math.random() * 6.28, facing: 1 };
     const sw = { id: creature.id, el: button, art, w: swimW, speed: 1.3 - depth * 0.7, x: start.x, y: start.y, vx: start.vx, vy: start.vy, heading: start.heading, facing: start.facing,
       locked: !!prev?.locked, waiting: creature.born && seen && !seen.has(creature.born) };
     if (prev?.locked) button.classList.add(...prev.el.classList);   // keep an unlock that's playing
@@ -693,6 +745,8 @@ export function setupAquarium() {
   });
   ["pointermove", "pointerdown", "keydown", "wheel"].forEach((type) => window.addEventListener(type, wake, { passive: true }));
   document.getElementById("tank-full").addEventListener("click", toggleFullscreen);
+  document.getElementById("tank-board").addEventListener("change", (e) => showBoardInTank(e.target.value));
+  window.addEventListener("tank-board", (e) => showBoardInTank(e.detail.id));   // "Show in aquarium" on a board
   document.addEventListener("fullscreenchange", () => requestAnimationFrame(render));
   window.addEventListener("keydown", (e) => { if (e.key === "Escape" && tank.classList.contains("is-fullscreen")) toggleFullscreen(); });
   drawHint();

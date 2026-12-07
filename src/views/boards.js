@@ -202,6 +202,11 @@ export function setupBoards() {
   $("board-new").addEventListener("click", newBoard);
   $("board-back").addEventListener("click", () => { location.hash = "boards"; });
   $("board-add").addEventListener("click", pickResources);
+  // jump to the tank showing only this board (aquarium.js listens for "tank-board")
+  $("board-tank").addEventListener("click", () => {
+    window.dispatchEvent(new CustomEvent("tank-board", { detail: { id: openId } }));
+    location.hash = "aquarium";
+  });
   $("board-arrange").addEventListener("click", tidy);
   $("board-name").addEventListener("change", () => {
     const board = boardById(openId);
