@@ -40,6 +40,7 @@ const CURIOUS_RADIUS = 280;   // a still cursor this close makes creatures come 
 const SCARE_RADIUS = 200;     // a fast cursor this close makes creatures dart away
 const SEEN_KEY = "fetch-tank-seen-v1";   // remembers which resources have already plunged in
 const FEED_REACH = 0.42;      // how close (share of a fish's width) a dropped bubble must be to feed it
+const FEED_NUDGE = 5;         // how hard a fed piece is pushed gently away from the creature (it stays in the tank)
 const IDLE_MS = 60000;        // after this long with nobody touching anything, the tank goes into attract mode
 const LABEL_MS = 3500;        // how long a name stays up after landing or a first tap
 const HINT_KEY = "fetch-tank-hint-v1";   // remembers which hint steps you've already tried
@@ -205,9 +206,9 @@ function drawFloaters() {
       button.append(body);
     }
     button.append(el("span", "label", item.title));
+    if (fedGlow.has(item.id)) button.classList.add("is-fed-piece");   // keep the glow when the tank redraws
     // keyboard (Enter/Space) still opens it; mouse and touch go through the grab-and-throw code below
     button.addEventListener("click", (e) => { if (e.detail === 0) app.openResource(item.id); });
-    if (item.id === justFed) { button.classList.add("pop-in"); justFed = null; }
     floatLayer.append(button);
     const home = homeFor(item.id, i, inTank.length);
     const prev = laidOut(old.get(item.id));
@@ -349,26 +350,25 @@ function fishUnder(f) {
   return best;
 }
 
-// Feed a resource to a creature by dropping its bubble on it: the bubble is swallowed, the fish glows,
-// the creature changes (and maybe evolves), and the bubble floats back in (it stays in your collection)
-let justFed = null;
+// Feed a resource to a creature by dropping it on it: the piece glows and drifts gently off (it stays in the tank),
+// the fish glows, and the creature changes (and maybe evolves)
+const fedGlow = new Set();   // pieces glowing because they were just fed
 async function feed(f, s) {
   const creature = app.creatures.find((c) => c.id === s.id);
   let item = app.byId.get(f.id);
   if (!creature || !item) return;
   if (creature.applied.includes(item.id)) { showLabel(s.el); return toast(`${creature.name} has already absorbed “${item.title}”`); }
-  f.vx = f.vy = 0;
-  f.x = s.x + s.w / 2; f.y = s.y + s.w * 0.33;   // into the fish's mouth…
-  f.el.classList.add("is-eaten");
+  // a soft push away from the fish's mouth, so the piece stays visible beside it
+  const dx = f.x - (s.x + s.w / 2), dy = f.y - (s.y + s.w * 0.33), d = Math.hypot(dx, dy) || 1;
+  f.vx = (dx / d) * FEED_NUDGE; f.vy = (dy / d) * FEED_NUDGE - 1;
+  f.el.classList.add("is-fed-piece");
+  fedGlow.add(f.id);
+  setTimeout(() => { fedGlow.delete(f.id); floaters.find((x) => x.id === f.id)?.el.classList.remove("is-fed-piece"); }, 1200);
   markHint("feed");
   if (!item.colors?.length && imageOf(item)) {    // make sure we know its colours first
     const colors = await extractColors(imageOf(item));
     if (colors.length) item = await saveResource({ ...item, colors });
   }
-  await new Promise((r) => setTimeout(r, 450));
-  justFed = item.id;
-  const back = floaters.find((x) => x.id === item.id);   // …and it will pop back in at its home spot
-  if (back) { back.x = back.hx; back.y = back.hy; back.vx = back.vy = 0; }
   const before = lookOf(creature, app.byId).stage;
   markUsed(item);
   updateCreatures(() => creature.applied.push(item.id));
