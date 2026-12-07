@@ -1,7 +1,8 @@
 // Draws the sea creatures from YOUR grey mask layers (assets/creatures/<creature>-<layer>.png, 480 × 320).
 // Grey = how many dots: dark grey → big/dense dots, light grey → small/sparse, empty → none.
 //   body  → dark ink dots on a light base · belly → light ink · fins + extra → accent ink · eye → drawn as it is
-// The style of the dots comes from the resource: round halftone "dots", square "pixels", or speckled "grain".
+// The style of the dots comes from the resource: round halftone "dots", square "pixels", speckled "grain",
+// or "tiles": small square tiles with a letter on each, like the koi in "Ask the pond" (type and scale patterns).
 // The stages: Baby = small, pale fins → Growing = bright accent fins → Evolved = + extras, full size → Rare = + shimmer.
 
 // ── Values to tweak ──
@@ -11,6 +12,10 @@ const OUT_W = 960, OUT_H = 640;      // drawn at 2× the mask size, so the dots 
 const DOT_CELL = 11;                 // halftone grid size (px, at 2×)
 const PIXEL_CELL = 13;               // pixel-style square size
 const GRAIN_CELL = 5;                // grain: one chance of a speck per this many px
+const TILE_CELL = 34;                // tiles: one tile (with its gap) per this many px
+const TILE_GAP = 4;                  // tiles: the white gap between tiles
+const TILE_LETTERS = "abcdefghijklmnopqrstuvwxyz";   // tiles: the characters printed on them
+const TILE_PATCH = 0.58;             // tiles: above this "patch" value a body tile turns fully the main colour (koi markings)
 const STAGE_SCALE = { Baby: 0.72, Growing: 0.86, Evolved: 1, Rare: 1.04 };
 
 const masks = {};                    // "goldfish-body" → { data, eye image }
@@ -65,6 +70,7 @@ const mix = (a, b, t) => { const A = hexToRgb(a), B = hexToRgb(b); return `rgb($
 
 // Paint one layer in the chosen style. ink = the dot colour, base = colour shown under/between the dots (or null)
 function paintLayer(ctx, mask, style, ink, base, rand, strength = 1) {
+  if (style === "tiles") return paintTiles(ctx, mask, ink, base, rand, strength);
   if (style === "pixels") {
     for (let y = 0; y < OUT_H; y += PIXEL_CELL) for (let x = 0; x < OUT_W; x += PIXEL_CELL) {
       const v = inkAt(mask, x + PIXEL_CELL / 2, y + PIXEL_CELL / 2);
@@ -103,10 +109,33 @@ function paintLayer(ctx, mask, style, ink, base, rand, strength = 1) {
   }
 }
 
+// Tiles: a pale tile per cell with a letter on it. On the body, soft "patches" of tiles take the full
+// main colour (like koi markings); everywhere else the tile is a pale mix and the letter carries the colour.
+function paintTiles(ctx, mask, ink, base, rand, strength) {
+  const size = TILE_CELL - TILE_GAP;
+  ctx.font = `500 ${Math.round(size * 0.62)}px "IBM Plex Mono", ui-monospace, monospace`;
+  ctx.textAlign = "center"; ctx.textBaseline = "middle";
+  const patchSeed = rand() * 100;
+  for (let y = 0; y < OUT_H; y += TILE_CELL) for (let x = 0; x < OUT_W; x += TILE_CELL) {
+    const v = inkAt(mask, x + TILE_CELL / 2, y + TILE_CELL / 2);
+    if (v < 0) continue;
+    // a smooth wave across the body decides where the patches are
+    const patch = (Math.sin(x / 90 + patchSeed) + Math.sin(y / 70 - patchSeed * 0.7) + 2) / 4;
+    const solid = base && patch > TILE_PATCH;
+    const tile = solid ? ink : mix(base || "#f4f4f2", ink, Math.min(0.45, v * strength * 0.35));
+    const letter = solid ? mix(ink, "#ffffff", 0.55) : mix(base || "#f4f4f2", ink, 0.85);
+    ctx.fillStyle = tile;
+    ctx.fillRect(x + TILE_GAP / 2, y + TILE_GAP / 2, size, size);
+    ctx.fillStyle = letter;
+    ctx.fillText(TILE_LETTERS[Math.floor(rand() * TILE_LETTERS.length)], x + TILE_CELL / 2, y + TILE_CELL / 2 + 1);
+  }
+}
+
 // Which dot style a look gets, from the pattern its resources gave it
 export function styleOf(look) {
+  if (["lines", "scales"].includes(look.pattern)) return "tiles";
   if (["pixels", "triangles"].includes(look.pattern)) return "pixels";
-  if (["stripes", "waves", "lines"].includes(look.pattern)) return "grain";
+  if (["stripes", "waves"].includes(look.pattern)) return "grain";
   return "dots";
 }
 

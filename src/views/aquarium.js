@@ -195,8 +195,8 @@ function drawHud(inTankCount) {
   });
 }
 
-// A new resource HATCHES: the upload appears in the middle of the tank, dissolves into halftone dots,
-// and a fish forms out of the dots in its colours and pattern, then swims off to join the others
+// A new resource HATCHES: the upload appears in the middle of the tank, breaks into letter tiles,
+// and a fish forms out of them in its colours and pattern, then swims off to join the others
 function arrive(f) {
   if (f.kind === "fish") hatch(f); else dropIn(f);
 }
@@ -234,7 +234,7 @@ function hatch(f) {
 
 function sparkBurst(f) {
   for (let i = 0; i < 22; i++) {
-    const dot = el("span", "hatch-dot");
+    const dot = el("span", "hatch-dot", "abcdefghijklmnopqrstuvwxyz"[Math.floor(Math.random() * 26)]);
     const a = Math.random() * Math.PI * 2, reach = 40 + Math.random() * 110;
     dot.style.cssText = `left:${f.x}px;top:${f.y}px;--dx:${Math.cos(a) * reach}px;--dy:${Math.sin(a) * reach}px;animation-delay:${Math.random() * 0.15}s`;
     tank.append(dot);

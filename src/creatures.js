@@ -220,8 +220,8 @@ export function nextStep(creature, look) {
 export function describe(look) {
   const out = [];
   out.push(look.warm > 0.08 ? "Warm-toned colours" : look.warm < -0.05 ? "Cool-toned colours" : "Soft neutral colours");
-  out.push({ dots: "Halftone dots", pixels: "Pixel squares", stripes: "Striped halftone", scales: "Scaled halftone",
-    triangles: "Triangle facets", waves: "Wavy halftone", lines: "Type-line pixels" }[look.pattern]);
+  out.push({ dots: "Halftone dots", pixels: "Pixel squares", stripes: "Striped halftone", scales: "Letter tiles",
+    triangles: "Triangle facets", waves: "Wavy halftone", lines: "Letter tiles" }[look.pattern]);
   out.push({ petal: "Petal-shaped fins", crystal: "Crystal fins", round: "Round, bubbly fins", flowing: "Long flowing fins" }[look.fins]);
   if (look.sheen) out.push("Pearlescent sheen");
   if (look.decor === "flower" && stageIndex(look.stage) >= 2) out.push("A little flower crown");

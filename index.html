@@ -13,9 +13,9 @@
   <meta name="theme-color" content="#0b2a3c">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="src/styles.css?v=20261207235842">     <!-- design system + library pages -->
-  <link rel="stylesheet" href="src/aquarium.css?v=20261207235842">   <!-- the water: start screen, tank, creatures -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="src/styles.css?v=20261208003956">     <!-- design system + library pages -->
+  <link rel="stylesheet" href="src/aquarium.css?v=20261208003956">   <!-- the water: start screen, tank, creatures -->
 </head>
 <body class="is-landing">
   <!-- ── Landing: the entrance to the aquarium (full-screen ocean, logo, start) ── -->
@@ -44,22 +44,20 @@
     </div>
   </div>
 
-  <!-- ── Top bar: logo, sections, search, add ── -->
+  <!-- ── Header: stacked nav boxes (top left), logo (top centre), search and "+ Add" (top right) ── -->
+  <!-- each nav box is turned a little: --r is its angle, --x how far it sits to the right -->
   <header class="topbar">
-    <a class="wordmark" href="#aquarium">totte<span class="dot">.</span></a>
     <nav class="nav" aria-label="Sections">
-      <a href="#aquarium" data-page="aquarium">Aquarium</a>
-      <a href="#collection" data-page="collection">Collection</a>
-      <a href="#boards" data-page="boards">Boards</a>
-      <a href="#species" data-page="species">Species</a>
+      <a href="#aquarium" data-page="aquarium" style="--r:-4deg;--x:0px">Aquarium</a>
+      <a href="#collection" data-page="collection" style="--r:3deg;--x:14px">Collection</a>
+      <a href="#boards" data-page="boards" style="--r:-2deg;--x:4px">Boards</a>
+      <a href="#species" data-page="species" style="--r:5deg;--x:20px">Species</a>
+      <a href="#fetch" data-page="fetch" style="--r:-6deg;--x:8px">Fetch</a>
     </nav>
+    <a class="wordmark" href="#aquarium">totte.</a>
     <div class="bar-actions">
-      <button class="search-trigger" type="button" id="search-open" aria-label="Search everything (shortcut: /)">
-        <svg viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="M13 13l4 4" stroke-linecap="round"/></svg>
-        <span class="txt">Search</span><kbd>/</kbd>
-      </button>
-      <a class="button quiet fetch-link" href="#fetch" data-page="fetch">Fetch</a>
-      <button class="button accent" type="button" id="capture-open" aria-label="Add a resource">+ Add</button>
+      <button class="search-trigger" type="button" id="search-open" aria-label="Search everything (shortcut: /)">Search <kbd>/</kbd></button>
+      <button class="add-ellipse" type="button" id="capture-open" aria-label="Add a resource">+ Add</button>
     </div>
   </header>
 
@@ -151,7 +149,9 @@
           <option value="used">Recently used</option>
           <option value="viewed">Recently viewed</option>
         </select>
+        <!-- the pill: how many are showing, and the four layouts -->
         <div class="seg" id="collection-views" role="tablist" aria-label="Layout">
+          <span class="seg-label">Showing</span><span class="seg-count" id="collection-pill-count">0</span>
           <button type="button" data-view="gallery" role="tab">Gallery</button>
           <button type="button" data-view="float" role="tab">Float</button>
           <button type="button" data-view="ring" role="tab">Ring</button>
@@ -312,7 +312,7 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite" popover="manual"></div>
 
-  <script type="importmap">{"imports": {"./src/app.js": "./src/app.js?v=20261207235842", "./src/bridge.js": "./src/bridge.js?v=20261207235842", "./src/colors.js": "./src/colors.js?v=20261207235842", "./src/creature-masks.js": "./src/creature-masks.js?v=20261207235842", "./src/creatures.js": "./src/creatures.js?v=20261207235842", "./src/cutout.js": "./src/cutout.js?v=20261207235842", "./src/exhibition.js": "./src/exhibition.js?v=20261207235842", "./src/landing.js": "./src/landing.js?v=20261207235842", "./src/main.js": "./src/main.js?v=20261207235842", "./src/resources/adapters/cleveland.js": "./src/resources/adapters/cleveland.js?v=20261207235842", "./src/resources/adapters/curated.js": "./src/resources/adapters/curated.js?v=20261207235842", "./src/resources/adapters/fontsource.js": "./src/resources/adapters/fontsource.js?v=20261207235842", "./src/resources/adapters/iconify.js": "./src/resources/adapters/iconify.js?v=20261207235842", "./src/resources/adapters/openverse.js": "./src/resources/adapters/openverse.js?v=20261207235842", "./src/resources/adapters/polyhaven.js": "./src/resources/adapters/polyhaven.js?v=20261207235842", "./src/resources/adapters/shapes.js": "./src/resources/adapters/shapes.js?v=20261207235842", "./src/resources/model.js": "./src/resources/model.js?v=20261207235842", "./src/resources/mood.js": "./src/resources/mood.js?v=20261207235842", "./src/resources/net.js": "./src/resources/net.js?v=20261207235842", "./src/resources/search.js": "./src/resources/search.js?v=20261207235842", "./src/store.js": "./src/store.js?v=20261207235842", "./src/ui/ask.js": "./src/ui/ask.js?v=20261207235842", "./src/ui/capture.js": "./src/ui/capture.js?v=20261207235842", "./src/ui/creature-dialog.js": "./src/ui/creature-dialog.js?v=20261207235842", "./src/ui/fly.js": "./src/ui/fly.js?v=20261207235842", "./src/ui/preview.js": "./src/ui/preview.js?v=20261207235842", "./src/ui/resource-dialog.js": "./src/ui/resource-dialog.js?v=20261207235842", "./src/ui/search.js": "./src/ui/search.js?v=20261207235842", "./src/views/aquarium.js": "./src/views/aquarium.js?v=20261207235842", "./src/views/boards.js": "./src/views/boards.js?v=20261207235842", "./src/views/collection.js": "./src/views/collection.js?v=20261207235842", "./src/views/fetch.js": "./src/views/fetch.js?v=20261207235842", "./src/views/species.js": "./src/views/species.js?v=20261207235842"}}</script>
-  <script type="module" src="src/main.js?v=20261207235842"></script>
+  <script type="importmap">{"imports": {"./src/app.js": "./src/app.js?v=20261208003956", "./src/bridge.js": "./src/bridge.js?v=20261208003956", "./src/colors.js": "./src/colors.js?v=20261208003956", "./src/creature-masks.js": "./src/creature-masks.js?v=20261208003956", "./src/creatures.js": "./src/creatures.js?v=20261208003956", "./src/cutout.js": "./src/cutout.js?v=20261208003956", "./src/exhibition.js": "./src/exhibition.js?v=20261208003956", "./src/landing.js": "./src/landing.js?v=20261208003956", "./src/main.js": "./src/main.js?v=20261208003956", "./src/resources/adapters/cleveland.js": "./src/resources/adapters/cleveland.js?v=20261208003956", "./src/resources/adapters/curated.js": "./src/resources/adapters/curated.js?v=20261208003956", "./src/resources/adapters/fontsource.js": "./src/resources/adapters/fontsource.js?v=20261208003956", "./src/resources/adapters/iconify.js": "./src/resources/adapters/iconify.js?v=20261208003956", "./src/resources/adapters/openverse.js": "./src/resources/adapters/openverse.js?v=20261208003956", "./src/resources/adapters/polyhaven.js": "./src/resources/adapters/polyhaven.js?v=20261208003956", "./src/resources/adapters/shapes.js": "./src/resources/adapters/shapes.js?v=20261208003956", "./src/resources/model.js": "./src/resources/model.js?v=20261208003956", "./src/resources/mood.js": "./src/resources/mood.js?v=20261208003956", "./src/resources/net.js": "./src/resources/net.js?v=20261208003956", "./src/resources/search.js": "./src/resources/search.js?v=20261208003956", "./src/store.js": "./src/store.js?v=20261208003956", "./src/ui/ask.js": "./src/ui/ask.js?v=20261208003956", "./src/ui/capture.js": "./src/ui/capture.js?v=20261208003956", "./src/ui/creature-dialog.js": "./src/ui/creature-dialog.js?v=20261208003956", "./src/ui/fly.js": "./src/ui/fly.js?v=20261208003956", "./src/ui/preview.js": "./src/ui/preview.js?v=20261208003956", "./src/ui/resource-dialog.js": "./src/ui/resource-dialog.js?v=20261208003956", "./src/ui/search.js": "./src/ui/search.js?v=20261208003956", "./src/views/aquarium.js": "./src/views/aquarium.js?v=20261208003956", "./src/views/boards.js": "./src/views/boards.js?v=20261208003956", "./src/views/collection.js": "./src/views/collection.js?v=20261208003956", "./src/views/fetch.js": "./src/views/fetch.js?v=20261208003956", "./src/views/species.js": "./src/views/species.js?v=20261208003956"}}</script>
+  <script type="module" src="src/main.js?v=20261208003956"></script>
 </body>
 </html>

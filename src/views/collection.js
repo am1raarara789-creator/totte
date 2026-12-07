@@ -16,7 +16,9 @@ const VIEW_KEY = "fetch-collection-view";   // remembers the layout you picked
 const GALLERY_COL = 220;     // ideal gallery column width (px); the number of columns follows the screen
 const GAP = 16;              // space between tiles (px)
 const FREE_SIZE = [110, 190];      // smallest and largest tile in Float / Ring (px)
-const SCATTER_SIZE = [150, 260];   // smallest and largest tile in Scatter (px)
+const SCATTER_SIZE = [130, 250];   // smallest and largest piece in the Scatter pile (px)
+const SCATTER_TILT = 50;           // Scatter: pieces are turned up to half this many degrees either way
+const PILE_DENSITY = 0.38;         // Scatter: how tightly the pile packs (smaller = more overlap)
 const RING_GAP = 1.15;       // space between tiles on a ring (1 = touching)
 const TOP_TAGS = 16;         // how many tags are offered as filters
 const REDISCOVER_DAYS = 3;   // a resource has to be at least this old (and not opened since) to be rediscovered
@@ -127,7 +129,7 @@ function makeTile(item) {
     drawSelectBar();
   });
   tile.style.setProperty("--delay", `${-rand(item.id, "d") * 9}s`);
-  tile.style.setProperty("--tilt", `${(rand(item.id, "t") - 0.5) * 7}deg`);
+  tile.style.setProperty("--tilt", `${(rand(item.id, "t") - 0.5) * SCATTER_TILT}deg`);
   return tile;
 }
 
@@ -195,20 +197,21 @@ function layoutRing(list, W) {
   return { pos, height: H };
 }
 function layoutScatter(list, W) {
-  // an editorial spread: a loose grid, every piece a different size, slightly turned
-  const per = Math.max(2, Math.floor(W / 300));
-  const cellW = W / per;
-  const heights = Array(per).fill(40);
+  // one dense pile in the middle (like Twomuch.Studio): a sunflower spiral, so pieces overlap evenly.
+  // The pile grows with the number of pieces; it's wider than tall, and never wider than the page.
+  const avg = (SCATTER_SIZE[0] + SCATTER_SIZE[1]) / 2;
+  const reach = Math.sqrt((list.length * avg * avg * PILE_DENSITY) / Math.PI);
+  const rx = Math.max(60, Math.min(W / 2 - SCATTER_SIZE[1] / 2, reach * 1.35)), ry = Math.max(50, reach * 0.8);
+  const H = Math.max(560, 2 * ry + SCATTER_SIZE[1] + 80);
+  const cx = W / 2, cy = H / 2;
   const pos = {};
   list.forEach((item, i) => {
-    const size = Math.min(cellW - 24, SCATTER_SIZE[0] + rand(item.id, "s") * (SCATTER_SIZE[1] - SCATTER_SIZE[0]));
-    const c = i % per;
+    const size = SCATTER_SIZE[0] + rand(item.id, "s") * (SCATTER_SIZE[1] - SCATTER_SIZE[0]);
+    const a = i * 2.39996, d = Math.sqrt((i + 0.5) / list.length);   // 2.39996 rad = the "golden angle"
     const ratio = Math.min(1.6, Math.max(0.7, ratios.get(item.id) || 1));
-    const x = c * cellW + rand(item.id, "x") * (cellW - size);
-    pos[item.id] = [x, heights[c] + rand(item.id, "y") * 40, size];
-    heights[c] += size / ratio + 40 + rand(item.id, "g") * 40;
+    pos[item.id] = [cx + Math.cos(a) * d * rx - size / 2, cy + Math.sin(a) * d * ry - size / ratio / 2, size];
   });
-  return { pos, height: Math.max(...heights) + 40 };
+  return { pos, height: H };
 }
 const LAYOUTS = { gallery: layoutGallery, float: layoutFloat, ring: layoutRing, scatter: layoutScatter };
 
@@ -372,6 +375,7 @@ function render() {
     ? `${list.length} of ${app.items.length} resources`
     : `${app.items.length} resource${app.items.length === 1 ? "" : "s"} · ${app.groups.length} group${app.groups.length === 1 ? "" : "s"}`;
   stage.className = `stage is-${view}${view !== "gallery" ? " is-free" : ""}${selecting ? " is-selecting" : ""}`;
+  $("collection-pill-count").textContent = list.length;
   $("collection-views").querySelectorAll("button").forEach((b) => {
     b.classList.toggle("is-active", b.dataset.view === view);
     b.setAttribute("aria-selected", b.dataset.view === view);

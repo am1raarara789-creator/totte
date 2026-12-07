@@ -86,13 +86,22 @@ function choose(r) {
 export function openSearch() {
   if (dialog.open) return;
   dialog.innerHTML = "";
+  // the field: input + key hints on the left, a round arrow button on the right (like "Ask the pond")
   input = el("input", "palette-input");
   input.type = "search";
   input.placeholder = "Search resources, creatures, groups, boards…";
   input.setAttribute("aria-label", "Search everything");
+  const go = el("button", "round-go", "→");
+  go.type = "button";
+  go.setAttribute("aria-label", "Open the highlighted result");
+  go.addEventListener("click", () => rows[current] && choose({ run: rows[current].run }));
+  const left = el("div");
+  left.append(input, el("small", "hints", "esc close · ↑↓ move · ↵ open"));
+  const field = el("div", "ask-field");
+  field.append(left, go);
   results = el("div", "results");
   results.setAttribute("role", "listbox");
-  dialog.append(input, results);
+  dialog.append(field, results);
   input.addEventListener("input", draw);
   input.addEventListener("keydown", (e) => {
     if (e.key === "ArrowDown") { e.preventDefault(); highlight(current + 1); }
