@@ -317,6 +317,7 @@ body.is-landing .topbar, body.is-landing main {visibility: hidden;}
 @keyframes seahorse-bob { from { transform: rotate(-3deg) translateY(-4px); } to { transform: rotate(3deg) translateY(4px); } }
 .swimmer {filter: blur(var(--blur, 0px)) brightness(var(--dim, 1));}
 .tank-empty {width: min(var(--guide-width), 88%); padding: 22px 26px 24px; text-align: left; font-size: var(--guide-text); background: var(--guide-glass);}
+@media (min-width: 681px) { .tank-empty {width: min(var(--guide-width), calc(100% - 340px));} }   /* stay clear of the glass side bar */
 .tank-empty .guide-title {margin: 0 0 12px; font-size: 1.25em; font-weight: 700; text-align: center;}
 .tank-empty .guide-button {display: flex; justify-content: center; width: max-content; margin: 16px auto 0; padding: 12px 28px; font-size: 1.05em; text-shadow: none;}
 

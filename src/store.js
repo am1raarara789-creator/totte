@@ -11,6 +11,8 @@ const DB_VERSION = 2;                     // 1 = resources only; 2 adds groups a
 const STORE = "resources";
 const OPEN_TIMEOUT_MS = 3000;             // if the database hasn't opened by then, work in memory for this visit (never load empty)
 const SEEDED_KEY = "fetch-seeded-v1";     // set once the starter resources have been added
+const ADD_STARTERS = false;   // true = a first visit starts with ~10 example resources; false = it starts empty
+const STARTERS_CLEARED_KEY = "totte-starters-cleared-v1";   // set once old example resources were taken out
 const OLD_SAVED_KEY = "fetch-saved";      // the "Saved" list from the earlier version of fetch
 export const GRAPHIC_HATCH_EVERY = 3;     // every 3rd graphic you add hatches a creature (the others float in as objects)
 export const CATEGORIES = ["typography", "graphics", "illustrations", "photography", "textures", "patterns", "shapes", "colors", "sound", "video", "references"];
@@ -198,6 +200,13 @@ export function fromSearchResult(r) {
   };
 }
 
+// Browsers that already got the example resources: take them out once (only those, never anything you added)
+async function clearStarters() {
+  try { if (localStorage.getItem(STARTERS_CLEARED_KEY) === "yes") return; } catch { /* storage blocked */ }
+  for (const item of await allResources()) if (item.origin === "starter") await deleteResource(item.id);
+  try { localStorage.setItem(STARTERS_CLEARED_KEY, "yes"); localStorage.setItem(SEEDED_KEY, "yes"); } catch { /* fine */ }
+}
+
 // ── First visit: add a few real starter resources, and bring over anything saved in the old version ──
 const STARTERS = [   // [snapshot file, category in the snapshot, position]
   ["boards/quiet-seaside-zine-90s-japan.json", "stickers", 0], ["boards/quiet-seaside-zine-90s-japan.json", "stickers", 2],
@@ -209,6 +218,7 @@ const STARTERS = [   // [snapshot file, category in the snapshot, position]
 
 export async function seedIfFirstVisit() {
   if (FRESH_START) return;   // exhibition mode: every visitor starts with an empty collection
+  if (!ADD_STARTERS) return clearStarters();
   let seeded = false;
   try { seeded = localStorage.getItem(SEEDED_KEY) === "yes"; } catch { /* storage blocked */ }
   if (seeded || (await allResources()).length) return;
